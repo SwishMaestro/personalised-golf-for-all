@@ -16,6 +16,8 @@
         (sub-score − average of that sub-score among irons of the SAME type on the list) ÷ 0.5,
       kept between −1 and +1 and rounded to 0.1 (Leon, 29 Nov, round 2). Comparing within one type
       respects that MyGolfSpy scores are relative within each test. Ratings stay within 1–5.
+      Irons without a score get the average of the tested irons of their type (round 3).
+      (Blades: none on the list has a score, so they keep the type table.)
     - Value 1–5 comes from the price bands in product-plan section 4; an unknown price gets 3.
 */
 const fs = require("fs");
@@ -202,6 +204,10 @@ function main() {
         const adjust = round1(Math.min(1, Math.max(-1, (i.mgs[f] - average) / 0.5)));
         i.ratings[f] = round1(Math.min(5, Math.max(1, i.ratings[f] + adjust)));
       });
+      // Irons WITHOUT a MyGolfSpy score get the average rating of the tested irons of their type,
+      // so missing data never beats real test data (Leon, 29 Nov, round 3; R1)
+      const averageRating = round1(scored.reduce(function (sum, i) { return sum + i.ratings[f]; }, 0) / scored.length);
+      irons.filter(function (i) { return i.type === type && !i.mgs; }).forEach(function (i) { i.ratings[f] = averageRating; });
     });
   });
 

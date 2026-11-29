@@ -2,6 +2,28 @@
 
 Newest entries at the top. Format and rules: see CLAUDE.md, section 3.
 
+## 2026-11-29 — Results Stop 1, round 4: Best value suits the golfer, no sold-out irons on cards
+- What changed:
+  - scoring.js: Best value is the cheapest "Good match" of the verdict type; only if there is none, of the second type from level fit (Claude read Leon's rule this way so profile 2 doesn't get a budget game-improvement set). Sold-out irons are never on a card; they can be named in "Also worth a look" with "(sold out when we checked)". Up to 2 fallback reasons when both are true.
+  - tests/coverage.js: checks that no sold-out iron is on a card and that Best value is a suitable type.
+  - docs/product-plan.md section 4: short factual list of the current scoring rules ("Added by Claude Code, 29 Nov").
+- Result: profiles 2 and 3 now get a players' distance / players' cavity Best value (Mizuno JPX925 Hot Metal Pro, Wilson Staff Model XB). With Takomo 101 off the cards, only one new set (Decathlon Inesis 500, CHF 560) is under CHF 650, so every "Under CHF 500" result is "Nothing matched…" and profile 1's third card is a players' cavity iron (Wilson Staff Model XB, "Worth a look"). Best value falls back to another type in 2.4% of results (budget-limited pools). 2,494 cards have 1 reason (accepted by Leon). 8 irons never appear (accepted; "always beaten by" table in the report).
+- Why: "it must be the same iron type as the verdict … so it 'still suits them'"; Best value for profiles 2 and 3 "doesn't make sense" (Leon). Sold-out irons and fallback reasons: Leon to add.
+- Decided by: Leon
+- Source: docs/results-wording.md; Leon's 25 Nov top-3 rule
+- Criterion: R2, R3
+
+## 2026-11-29 — Results Stop 1, round 3: sold out, short list, fairer ratings for untested irons
+- What changed:
+  - data/irons.json rebuilt (Titleist T100 now has its MyGolfSpy 2026 scores). tools/build_irons.js: irons without a MyGolfSpy score get the average rating of the tested irons of their type (blades: none tested, so they keep the type table).
+  - scoring.js: sold-out irons can't be the Best match (still Best value / Also great, with the sold-out line). When only 1 or 2 new sets fit the budget: "Only [n] new set(s) fit your budget…" (singular/plural filled in; "fit" = at or under the budget itself); "Nothing matched…" only when 0 fit. In those results the match words compare with the best iron on the whole list. New fallback reason for over-budget cards. 0–5 golfers get the new level line instead of the Golf Monthly line.
+  - tests/coverage.js: targets updated (top 3 OR "Also worth a look"; 25% target without "Under CHF 500", which is reported separately; sold-out never Best match; short-list or no-match message for profile 5).
+- Result: Best match share max 21.9% (Callaway Quantum Max OS, "Under CHF 500" left out); sold-out never Best match; 0 cards without a limitation; profile 5 gets the short-list message with every iron marked "Worth a look"; profiles 2 and 3 as expected. Not met: 9 irons never appear (each beaten on every rating by a same-type iron at the same price or less; listed in docs/coverage-report.md); 4,402 cards (0.02%) have only 1 reason. All "Under CHF 500" results show the short-list message with Decathlon Inesis 500 as Best match.
+- Why: untested irons get the type average because "it's fairer (R1)" (Leon). Other changes: Leon to add.
+- Decided by: Leon
+- Source: docs/results-wording.md (round 3 lines); MyGolfSpy 2026 (T100 scores, Leon's sheet)
+- Criterion: R1, R2, R3
+
 ## 2026-11-29 — Results Stop 1, round 2: Leon's scoring decisions A–D and new rules
 - What changed:
   - tools/build_irons.js: MyGolfSpy adjustment is now continuous: (sub-score − average of that sub-score among irons of the same type) ÷ 0.5, kept within −1..+1, rounded to 0.1 (B). Reads "sold out" from the sheet.

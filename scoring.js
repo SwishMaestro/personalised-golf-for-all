@@ -55,7 +55,10 @@
       // Added 29 Nov, round 2
       levelFit:   { text: "Golf Monthly suggests this type of iron for golfers at your level.", sources: "Weston 2025; Covey 2025" },
       fallbackBudget:    { text: "It comes in your hand and fits your budget.", sources: "" },
-      fallbackForgiving: { text: "It comes in your hand and is one of the most forgiving on our list.", sources: "MyGolfSpy Labs" }
+      fallbackForgiving: { text: "It comes in your hand and is one of the most forgiving on our list.", sources: "MyGolfSpy Labs" },
+      // Added 29 Nov, round 3
+      fallbackClosest:   { text: "It comes in your hand and is one of the closest options to your budget.", sources: "" },
+      levelFitTop:       { text: "At your level, compact players' irons or blades can give you the most control.", sources: "Today's Golfer 2026" }
     },
     tradeOff: {
       "game improvement":  { text: "The catch: less control and feel, and the widest shots left to right in Today's Golfer's test.", sources: "Today's Golfer 2026" },
@@ -85,6 +88,9 @@
     alsoLookOne: "Also worth a look: [model] (same type, similar price).",   // when only 1 similar iron exists (Leon, 29 Nov)
     overBudget: "CHF [x] over your budget.",
     noMatch: "Nothing matched every answer, so here are the 3 closest irons. They're up to CHF [x] over your budget, and a good used set could bring the price down.",
+    // Round 3: when only 1 or 2 new sets fit the budget. "(s)" is filled in to match the number.
+    shortList: { text: "Only [n] new [sets] [fit] your budget, so we've added the closest [ones] above it. A good used set could also bring the price down.",
+                 sources: "Johnson & Stachura 2019; coach" },
     matchWords: { great: "Great match", good: "Good match", worth: "Worth a look" },
     cardLabels: { bestMatch: "Best match", bestValue: "Best value", alsoGreat: "Also great" },
     // "Not sure" names (results-wording.md, Added 29 Nov), by question id
@@ -211,9 +217,11 @@
     const a = answers;
     const w = weightsFor(a);
 
-    // Score every iron in the golfer's hand
-    const scored = irons.filter(function (iron) { return handOk(iron, a); })
+    // Score every iron in the golfer's hand. Sold-out irons never go on a card (round 4);
+    // they can only be named in "Also worth a look" (see lookPool below).
+    const scoredAll = irons.filter(function (iron) { return handOk(iron, a); })
       .map(function (iron) { return { iron: iron, score: scoreIron(iron, w, a), over: overBudget(iron, a) }; });
+    const scored = scoredAll.filter(function (c) { return !c.iron.soldOut; });
     const confirmed = scored.filter(function (c) { return handConfirmed(c.iron, a); });
     const within = function (list, allowance) { return list.filter(function (c) { return budgetOk(c, a, allowance); }); };
 
@@ -223,36 +231,56 @@
     if (pool.length < 3) pool = within(scored, BUDGET_ALLOWANCE);
     // 3. Still fewer than 3: "No match". Relax the budget (never the hand) just enough for 3 irons,
     //    confirmed left-handed irons first (results-wording.md, No match rules).
-    let noMatch = false;
+    //    How many new sets really fit (at or under the budget itself) decides the message (round 3):
+    //    0 = "Nothing matched…", 1 or 2 = "Only [n] new set(s) fit your budget…".
+    let shortOfIrons = false, fitCount = 0, allowanceUsed = BUDGET_ALLOWANCE;
     if (pool.length < 3) {
-      noMatch = true;
+      shortOfIrons = true;
       const knownPrice = function (list) { return list.filter(function (c) { return !c.iron.priceUnknown; }); };
       let base = knownPrice(confirmed);
       if (base.length < 3) base = knownPrice(scored);
+      fitCount = base.filter(function (c) { return c.over === 0; }).length;
       const overs = base.map(function (c) { return c.over; }).sort(function (x, y) { return x - y; });
-      const allowance = overs[Math.min(2, overs.length - 1)];
-      pool = base.filter(function (c) { return c.over <= allowance; });
+      allowanceUsed = overs[Math.min(2, overs.length - 1)];
+      pool = base.filter(function (c) { return c.over <= allowanceUsed; });
     }
 
     // Rank: highest score first. Ties: cheaper first (unknown price last), then A–Z, so results never depend on list order.
-    pool.sort(function (x, y) {
+    const byScore = function (x, y) {
       return (y.score - x.score) || (priceForSort(x.iron) - priceForSort(y.iron)) || x.iron.name.localeCompare(y.iron.name);
-    });
+    };
+    pool.sort(byScore);
+    // "Also worth a look" may also name sold-out irons that pass the same budget check (round 4)
+    const lookPool = pool.concat(scoredAll.filter(function (c) { return c.iron.soldOut && budgetOk(c, a, allowanceUsed); })).sort(byScore);
+
     // Best match: the best-scoring iron inside the golfer's budget band; only if none, a cheaper one
     const best = pool.find(function (c) { return inBand(c, a); }) || pool[0];
+
+    // Match words compare with the best match. In a "No match" or short-list result they compare with
+    // the best iron on the whole list in the golfer's hand instead, so a poor fit is never "Great" (round 3).
+    const reference = shortOfIrons ? Math.max.apply(null, scored.map(function (c) { return c.score; })) : best.score;
     const matchLevel = function (c) {
-      const ratio = c.score / best.score;
+      const ratio = c.score / reference;
       return ratio >= GREAT ? "great" : ratio >= GOOD ? "good" : "worth";
     };
 
-    // Best value: the cheapest iron (known price) that is at least a Good match.
-    // If none qualifies, the cheapest known-price iron left (counted in the coverage report).
+    // Best value: the cheapest iron (known price) that is at least a Good match AND still suits them
+    // (round 4; Leon's 25 Nov rule): the same type as the verdict first; the second type from level fit
+    // only if no Good match of the verdict type exists.
+    // If none qualifies, step by step: a suitable type at any match, then any type (counted in the coverage report).
+    const secondTypes = Object.keys(LEVEL_FIT[a.level] || {}).filter(function (t) { return LEVEL_FIT[a.level][t] === 3; });
+    const suitableTypes = [best.iron.type].concat(secondTypes);
     const rest = pool.filter(function (c) { return c !== best; });
     const knownPrice = rest.filter(function (c) { return !c.iron.priceUnknown; });
+    const ofType = function (types) { return knownPrice.filter(function (c) { return types.indexOf(c.iron.type) !== -1; }); };
+    const suitable = ofType(suitableTypes);
     const byPrice = function (x, y) { return (x.iron.priceCHF - y.iron.priceCHF) || (y.score - x.score); };
-    let value = knownPrice.filter(function (c) { return matchLevel(c) !== "worth"; }).sort(byPrice)[0];
-    let valueFallback = false;
-    if (!value) { value = knownPrice.slice().sort(byPrice)[0] || rest[0]; valueFallback = true; }
+    const good = function (c) { return matchLevel(c) !== "worth"; };
+    let value = ofType([best.iron.type]).filter(good).sort(byPrice)[0] || ofType(secondTypes).filter(good).sort(byPrice)[0];
+    let valueFallback = null;
+    if (!value) { value = suitable.slice().sort(byPrice)[0]; valueFallback = "suitable type, below Good match"; }
+    if (!value) { value = knownPrice.filter(good).sort(byPrice)[0]; valueFallback = "other type"; }
+    if (!value) { value = knownPrice.slice().sort(byPrice)[0] || rest[0]; valueFallback = "other type, below Good match"; }
 
     // Also great: the best-scoring iron left from a different brand than the best match
     const left = pool.filter(function (c) { return c !== best && c !== value; });
@@ -267,7 +295,7 @@
 
     const cards = picks.map(function (p) {
       const iron = p.c.iron;
-      const similar = alsoLookFor(iron, pool, chosenIds);
+      const similar = alsoLookFor(iron, lookPool, chosenIds);
       return {
         slot: p.slot,
         label: WORDING.cardLabels[p.slot],
@@ -289,10 +317,15 @@
     return {
       verdict: Object.assign({ type: best.iron.type }, WORDING.verdict[best.iron.type]),
       startingPoint: WORDING.limitation.always,                 // shown once, above the cards
-      noMatch: noMatch ? fill(WORDING.noMatch, { x: formatChf(maxOver) }) : null,
+      noMatch: !shortOfIrons ? null : fitCount === 0 ?
+        { kind: "noMatch", text: fill(WORDING.noMatch, { x: formatChf(maxOver) }), sources: "" } :
+        { kind: "shortList", sources: WORDING.shortList.sources,
+          text: fill(WORDING.shortList.text, { n: fitCount, sets: fitCount === 1 ? "set" : "sets", fit: fitCount === 1 ? "fits" : "fit",
+                                               ones: 3 - fitCount === 1 ? "one" : "ones" }) },
       cards: cards,
       tips: tipsFor(a),
       bestValueFallback: valueFallback,                         // for the coverage report only
+      suitableTypes: suitableTypes,                             // for the coverage report only
       weights: w                                                // for the coverage report only
     };
   }
@@ -309,22 +342,21 @@
      ========================================================= */
   function reasonsFor(iron, a, slot) {
     const out = reasonList(iron, a, slot).slice(0, 3);
-    if (out.length < 2) {
-      const fallback = fallbackReason(iron, a);
-      if (fallback) out.push(fallback);
-    }
+    // Fewer than 2 reasons: add fallback sentences that are true, up to 2 reasons in total (round 4)
+    fallbackReasons(iron, a).forEach(function (f) { if (out.length < 2) out.push(f); });
     return out;
   }
 
-  // Fallback reason (results-wording.md, round 2): only when every part of it is true
-  function fallbackReason(iron, a) {
-    const inHand = handConfirmed(iron, a);                          // "comes in your hand": confirmed only
-    if (!inHand) return null;
-    if (a.budget === "not-sure") {
-      return iron.ratings.forgiveness >= 4 ? WORDING.reason.fallbackForgiving : null;
+  // Fallback reasons (results-wording.md, rounds 2–3): each only when every part of it is true
+  function fallbackReasons(iron, a) {
+    if (!handConfirmed(iron, a)) return [];                         // "comes in your hand": confirmed only
+    const list = [];
+    if (a.budget !== "not-sure") {
+      if (hasBudget(a) && !iron.priceUnknown && overBudget(iron, a) > 0) list.push(WORDING.reason.fallbackClosest);
+      else if (!hasBudget(a) || (!iron.priceUnknown && overBudget(iron, a) === 0)) list.push(WORDING.reason.fallbackBudget);
     }
-    const fitsBudget = !hasBudget(a) || (!iron.priceUnknown && overBudget(iron, a) === 0);
-    return fitsBudget ? WORDING.reason.fallbackBudget : null;
+    if (iron.ratings.forgiveness >= 4) list.push(WORDING.reason.fallbackForgiving);
+    return list;
   }
 
   function reasonList(iron, a, slot) {
@@ -350,10 +382,9 @@
     }
 
     // Level fit: on the Best match, when its type is the one research suggests FIRST for this level.
-    // Not for 0–5: Weston (Golf Monthly) only covers 10, 20 and 30 handicaps, so "Golf Monthly suggests"
-    // would not be true there (Claude, 29 Nov: Leon to decide).
+    // 0–5 golfers get their own line (round 3): Weston (Golf Monthly) only covers 10, 20 and 30 handicaps.
     const fit = LEVEL_FIT[a.level];
-    if (slot === "bestMatch" && fit && fit[iron.type] === 5 && a.level !== "0-5") add(reason("levelFit"));
+    if (slot === "bestMatch" && fit && fit[iron.type] === 5) add(reason(a.level === "0-5" ? "levelFitTop" : "levelFit"));
 
     const choices = rankedChoices(a);
     if (choices[0]) priorityReason(choices[0]);
@@ -406,9 +437,11 @@
     }).slice(0, 2).map(function (c) { return c.iron; });   // pool is already sorted best score first
   }
   function alsoLookText(similar) {
+    // Sold-out irons are named with "(sold out when we checked)" (round 4)
+    const name = function (i) { return i.name + (i.soldOut ? " (sold out when we checked)" : ""); };
     if (similar.length === 0) return null;
-    if (similar.length === 1) return WORDING.alsoLookOne.replace("[model]", similar[0].name);
-    return WORDING.alsoLook.replace("[model]", similar[0].name).replace("[model]", similar[1].name);
+    if (similar.length === 1) return WORDING.alsoLookOne.replace("[model]", name(similar[0]));
+    return WORDING.alsoLook.replace("[model]", name(similar[0])).replace("[model]", name(similar[1]));
   }
 
   /* =========================================================

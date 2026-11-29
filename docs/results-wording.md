@@ -100,3 +100,7 @@ The full MLA list from docs/research-notes.md.
 - Level line for 0–5 golfers (from Leon's research notes, section 4): "At your level, compact players' irons or blades can give you the most control." (Today's Golfer 2026)
 - Short list (1 or 2 new irons fit the budget, so the closest ones above it are added): "Only [n] new set(s) fit your budget, so we've added the closest one(s) above it. A good used set could also bring the price down." (Johnson & Stachura 2019; coach)
 - "Nothing matched every answer…" is only used when 0 irons fit.
+
+## Added 29 Nov, round 4 (Leon's choices)
+- Sources marked "my interpretation" show on the site as: "(Leon's view, from my research)".
+- In a "Nothing matched" result the 3 card labels are: "Closest match", "Closest value", "Also close".
