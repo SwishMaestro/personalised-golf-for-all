@@ -2,6 +2,29 @@
 
 Newest entries at the top. Format and rules: see CLAUDE.md, section 3.
 
+## 2026-11-29 — Results Stop 1, round 2: Leon's scoring decisions A–D and new rules
+- What changed:
+  - tools/build_irons.js: MyGolfSpy adjustment is now continuous: (sub-score − average of that sub-score among irons of the same type) ÷ 0.5, kept within −1..+1, rounded to 0.1 (B). Reads "sold out" from the sheet.
+  - scoring.js: value only counts when price is in the question 8 top 3, the golfer plays a few times a year, or is open to used (A). Best match comes from irons inside the golfer's budget band (lower edge to upper edge + CHF 150), cheaper ones only if none fit (C). New "level fit" feature controlled by the level answer: first type 5, second type 3, other 1 (D; the 5/3/1 steps are Claude's suggestion), weight 3. With a budget, "Price to check" irons are left out; for left-handers, irons with unknown left-handed availability only fill in when fewer than 3 confirmed irons pass. New lines from results-wording.md round 2: level fit reason (Best match only, not for 0–5 because Weston doesn't cover it), fallback reasons, approx. / unknown price / sold out limitations. The left-handed check is always shown to left-handed golfers. "Also worth a look" shows with 1 or 2 irons.
+  - tests/coverage.js: Leon's targets table, why irons never appear, how often each iron is named in "Also worth a look".
+- Level-fit weight 3: the smallest weight that gives test profiles 2 and 3 the expected type; higher weights make the other answers matter less (6–14 golfers: other answers change the type in 67% of combinations at weight 3, 17% at weight 8).
+- Result: no card without a limitation, "No match" for profile 5, profiles 2 and 3 correct, left-handed check never missing. Not met yet: 17 irons never appear (each is equal or worse on every rating than a same-type iron that costs the same or less), Takomo 101 MKII is Best match in 34.3% (target 25%), 0.4% of cards have fewer than 2 reasons. Every "Under CHF 500" result is now a "No match" (only 2 irons cost CHF 650 or less). Waiting for Leon.
+- Why: Leon to add
+- Decided by: Leon (A–D, filter and limitation rules, wording); weight 3 and the 5/3/1 steps suggested by Claude, for Leon to approve
+- Source: docs/research-notes.md (Weston 2025; Covey 2025) for level fit; docs/results-wording.md; docs/product-plan.md section 4
+- Criterion: R1, R2, R3
+
+## 2026-11-29 — Results Stop 1: iron database, scoring and coverage test (no design yet)
+- What changed:
+  - tools/build_irons.js (new): turns data/irons-sheet.csv into data/irons.json (40 irons; the 4 rows marked "remove" are skipped). Reads type and subtype, normal and "on offer" price, "approx." and "Price to check", the price-checked text, left-handed (yes / unknown), online only, MyGolfSpy scores and the year of the test, product page, photo path and credit. Ratings 1–5: type table, then +1 / −1 from MyGolfSpy (9.0+ / 8.3 or lower); value from the price bands (unknown price = 3). The "Claude note" column is never used. Re-run with: node tools/build_irons.js
+  - scoring.js (new): works in the browser and in Node. Filter (never the wrong hand; budget + CHF 150 using the normal price; unknown prices never filtered), weights from product-plan section 4 (question 8: 1st +3, 2nd +2, 3rd +1), top 3 (Best match, Best value = cheapest "Good match", Also great = different brand), reasons / trade-off / one limitation / "Also worth a look" / tips, all with the exact wording from docs/results-wording.md.
+  - tests/coverage.js (new): runs all 6,104,160 answer combinations (question 10 skipped, plus a few question 10 values for the tips) and writes docs/coverage-report.md.
+- Result: 3 irons every time, never the wrong hand, no errors or NaN. Not yet met: 0.8% of cards have fewer than 2 reasons, 6.4% have no limitation. Main finding: the same irons win almost every result (Takomo 101 MKII is Best match in 85%, Decathlon Inesis 500 Best value in 85%) and 24 of the 40 irons never appear; profiles 2, 3 and 5 don't give the expected result. Waiting for Leon's decisions before Stop 2.
+- Why: Leon to add
+- Decided by: Leon (rules, weights, wording, data); code by Claude
+- Source: docs/product-plan.md section 4; docs/results-wording.md; data/irons-sheet.csv (Leon's sources per iron)
+- Criterion: R1, R2, R3
+
 ## 2026-11-25 — Phone Next bar, soft scroll fades, tighter spacing on short laptops
 - What changed:
   - style.css (section 7): on screens under 1024px, Back (Skip) and Next sit in a slim bar that sticks to the bottom of the question area, so they are always visible; a soft fade above the bar shows when more of the question is underneath. When you scroll to the end, the bar settles back as the card's footer. Next is a little slimmer there (48px high, still easy to tap).

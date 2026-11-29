@@ -1,0 +1,310 @@
+/*
+  coverage.js  (written by Claude, AI, 29 Nov 2026, for Leon's PP website)
+
+  Runs EVERY combination of answers through scoring.js and checks the results:
+    - every combination gives 3 different irons
+    - never the wrong hand
+    - no NaN, no errors, no unfilled [x] in any sentence
+    - every card has 2+ reasons, 1 trade-off and 1 limitation
+  Question 10 (measurements) is skipped for all combinations; a few extra runs check the tips.
+  Then it writes docs/coverage-report.md: totals, how often each iron appears in a top 3,
+  and Leon's 5 test profiles (docs/product-plan.md section 7).
+
+  Run from the website folder:   node tests/coverage.js
+*/
+const fs = require("fs");
+const path = require("path");
+const Scoring = require("../scoring.js");
+const irons = require("../data/irons.json");
+
+const OPTIONS = {
+  hand: ["right", "left"],
+  budget: ["under-500", "500-1000", "1000-1400", "over-1400", "no-limit", "not-sure"],
+  used: ["new-only", "open-to-used", "not-sure"],
+  level: ["beginner", "25-plus", "15-24", "6-14", "0-5", "not-sure"],
+  play: ["few-times", "regularly", "improving"],
+  miss: ["fat", "thin", "toe-heel", "slice-hook", "not-sure"],
+  flight: ["too-low", "normal", "too-high", "not-sure"],
+  goal: ["score-now", "long-term", "not-sure"]
+};
+// Question 8: "Not sure", or 1 to 3 different features in order (6 + 30 + 120 = 156 lists, + "Not sure" = 157)
+const FEATURES = ["distance", "forgiveness", "accuracy", "feel", "looks", "price"];
+const PRIORITIES = [["not-sure"]];
+FEATURES.forEach(function (a) {
+  PRIORITIES.push([a]);
+  FEATURES.forEach(function (b) {
+    if (b === a) return;
+    PRIORITIES.push([a, b]);
+    FEATURES.forEach(function (c) { if (c !== a && c !== b) PRIORITIES.push([a, b, c]); });
+  });
+});
+
+// ---------- counters ----------
+const stats = {
+  total: 0, noMatch: 0, valueFallback: 0, valuePricier: 0, overBudgetCards: 0, cards: 0,
+  verdict: {}, appear: {}, slot: { bestMatch: {}, bestValue: {}, alsoGreat: {} },
+  reasonCount: { 0: 0, 1: 0, 2: 0, 3: 0 }, alsoLook: 0, mentioned: {}, noLimitationByIron: {}, leftChecks: 0,
+  fewReasonsByIron: {}, fewReasonsBySlot: { bestMatch: 0, bestValue: 0, alsoGreat: 0 }
+};
+const problems = {};   // problem name -> { count, examples[] }
+function problem(name, answers, detail) {
+  const p = problems[name] || (problems[name] = { count: 0, examples: [] });
+  p.count++;
+  if (p.examples.length < 3) p.examples.push(describe(answers) + (detail ? "  →  " + detail : ""));
+}
+function describe(a) {
+  return ["hand " + a.hand, "budget " + a.budget, "used " + a.used, "level " + a.level, "play " + a.play,
+          "miss " + a.miss, "flight " + a.flight, "priority " + JSON.stringify(a.priority), "goal " + a.goal].join(", ");
+}
+irons.forEach(function (i) { stats.appear[i.name] = 0; ["bestMatch", "bestValue", "alsoGreat"].forEach(function (s) { stats.slot[s][i.name] = 0; }); });
+
+// ---------- check one result ----------
+function check(a, result) {
+  stats.total++;
+  if (result.noMatch) stats.noMatch++;
+  if (result.bestValueFallback) stats.valueFallback++;
+  stats.verdict[result.verdict.type] = (stats.verdict[result.verdict.type] || 0) + 1;
+
+  if (result.cards.length !== 3) problem("Fewer than 3 irons", a, result.cards.length + " irons");
+  const ids = new Set(result.cards.map(function (c) { return c.iron.id; }));
+  if (ids.size !== result.cards.length) problem("Same iron twice", a);
+
+  const bm = result.cards[0], bv = result.cards[1];
+  if (bm && bv && !bm.iron.priceUnknown && bv.iron.priceCHF > bm.iron.priceCHF) stats.valuePricier++;
+
+  result.cards.forEach(function (card) {
+    stats.cards++;
+    const iron = card.iron;
+    stats.appear[iron.name]++;
+    stats.slot[card.slot][iron.name]++;
+    if (a.hand === "left" && iron.leftHanded === "no") problem("Wrong hand", a, iron.name);
+    if (!Number.isFinite(card.score)) problem("Score is not a number (NaN)", a, iron.name);
+    if (card.overBudget) stats.overBudgetCards++;
+
+    const n = card.reasons.length;
+    stats.reasonCount[n]++;
+    if (n < 2) {
+      problem("Card with fewer than 2 reasons", a, card.label + ": " + iron.name + " (" + n + ")");
+      stats.fewReasonsByIron[iron.name] = (stats.fewReasonsByIron[iron.name] || 0) + 1;
+      stats.fewReasonsBySlot[card.slot]++;
+    }
+    if (!card.tradeOff) problem("Card without a trade-off", a, iron.name);
+    if (!card.limitation) {
+      problem("Card without a limitation", a, iron.name);
+      stats.noLimitationByIron[iron.name] = (stats.noLimitationByIron[iron.name] || 0) + 1;
+    }
+    // Left-handed golfers must always see the left-handed check when it isn't confirmed (Leon, 29 Nov, round 2)
+    if (a.hand === "left" && iron.leftHanded === "unknown" && !card.leftHandedCheck) problem("Left-handed check missing", a, iron.name);
+    if (a.hand === "left" && iron.leftHanded === "unknown") stats.leftChecks++;
+    if (card.alsoLook) stats.alsoLook++;
+    card.alsoLookIrons.forEach(function (i) { stats.mentioned[i.name] = (stats.mentioned[i.name] || 0) + 1; });
+
+    const texts = [card.tradeOff && card.tradeOff.text, card.limitation && card.limitation.text, card.alsoLook, card.overBudget]
+      .concat(card.reasons.map(function (r) { return r.text; }));
+    texts.forEach(function (t) {
+      if (t && /\[\w+\]|NaN|undefined/.test(t)) problem("Unfilled [x], NaN or undefined in a sentence", a, t);
+    });
+  });
+}
+
+// ---------- run every combination ----------
+const started = Date.now();
+OPTIONS.hand.forEach(function (hand) {
+  OPTIONS.budget.forEach(function (budget) {
+    OPTIONS.used.forEach(function (used) {
+      OPTIONS.level.forEach(function (level) {
+        OPTIONS.play.forEach(function (play) {
+          OPTIONS.miss.forEach(function (miss) {
+            OPTIONS.flight.forEach(function (flight) {
+              PRIORITIES.forEach(function (priority) {
+                OPTIONS.goal.forEach(function (goal) {
+                  const a = { hand: hand, budget: budget, used: used, level: level, play: play, miss: miss,
+                              flight: flight, priority: priority, goal: goal, measurements: "skipped" };
+                  let result;
+                  try { result = Scoring.recommend(a, irons); }
+                  catch (e) { problem("Error (crash)", a, e.message); return; }
+                  check(a, result);
+                });
+              });
+            });
+          });
+        });
+      });
+    });
+  });
+});
+const seconds = ((Date.now() - started) / 1000).toFixed(0);
+
+// ---------- question 10: a few values for the tips ----------
+const base = { hand: "right", budget: "no-limit", used: "new-only", level: "15-24", play: "regularly", miss: "fat",
+               flight: "normal", priority: ["distance"], goal: "score-now" };
+const q10 = [
+  ["skipped", "skipped"],
+  ["height 178 cm", { heightCm: 178, wristToFloorCm: null, driverSpeedMph: null }],
+  ["wrist-to-floor 86 cm", { heightCm: null, wristToFloorCm: 86, driverSpeedMph: null }]
+].concat([65, 72, 83, 84, 96, 97, 104, 105, 118].map(function (s) {
+  return [s + " mph", { heightCm: null, wristToFloorCm: null, driverSpeedMph: s }];
+}));
+const q10Rows = q10.map(function (q) {
+  const tips = Scoring.recommend(Object.assign({}, base, { measurements: q[1] }), irons).tips.map(function (t) { return t.text; });
+  const flex = tips.find(function (t) { return t.indexOf("shaft") !== -1; });
+  const lie = tips.some(function (t) { return t.indexOf("lie check") !== -1; });
+  return "| " + q[0] + " | " + (flex ? flex.match(/suggests an? (.+?) shaft/)[1] : "–") + " | " + (lie ? "yes" : "–") + " |";
+});
+
+// ---------- Leon's 5 test profiles (docs/product-plan.md section 7) ----------
+// Answers the profile doesn't mention are set to neutral answers, chosen by Claude (listed in the report).
+const neutral = { hand: "right", used: "not-sure", play: "regularly", miss: "not-sure", flight: "normal", priority: ["not-sure"], goal: "not-sure", measurements: "skipped" };
+const profiles = [
+  { name: "1. Beginner on a budget", expect: "Budget GI (Takomo 101, Cobra Air-X) or used GI + coaching tip",
+    a: Object.assign({}, neutral, { level: "beginner", budget: "under-500", play: "few-times" }),
+    set: "level Beginner, budget Under CHF 500, plays a few times a year" },
+  { name: "2. 15–24, CHF 1,000–1,400, wants distance", expect: "Players' distance (P790, ZXi5, JPX925, Wilson DYNAPWR)",
+    a: Object.assign({}, neutral, { level: "15-24", budget: "1000-1400", priority: ["distance"] }),
+    set: "level 15–24, budget CHF 1,000–1,400, priority 1 Distance" },
+  { name: "3. 6–14, no limit, wants control", expect: "Players' cavity (T100, P7CB, Mizuno Pro M-13)",
+    a: Object.assign({}, neutral, { level: "6-14", budget: "no-limit", priority: ["accuracy"] }),
+    set: "level 6–14, budget No limit, priority 1 Control and accuracy" },
+  { name: "4. Left-handed, under CHF 500", expect: "Few options; used GI or relaxed budget, clearly explained",
+    a: Object.assign({}, neutral, { hand: "left", budget: "under-500", level: "not-sure" }),
+    set: "hand Left, budget Under CHF 500, level Not sure" },
+  { name: "5. Left-handed, under CHF 500, new only, 0–5, blades", expect: "Honest \"no match\" that says what was relaxed",
+    a: Object.assign({}, neutral, { hand: "left", budget: "under-500", used: "new-only", level: "0-5", priority: ["feel", "accuracy"] }),
+    set: "hand Left, budget Under CHF 500, used New only, level 0–5, priority 1 Feel, 2 Control and accuracy (Claude's stand-in for \"wants blades\")" }
+];
+function priceText(iron) {
+  if (iron.priceUnknown) return "Price to check";
+  return (iron.priceApprox ? "approx. " : "") + "CHF " + Scoring.formatChf(iron.priceCHF);
+}
+const profileResults = profiles.map(function (p) { return Scoring.recommend(p.a, irons); });
+const profileSections = profiles.map(function (p, k) {
+  const r = profileResults[k];
+  const rows = r.cards.map(function (c) {
+    return "| " + c.label + " | " + c.iron.name + " | " + c.iron.type + " | " + priceText(c.iron) + (c.overBudget ? " (" + c.overBudget + ")" : "") +
+      " | " + c.match.words + " (" + c.score.toFixed(2) + ") | " + c.reasons.length + " | " + (c.limitation ? c.limitation.text : "**none**") +
+      (c.leftHandedCheck ? " + \"" + c.leftHandedCheck.text + "\"" : "") + " |";
+  });
+  return "### " + p.name + "\n" +
+    "- Answers used: " + p.set + ". Everything else: neutral answers (see below).\n" +
+    "- Expected (product-plan section 7): " + p.expect + "\n" +
+    "- Result: **" + r.verdict.type + "**" + (r.noMatch ? ". No match message: \"" + r.noMatch + "\"" : ". No \"no match\" message.") + "\n\n" +
+    "| Card | Iron | Type | Price | Match (score) | Reasons | Limitation |\n|---|---|---|---|---|---|---|\n" + rows.join("\n") + "\n\n" +
+    "Reasons shown:\n" + r.cards.map(function (c) {
+      return "- " + c.iron.name + ": " + (c.reasons.map(function (x) { return "\"" + x.text + "\""; }).join(" / ") || "**none**");
+    }).join("\n") + "\n\n" +
+    "Also worth a look: " + r.cards.map(function (c) { return c.iron.name + ": " + (c.alsoLook ? "\"" + c.alsoLook + "\"" : "–"); }).join("; ") + "\n\n" +
+    "Tips: " + r.tips.map(function (t) { return "\"" + t.text.slice(0, 60) + "…\""; }).join(", ") + "\n";
+});
+
+// ---------- why an iron never appears ----------
+// Looks for another iron of the same type that is at least as good on every rating and costs the same or less.
+const PERFORMANCE = ["forgiveness", "distance", "accuracy", "launch", "feel"];
+function whyNever(name) {
+  const x = irons.find(function (i) { return i.name === name; });
+  const beaters = irons.filter(function (y) {
+    return y !== x && y.type === x.type &&
+      PERFORMANCE.every(function (f) { return y.ratings[f] >= x.ratings[f]; }) &&
+      (x.priceUnknown || (!y.priceUnknown && y.priceCHF <= x.priceCHF)) &&
+      (y.leftHanded === "yes" || x.leftHanded !== "yes");
+  }).map(function (y) { return y.name; });
+  const r = x.ratings;
+  return "| " + name + " | " + x.type + " | " + priceText(x) + " | " +
+    PERFORMANCE.map(function (f) { return r[f]; }).join(" / ") + " | " +
+    (beaters.length ? "Always beaten by " + beaters.slice(0, 3).join(", ") + ": as good or better on every rating, same price or cheaper." :
+      "No single iron beats it everywhere, but it is never top: another iron always scores higher for the same answers.") + " |";
+}
+
+// ---------- write the report ----------
+function pct(n, of) { return (100 * n / of).toFixed(1) + "%"; }
+function num(n) { return n.toLocaleString("en-US"); }
+const problemNames = Object.keys(problems);
+const sortedIrons = irons.map(function (i) { return i.name; }).sort(function (x, y) { return stats.appear[y] - stats.appear[x]; });
+const never = sortedIrons.filter(function (n) { return stats.appear[n] === 0; });
+const topBest = Object.keys(stats.slot.bestMatch).sort(function (x, y) { return stats.slot.bestMatch[y] - stats.slot.bestMatch[x]; })[0];
+const topBestShare = stats.slot.bestMatch[topBest] / stats.total;
+const fewReasons = problems["Card with fewer than 2 reasons"] ? problems["Card with fewer than 2 reasons"].count : 0;
+const noLimitation = problems["Card without a limitation"] ? problems["Card without a limitation"].count : 0;
+const yesNo = function (ok) { return ok ? "✅ yes" : "❌ **no**"; };
+
+const report = [
+  "<!-- Written automatically by tests/coverage.js (Claude, AI, for Leon). Re-run: node tests/coverage.js -->",
+  "# Coverage report",
+  "",
+  "Run on " + new Date().toISOString().slice(0, 10) + " with " + irons.length + " irons (data/irons.json) and scoring.js. Took " + seconds + " s.",
+  "",
+  "Level-fit weight: " + Scoring.SETTINGS.levelFitWeight + " (level fit ratings: first type 5, second type 3, other 1).",
+  "",
+  "## Leon's targets (29 Nov, round 2)",
+  "| Target | Result | Met? |",
+  "|---|---|---|",
+  "| Every active iron appears in at least one top 3 | " + (never.length ? never.length + " never appear (see below)" : "all " + irons.length + " appear") + " | " + yesNo(!never.length) + " |",
+  "| No iron is Best match in more than 25% of combinations | highest: " + topBest + " " + pct(stats.slot.bestMatch[topBest], stats.total) + " | " + yesNo(topBestShare <= 0.25) + " |",
+  "| 0% of cards with fewer than 2 reasons | " + pct(fewReasons, stats.cards) + " (" + num(fewReasons) + " cards) | " + yesNo(fewReasons === 0) + " |",
+  "| 0% of cards with no limitation | " + pct(noLimitation, stats.cards) + " (" + num(noLimitation) + " cards) | " + yesNo(noLimitation === 0) + " |",
+  "| \"No match\" happens for profile 5 | " + (profileResults[4].noMatch ? "yes: \"" + profileResults[4].noMatch + "\"" : "no") + " | " + yesNo(Boolean(profileResults[4].noMatch)) + " |",
+  "",
+  "## Totals",
+  "- Answer combinations tested: **" + num(stats.total) + "** (2 hands × 6 budgets × 3 used × 6 levels × 3 how often × 5 misses × 4 flights × 157 question 8 answers × 3 goals; question 10 skipped)",
+  "- Cards checked: " + num(stats.cards),
+  "- Problems: " + (problemNames.length ? problemNames.map(function (n) { return n + " " + num(problems[n].count); }).join("; ") : "**none**"),
+  "",
+  "| Check | Result |",
+  "|---|---|",
+  "| Every combination gives 3 irons | " + (problems["Fewer than 3 irons"] ? "**no**, " + num(problems["Fewer than 3 irons"].count) : "yes") + " |",
+  "| Never the wrong hand | " + (problems["Wrong hand"] ? "**no**" : "yes") + " |",
+  "| No NaN, no errors, no unfilled [x] | " + (["Score is not a number (NaN)", "Error (crash)", "Unfilled [x], NaN or undefined in a sentence"].some(function (n) { return problems[n]; }) ? "**no**" : "yes") + " |",
+  "| Every card has 2+ reasons | " + (problems["Card with fewer than 2 reasons"] ? "**no**: " + num(problems["Card with fewer than 2 reasons"].count) + " of " + num(stats.cards) + " cards (" + pct(problems["Card with fewer than 2 reasons"].count, stats.cards) + ")" : "yes") + " |",
+  "| Every card has 1 trade-off | " + (problems["Card without a trade-off"] ? "**no**" : "yes") + " |",
+  "| Every card has 1 limitation | " + (problems["Card without a limitation"] ? "**no**: " + num(problems["Card without a limitation"].count) + " cards (" + pct(problems["Card without a limitation"].count, stats.cards) + ")" : "yes") + " |",
+  "",
+  "Other numbers:",
+  "- Reasons per card: 0 = " + num(stats.reasonCount[0]) + ", 1 = " + num(stats.reasonCount[1]) + ", 2 = " + num(stats.reasonCount[2]) + ", 3 = " + num(stats.reasonCount[3]),
+  "- \"No match\" results: " + num(stats.noMatch) + " (" + pct(stats.noMatch, stats.total) + ")",
+  "- Cards over budget (\"CHF [x] over your budget.\"): " + num(stats.overBudgetCards),
+  "- Best value card had no \"Good match\" iron with a known price, so the cheapest known-price iron was used: " + num(stats.valueFallback) + " (" + pct(stats.valueFallback, stats.total) + ")",
+  "- Best value iron costs more than the Best match iron: " + num(stats.valuePricier) + " (" + pct(stats.valuePricier, stats.total) + ")",
+  "- Cards with an \"Also worth a look\" line: " + num(stats.alsoLook) + " (" + pct(stats.alsoLook, stats.cards) + ")",
+  "- Cards for left-handed golfers with \"Check it comes left-handed before you buy.\" (iron's left-handed availability unknown): " + num(stats.leftChecks) + (problems["Left-handed check missing"] ? " (**missing on " + num(problems["Left-handed check missing"].count) + "**)" : ", shown on every one of them"),
+  "",
+  "Iron type verdicts: " + Object.keys(stats.verdict).map(function (t) { return t + " " + pct(stats.verdict[t], stats.total); }).join(", "),
+  "",
+  "## Problem examples (first 3 of each)",
+  problemNames.length ? problemNames.map(function (n) {
+    return "### " + n + " (" + num(problems[n].count) + ")\n" + problems[n].examples.map(function (e) { return "- " + e; }).join("\n");
+  }).join("\n\n") : "None.",
+  "",
+  Object.keys(stats.fewReasonsByIron).length ? "Cards with fewer than 2 reasons, by card: Best match " + num(stats.fewReasonsBySlot.bestMatch) + ", Best value " + num(stats.fewReasonsBySlot.bestValue) + ", Also great " + num(stats.fewReasonsBySlot.alsoGreat) + ". By iron (top 10): " +
+    Object.keys(stats.fewReasonsByIron).sort(function (x, y) { return stats.fewReasonsByIron[y] - stats.fewReasonsByIron[x]; }).slice(0, 10).map(function (n) { return n + " " + num(stats.fewReasonsByIron[n]); }).join(", ") : "",
+  "",
+  Object.keys(stats.noLimitationByIron).length ? "Cards without a limitation, by iron: " + Object.keys(stats.noLimitationByIron).map(function (n) { return n + " " + num(stats.noLimitationByIron[n]); }).join(", ") : "",
+  "",
+  "## How often each iron appears in a top 3",
+  "Share of all " + num(stats.total) + " results.",
+  "",
+  "\"Named in Also worth a look\" = share of results where the iron is named in that line on one of the 3 cards (not a top 3 place).",
+  "",
+  "| Iron | Type | Any card | Best match | Best value | Also great | Named in Also worth a look |",
+  "|---|---|---|---|---|---|---|",
+  sortedIrons.map(function (n) {
+    const iron = irons.find(function (i) { return i.name === n; });
+    return "| " + n + " | " + iron.type + " | " + pct(stats.appear[n], stats.total) + " | " + pct(stats.slot.bestMatch[n], stats.total) + " | " + pct(stats.slot.bestValue[n], stats.total) + " | " + pct(stats.slot.alsoGreat[n], stats.total) + " | " + pct(stats.mentioned[n] || 0, stats.total) + " |";
+  }).join("\n"),
+  "",
+  "**Never in any top 3:** " + (never.length ? never.join(", ") : "none, every iron appears at least once."),
+  never.length ? "\n### Why these never appear\nRatings shown as forgiveness / distance / accuracy / launch / feel.\n\n| Iron | Type | Price | Ratings | Why |\n|---|---|---|---|---|\n" + never.map(whyNever).join("\n") : "",
+  "",
+  "## Question 10 tips (base answers: right, no limit, 15–24, fat, distance)",
+  "| Measurements | Flex tip | Lie check tip |",
+  "|---|---|---|",
+  q10Rows.join("\n"),
+  "",
+  "## Leon's 5 test profiles (product-plan section 7)",
+  "Neutral answers used where the profile says nothing (chosen by Claude): right-handed, used irons Not sure, plays Regularly, miss Not sure, flight Normal, question 8 Not sure, goal Not sure, question 10 skipped.",
+  "",
+  profileSections.join("\n")
+].join("\n");
+
+fs.writeFileSync(path.join(__dirname, "..", "docs", "coverage-report.md"), report + "\n");
+console.log("Tested " + num(stats.total) + " combinations in " + seconds + " s. Problems: " +
+  (problemNames.length ? problemNames.map(function (n) { return n + " " + num(problems[n].count); }).join("; ") : "none"));
+console.log("Report written to docs/coverage-report.md");

@@ -1,0 +1,462 @@
+/*
+  scoring.js  (written by Claude, AI, 29 Nov 2026, for Leon's PP website)
+
+  Turns the golfer's answers into the results: the iron type, 3 irons, and for each iron
+  its reasons, trade-off and limitation, plus the tips that apply.
+  The same file runs in the browser (window.Scoring) and in Node (require("./scoring.js")),
+  so tests/coverage.js can check every possible combination of answers.
+
+  The algorithm (CLAUDE.md section 6):
+    1. FILTER: remove irons that can never fit (wrong hand, too far over budget).
+    2. SCORE:  every answer adds weight to a feature; each iron's score is the weighted
+               average of its 1–5 ratings (data/irons.json, made by tools/build_irons.js).
+    3. RANK AND EXPLAIN: best match, best value, and an alternative from a different brand.
+               Reasons come only from the sentences below, never invented.
+
+  Sources for the rules: docs/product-plan.md section 4 (weights) and docs/results-wording.md
+  (all wording and the 29 Nov rules). If Leon changes the wording doc, change WORDING below too.
+*/
+(function (root) {
+  "use strict";
+
+  /* =========================================================
+     1. WORDING: copied EXACTLY from docs/results-wording.md (29 Nov 2026)
+     ========================================================= */
+  const WORDING = {
+    verdict: {
+      "game improvement": {
+        text: "Your best fit: game-improvement irons. Their bigger heads, wider soles, and low centre of gravity help your mishits go further and get the ball up easily, which is something you might struggle with, and they carried the furthest on average in Today's Golfer's 81-iron test.",
+        sources: "Covey 2025; Today's Golfer 2026; Weston 2025" },
+      "players' distance": {
+        text: "Your best fit: players' distance irons. You get lots of distance and some forgiveness in a sleeker head that looks phenomenal, and in Today's Golfer's test, they were more consistent than game-improvement irons.",
+        sources: "Covey 2025; Weston 2025; Today's Golfer 2026" },
+      "players' cavity": {
+        text: "Your best fit: players' cavity-back irons. You strike it well enough to swap a bit of distance and forgiveness for more control, more feel, and tighter shots.",
+        sources: "Weston 2025; Today's Golfer 2026" },
+      "blade": {
+        text: "Your best fit: blades. They were the most accurate and consistent irons in Today's Golfer's test, with the most feel, but also the shortest and least forgiving, so they only make sense if you strike it very consistently.",
+        sources: "Today's Golfer 2026; MyGolfSpy Labs" }
+    },
+    reason: {
+      beginner:   { text: "You're early in your golf journey, so forgiveness and an easy launch will help you most.", sources: "Weston 2025; Covey 2025" },
+      mid:        { text: "At your level, lots of golfers move to a more compact iron that's still forgiving.", sources: "Covey 2025; Weston 2025" },
+      good:       { text: "You strike it consistently, so a more compact iron can give you extra control.", sources: "Weston 2025; Today's Golfer 2026" },
+      fat:        { text: "You said you often hit it fat, so a wider sole will help the club glide through the turf.", sources: "Summitt 2026" },
+      offCentre:  { text: "You said you often miss the centre, so a high-MOI head will keep those shots straighter.", sources: "Summitt 2026; Johnson 2026" },
+      tooLow:     { text: "You said your shots stay low, so a low centre of gravity will help you launch it higher.", sources: "Covey 2025; Summitt 2026" },
+      tooHigh:    { text: "You said your shots fly too high, so a more compact head should bring the flight down.", sources: "Covey 2025" },
+      mgsScore:   { text: "You picked [x], and this iron scored [score]/10 for [x] in MyGolfSpy's [year] test.", sources: "Bishop, MyGolfSpy 2026" },
+      feel:       { text: "You picked feel, and many golfers prefer the solid feel of compact, forged-style heads like this one.", sources: "my interpretation; shown as opinion" },
+      looks:      { text: "You picked looks, and this iron has a sleek, players-style look.", sources: "Covey 2025" },
+      value:      { text: "You told us value matters, and this is one of the best-value irons on our list.", sources: "coach; Ferguson 2026" },
+      ranking:    { text: "You put [x] first, so it counted most in your result.", sources: "my design, based on the ASQ decision matrix" },
+      longTerm:   { text: "Forgiving irons still help good players, so we only nudged your result a little towards control.", sources: "MyGolfSpy Labs; Saternus" },
+      sliceHook:  { text: "A slice or hook usually comes from the swing, so a lesson or fitting will help more than a new iron.", sources: "my interpretation; coach" },
+      // Added 29 Nov, round 2
+      levelFit:   { text: "Golf Monthly suggests this type of iron for golfers at your level.", sources: "Weston 2025; Covey 2025" },
+      fallbackBudget:    { text: "It comes in your hand and fits your budget.", sources: "" },
+      fallbackForgiving: { text: "It comes in your hand and is one of the most forgiving on our list.", sources: "MyGolfSpy Labs" }
+    },
+    tradeOff: {
+      "game improvement":  { text: "The catch: less control and feel, and the widest shots left to right in Today's Golfer's test.", sources: "Today's Golfer 2026" },
+      "players' distance": { text: "The catch: a little less forgiving than game-improvement irons, and often pricier.", sources: "Covey 2025" },
+      "players' cavity":   { text: "The catch: shorter and less forgiving than distance irons.", sources: "Today's Golfer 2026" },
+      "blade":             { text: "The catch: the least forgiving and shortest; even good players hit more good shots with forgiving irons.", sources: "MyGolfSpy Labs" }
+    },
+    limitation: {
+      always:      { text: "This is importantly a starting point, not a fitting. Try it before you buy, at a shop or a demo day.", sources: "Johnson 2026" },
+      onlineOnly:  { text: "You can't try this one in a shop, so we recommend checking your lie and length somewhere first.", sources: "Ferguson 2026" },
+      noTestScore: { text: "No independent test score for this one yet.", sources: "" },
+      leftHanded:  { text: "Check it comes left-handed before you buy.", sources: "" },
+      price:       { text: "Prices change; we checked this one on [date].", sources: "" },
+      // Added 29 Nov, round 2
+      approxPrice:  { text: "This price is approx. (converted from US$), so check the Swiss price before you buy.", sources: "" },
+      unknownPrice: { text: "We couldn't find a Swiss price for this one yet, so check it in a shop.", sources: "" },
+      soldOut:      { text: "It was sold out when we checked (29 Nov 2026), so check it's back in stock.", sources: "" }
+    },
+    tip: {
+      usedLessons: { text: "A good set that's 2–4 years old loses extremely little, and the money you save could go on a few lessons which go a very long way, especially when starting out.", sources: "Johnson & Stachura 2019; coach" },
+      flex:        { text: "Your speed suggests a [flex] shaft as a starting point. The chart is for drivers and brands differ, so confirm it at a fitting. Flex changes launch and direction, not your speed.", sources: "MyGolfSpy; GOLF.com 2020; MacKenzie & Sprigings 2009" },
+      lie:         { text: "Ask the shop for a lie check: in one test, the right lie puts shots about 5 yards closer together.", sources: "PING; Saternus" },
+      notSure:     { text: "You weren't sure about [x], so it didn't change your results. A lesson or fitting can tell you.", sources: "" },
+      outsideEurope: { text: "There are more options in the US, for example, Haywood.", sources: "" }
+    },
+    alsoLook: "Also worth a look: [model] and [model] (same type, similar price).",
+    alsoLookOne: "Also worth a look: [model] (same type, similar price).",   // when only 1 similar iron exists (Leon, 29 Nov)
+    overBudget: "CHF [x] over your budget.",
+    noMatch: "Nothing matched every answer, so here are the 3 closest irons. They're up to CHF [x] over your budget, and a good used set could bring the price down.",
+    matchWords: { great: "Great match", good: "Good match", worth: "Worth a look" },
+    cardLabels: { bestMatch: "Best match", bestValue: "Best value", alsoGreat: "Also great" },
+    // "Not sure" names (results-wording.md, Added 29 Nov), by question id
+    notSureNames: { budget: "your budget", used: "used irons", level: "your level", miss: "your usual miss",
+                    flight: "your ball flight", priority: "what matters most", goal: "your goal" }
+  };
+
+  /* =========================================================
+     2. SETTINGS (Leon's decisions, product-plan section 4 and results-wording.md 29 Nov)
+     ========================================================= */
+  const FEATURES = ["forgiveness", "distance", "accuracy", "launch", "feel", "value"];
+  const BUDGET_LIMITS = { "under-500": 500, "500-1000": 1000, "1000-1400": 1400 };   // others: no upper limit
+  const BUDGET_ALLOWANCE = 150;        // up to CHF 150 over is allowed, and said on the card
+  // Budget band for the Best match: lower edge up to upper edge + CHF 150 (Leon, 29 Nov, round 2)
+  const BUDGET_BANDS = { "under-500": [0, 500], "500-1000": [500, 1000], "1000-1400": [1000, 1400], "over-1400": [1400, Infinity] };
+
+  // LEVEL FIT (Leon, 29 Nov, round 2; research-notes.md: Weston 2025, Covey 2025).
+  // An extra feature that only the level answer controls: the type research suggests first = 5,
+  // the second choice = 3, any other type = 1 (the 5 / 3 / 1 steps are Claude's suggestion).
+  const LEVEL_FIT = {
+    "beginner": { "game improvement": 5 },
+    "25-plus":  { "game improvement": 5 },
+    "15-24":    { "players' distance": 5, "game improvement": 3 },
+    "6-14":     { "players' cavity": 5, "players' distance": 3 },
+    "0-5":      { "players' cavity": 5, "blade": 5, "players' distance": 3 }
+  };
+  // How strongly level fit counts (see the build log and coverage report for why this number)
+  const SETTINGS = { levelFitWeight: 3 };
+  const GREAT = 0.90, GOOD = 0.75;     // within 10% / 25% of the best score
+  const SIMILAR_PRICE = 300;           // "Also worth a look": same type, within CHF 300
+  const RANK_POINTS = [3, 2, 1];       // question 8: 1st +3, 2nd +2, 3rd +1
+  // Question 8 answers -> the feature they boost ("How it looks" boosts feel, "Price" boosts value)
+  const PRIORITY_FEATURE = { distance: "distance", forgiveness: "forgiveness", accuracy: "accuracy",
+                             feel: "feel", looks: "feel", price: "value" };
+  // Question 8 answers as written in "You put [x] first" (the option labels, in lower case)
+  const PRIORITY_WORDS = { distance: "distance", forgiveness: "forgiveness", accuracy: "control and accuracy",
+                           feel: "feel", looks: "how it looks", price: "price" };
+
+  /* =========================================================
+     3. WEIGHTS: how much each feature matters to this golfer (product-plan section 4)
+     ========================================================= */
+  function weightsFor(a) {
+    // All start at 1, except value: price only counts when the golfer says it matters (Leon, 29 Nov, round 2)
+    const w = { forgiveness: 1, distance: 1, accuracy: 1, launch: 1, feel: 1, value: 0 };
+    // Level
+    if (a.level === "beginner" || a.level === "25-plus") { w.forgiveness += 3; w.launch += 2; }
+    if (a.level === "15-24") { w.forgiveness += 2; w.distance += 1; }
+    if (a.level === "6-14")  { w.accuracy += 1; w.distance += 1; w.forgiveness += 1; }
+    if (a.level === "0-5")   { w.accuracy += 2; w.feel += 2; }
+    // Usual miss: fat, thin or off-centre -> forgiveness
+    if (a.miss === "fat" || a.miss === "thin" || a.miss === "toe-heel") w.forgiveness += 2;
+    // Ball flight too low -> launch
+    if (a.flight === "too-low") w.launch += 2;
+    // What matters most (ranked): 1st +3, 2nd +2, 3rd +1. "Not sure" changes nothing.
+    rankedChoices(a).forEach(function (choice, i) { w[PRIORITY_FEATURE[choice]] += RANK_POINTS[i]; });
+    // Plays a few times a year -> value
+    if (a.play === "few-times") w.value += 3;
+    // Open to used irons -> value +1 (product-plan section 3, question 3)
+    if (a.used === "open-to-used") w.value += 1;
+    // Long-term goal -> accuracy
+    if (a.goal === "long-term") w.accuracy += 1;
+    // Level fit: only when the level is known
+    w.levelFit = LEVEL_FIT[a.level] ? SETTINGS.levelFitWeight : 0;
+    return w;
+  }
+
+  // Level fit rating for this iron's type: 5 (first choice), 3 (second choice) or 1 (other)
+  function levelFitRating(iron, a) {
+    const fit = LEVEL_FIT[a.level];
+    return fit ? (fit[iron.type] || 1) : 1;
+  }
+
+  // Question 8 as a clean list of real choices (no "Not sure")
+  function rankedChoices(a) {
+    return Array.isArray(a.priority) ? a.priority.filter(function (p) { return p in PRIORITY_FEATURE; }) : [];
+  }
+
+  // Weighted average of the iron's 1–5 ratings (plus level fit): always between 1 and 5
+  function scoreIron(iron, w, a) {
+    let total = w.levelFit * levelFitRating(iron, a), weights = w.levelFit;
+    FEATURES.forEach(function (f) { total += w[f] * iron.ratings[f]; weights += w[f]; });
+    return total / weights;
+  }
+
+  /* =========================================================
+     4. FILTER: hand and budget (Leon, 29 Nov, round 2)
+     ========================================================= */
+  // Never the wrong hand. Right-handed: every iron on the list is made right-handed.
+  function handOk(iron, a) {
+    return a.hand !== "left" || iron.leftHanded !== "no";
+  }
+  // Left-handed availability confirmed (right-handed golfers: always)
+  function handConfirmed(iron, a) {
+    return a.hand !== "left" || iron.leftHanded === "yes";
+  }
+
+  // Did the golfer give a budget with an upper limit? ("Over 1,400", "No limit", "Not sure yet" = no)
+  function hasBudget(a) { return BUDGET_LIMITS[a.budget] !== undefined; }
+
+  // How far over the golfer's budget this iron is (0 if within budget, no limit, or price unknown)
+  function overBudget(iron, a) {
+    if (!hasBudget(a) || iron.priceUnknown) return 0;
+    return Math.max(0, iron.priceCHF - BUDGET_LIMITS[a.budget]);
+  }
+
+  // Budget filter: with a budget, irons with "Price to check" are left out, and the rest may be
+  // up to `allowance` over. Without a budget, every iron passes.
+  function budgetOk(c, a, allowance) {
+    if (!hasBudget(a)) return true;
+    return !c.iron.priceUnknown && c.over <= allowance;
+  }
+
+  // Inside the golfer's budget band (for the Best match): lower edge up to upper edge + CHF 150
+  function inBand(c, a) {
+    const band = BUDGET_BANDS[a.budget];
+    if (!band) return true;                 // no band: "No limit" or "Not sure yet"
+    return !c.iron.priceUnknown && c.iron.priceCHF >= band[0] && c.iron.priceCHF <= band[1] + BUDGET_ALLOWANCE;
+  }
+
+  /* =========================================================
+     5. RECOMMEND: the whole result for one set of answers
+     ========================================================= */
+  function recommend(answers, irons) {
+    const a = answers;
+    const w = weightsFor(a);
+
+    // Score every iron in the golfer's hand
+    const scored = irons.filter(function (iron) { return handOk(iron, a); })
+      .map(function (iron) { return { iron: iron, score: scoreIron(iron, w, a), over: overBudget(iron, a) }; });
+    const confirmed = scored.filter(function (c) { return handConfirmed(c.iron, a); });
+    const within = function (list, allowance) { return list.filter(function (c) { return budgetOk(c, a, allowance); }); };
+
+    // 1. Confirmed hand, within budget (+ CHF 150)
+    let pool = within(confirmed, BUDGET_ALLOWANCE);
+    // 2. Left-handers: irons with unknown left-handed availability only fill in when fewer than 3 confirmed pass
+    if (pool.length < 3) pool = within(scored, BUDGET_ALLOWANCE);
+    // 3. Still fewer than 3: "No match". Relax the budget (never the hand) just enough for 3 irons,
+    //    confirmed left-handed irons first (results-wording.md, No match rules).
+    let noMatch = false;
+    if (pool.length < 3) {
+      noMatch = true;
+      const knownPrice = function (list) { return list.filter(function (c) { return !c.iron.priceUnknown; }); };
+      let base = knownPrice(confirmed);
+      if (base.length < 3) base = knownPrice(scored);
+      const overs = base.map(function (c) { return c.over; }).sort(function (x, y) { return x - y; });
+      const allowance = overs[Math.min(2, overs.length - 1)];
+      pool = base.filter(function (c) { return c.over <= allowance; });
+    }
+
+    // Rank: highest score first. Ties: cheaper first (unknown price last), then A–Z, so results never depend on list order.
+    pool.sort(function (x, y) {
+      return (y.score - x.score) || (priceForSort(x.iron) - priceForSort(y.iron)) || x.iron.name.localeCompare(y.iron.name);
+    });
+    // Best match: the best-scoring iron inside the golfer's budget band; only if none, a cheaper one
+    const best = pool.find(function (c) { return inBand(c, a); }) || pool[0];
+    const matchLevel = function (c) {
+      const ratio = c.score / best.score;
+      return ratio >= GREAT ? "great" : ratio >= GOOD ? "good" : "worth";
+    };
+
+    // Best value: the cheapest iron (known price) that is at least a Good match.
+    // If none qualifies, the cheapest known-price iron left (counted in the coverage report).
+    const rest = pool.filter(function (c) { return c !== best; });
+    const knownPrice = rest.filter(function (c) { return !c.iron.priceUnknown; });
+    const byPrice = function (x, y) { return (x.iron.priceCHF - y.iron.priceCHF) || (y.score - x.score); };
+    let value = knownPrice.filter(function (c) { return matchLevel(c) !== "worth"; }).sort(byPrice)[0];
+    let valueFallback = false;
+    if (!value) { value = knownPrice.slice().sort(byPrice)[0] || rest[0]; valueFallback = true; }
+
+    // Also great: the best-scoring iron left from a different brand than the best match
+    const left = pool.filter(function (c) { return c !== best && c !== value; });
+    const other = left.find(function (c) { return c.iron.brand !== best.iron.brand; }) || left[0];
+
+    const picks = [
+      { slot: "bestMatch", c: best },
+      { slot: "bestValue", c: value },
+      { slot: "alsoGreat", c: other }
+    ].filter(function (p) { return p.c; });
+    const chosenIds = picks.map(function (p) { return p.c.iron.id; });
+
+    const cards = picks.map(function (p) {
+      const iron = p.c.iron;
+      const similar = alsoLookFor(iron, pool, chosenIds);
+      return {
+        slot: p.slot,
+        label: WORDING.cardLabels[p.slot],
+        iron: iron,
+        score: p.c.score,
+        match: { level: matchLevel(p.c), words: WORDING.matchWords[matchLevel(p.c)] },
+        overBudget: p.c.over > 0 ? fill(WORDING.overBudget, { x: formatChf(p.c.over) }) : null,
+        reasons: reasonsFor(iron, a, p.slot),
+        tradeOff: WORDING.tradeOff[iron.type],
+        limitation: limitationFor(iron),
+        // Always shown to left-handed golfers when it isn't confirmed (Leon, 29 Nov, round 2)
+        leftHandedCheck: (a.hand === "left" && iron.leftHanded === "unknown") ? WORDING.limitation.leftHanded : null,
+        alsoLookIrons: similar,
+        alsoLook: alsoLookText(similar)
+      };
+    });
+
+    const maxOver = Math.max.apply(null, cards.map(function (c) { return overBudget(c.iron, a); }));
+    return {
+      verdict: Object.assign({ type: best.iron.type }, WORDING.verdict[best.iron.type]),
+      startingPoint: WORDING.limitation.always,                 // shown once, above the cards
+      noMatch: noMatch ? fill(WORDING.noMatch, { x: formatChf(maxOver) }) : null,
+      cards: cards,
+      tips: tipsFor(a),
+      bestValueFallback: valueFallback,                         // for the coverage report only
+      weights: w                                                // for the coverage report only
+    };
+  }
+
+  function priceForSort(iron) { return iron.priceUnknown ? Infinity : iron.priceCHF; }
+
+  /* =========================================================
+     6. REASONS: only from the wording, only when they are true for THIS iron
+     Rule (Leon, 29 Nov): reasons that describe the iron only show when that iron's rating for
+     the feature is 4 or more; "sleek look" only on players' distance, players' cavity and blades;
+     "best value" only on the Best value card or irons with value 4+.
+     Order: level fit (Best match only), what the golfer ranked first, then level, miss, flight,
+     other ranked choices, the rest. At most 3; if fewer than 2, the fallback reason (round 2).
+     ========================================================= */
+  function reasonsFor(iron, a, slot) {
+    const out = reasonList(iron, a, slot).slice(0, 3);
+    if (out.length < 2) {
+      const fallback = fallbackReason(iron, a);
+      if (fallback) out.push(fallback);
+    }
+    return out;
+  }
+
+  // Fallback reason (results-wording.md, round 2): only when every part of it is true
+  function fallbackReason(iron, a) {
+    const inHand = handConfirmed(iron, a);                          // "comes in your hand": confirmed only
+    if (!inHand) return null;
+    if (a.budget === "not-sure") {
+      return iron.ratings.forgiveness >= 4 ? WORDING.reason.fallbackForgiving : null;
+    }
+    const fitsBudget = !hasBudget(a) || (!iron.priceUnknown && overBudget(iron, a) === 0);
+    return fitsBudget ? WORDING.reason.fallbackBudget : null;
+  }
+
+  function reasonList(iron, a, slot) {
+    const r = iron.ratings;
+    const out = [];
+    const add = function (item, values) {
+      if (out.some(function (o) { return o.key === item.key; })) return;   // never the same sentence twice
+      out.push({ key: item.key, text: fill(item.text, values || {}), sources: item.sources });
+    };
+    const reason = function (key) { return Object.assign({ key: key }, WORDING.reason[key]); };
+    const valueTrue = slot === "bestValue" || r.value >= 4;
+    const compact = iron.type !== "game improvement";
+
+    // One reason for a question 8 choice, if it is true for this iron
+    function priorityReason(choice) {
+      if (choice === "distance" || choice === "forgiveness" || choice === "accuracy") {
+        if (iron.mgs) add(Object.assign(reason("mgsScore"), { key: "mgs-" + choice }),
+          { x: choice, score: formatScore(iron.mgs[choice]), year: iron.mgs.year });
+      }
+      if (choice === "feel" && r.feel >= 4) add(reason("feel"));
+      if (choice === "looks" && compact) add(reason("looks"));
+      if (choice === "price" && valueTrue) add(reason("value"));
+    }
+
+    // Level fit: on the Best match, when its type is the one research suggests FIRST for this level.
+    // Not for 0–5: Weston (Golf Monthly) only covers 10, 20 and 30 handicaps, so "Golf Monthly suggests"
+    // would not be true there (Claude, 29 Nov: Leon to decide).
+    const fit = LEVEL_FIT[a.level];
+    if (slot === "bestMatch" && fit && fit[iron.type] === 5 && a.level !== "0-5") add(reason("levelFit"));
+
+    const choices = rankedChoices(a);
+    if (choices[0]) priorityReason(choices[0]);
+
+    if ((a.level === "beginner" || a.level === "25-plus") && r.forgiveness >= 4) add(reason("beginner"));
+    if (a.level === "15-24" && compact && r.forgiveness >= 4) add(reason("mid"));
+    if ((a.level === "6-14" || a.level === "0-5") && r.accuracy >= 4) add(reason("good"));
+
+    if (a.miss === "fat" && r.forgiveness >= 4) add(reason("fat"));
+    if ((a.miss === "thin" || a.miss === "toe-heel") && r.forgiveness >= 4) add(reason("offCentre"));
+    if (a.flight === "too-low" && r.launch >= 4) add(reason("tooLow"));
+    if (a.flight === "too-high" && compact) add(reason("tooHigh"));
+
+    choices.slice(1).forEach(priorityReason);
+    if (a.play === "few-times" && valueTrue) add(reason("value"));
+    if (choices[0]) add(reason("ranking"), { x: PRIORITY_WORDS[choices[0]] });
+    if (a.goal === "long-term") add(reason("longTerm"));
+    if (a.miss === "slice-hook") add(reason("sliceHook"));
+
+    return out.map(function (o) { return { text: o.text, sources: o.sources }; });
+  }
+
+  /* =========================================================
+     7. ONE LIMITATION PER CARD, the most specific first:
+        sold out, online only, no test score (Leon's order: online, then no test score),
+        then unknown price, approx. price, and finally the price-date line.
+        Sold out first and the place of the two price lines: Claude's suggestion (29 Nov, round 2).
+        The left-handed check is separate: always shown to left-handed golfers (see recommend).
+     ========================================================= */
+  function limitationFor(iron) {
+    const L = WORDING.limitation;
+    if (iron.soldOut) return L.soldOut;
+    if (iron.onlineOnly) return L.onlineOnly;
+    if (iron.noTestScore) return L.noTestScore;
+    if (iron.priceUnknown) return L.unknownPrice;
+    if (iron.priceApprox) return L.approxPrice;
+    if (iron.priceChecked && /^\d{1,2} \w+ \d{4}$/.test(iron.priceChecked)) {
+      return { text: fill(L.price.text, { date: iron.priceChecked }), sources: L.price.sources };
+    }
+    return null;   // reported by tests/coverage.js
+  }
+
+  /* "Also worth a look": 1 or 2 more irons of the same type within CHF 300, not already shown.
+     Returns the irons (for the coverage report); the card shows alsoLookText() of them. */
+  function alsoLookFor(iron, pool, chosenIds) {
+    if (iron.priceUnknown) return [];
+    return pool.filter(function (c) {
+      return c.iron.type === iron.type && !c.iron.priceUnknown && chosenIds.indexOf(c.iron.id) === -1 &&
+             Math.abs(c.iron.priceCHF - iron.priceCHF) <= SIMILAR_PRICE;
+    }).slice(0, 2).map(function (c) { return c.iron; });   // pool is already sorted best score first
+  }
+  function alsoLookText(similar) {
+    if (similar.length === 0) return null;
+    if (similar.length === 1) return WORDING.alsoLookOne.replace("[model]", similar[0].name);
+    return WORDING.alsoLook.replace("[model]", similar[0].name).replace("[model]", similar[1].name);
+  }
+
+  /* =========================================================
+     8. TIPS: only the ones that apply (results-wording.md, Tips)
+     ========================================================= */
+  function tipsFor(a) {
+    const T = WORDING.tip;
+    const tips = [];
+    if (a.budget === "under-500" || a.play === "few-times" || a.used === "open-to-used") tips.push(T.usedLessons);
+    const m = (a.measurements && a.measurements !== "skipped") ? a.measurements : {};
+    if (m.driverSpeedMph) tips.push({ text: fill(T.flex.text, { flex: flexFor(m.driverSpeedMph) }), sources: T.flex.sources });
+    if (m.heightCm || m.wristToFloorCm) tips.push(T.lie);
+    Object.keys(WORDING.notSureNames).forEach(function (id) {
+      const v = a[id];
+      const unsure = id === "priority" ? (Array.isArray(v) && v[0] === "not-sure") : v === "not-sure";
+      if (unsure) tips.push({ text: fill(T.notSure.text, { x: WORDING.notSureNames[id] }), sources: T.notSure.sources });
+    });
+    tips.push(T.outsideEurope);
+    return tips;
+  }
+
+  // Flex chart (results-wording.md): Ladies under 72 mph, Senior 72–83, Regular 84–96, Stiff 97–104, X-Stiff 105+
+  function flexFor(mph) {
+    if (mph < 72) return "Ladies";
+    if (mph < 84) return "Senior";
+    if (mph < 97) return "Regular";
+    if (mph < 105) return "Stiff";
+    return "X-Stiff";
+  }
+
+  /* =========================================================
+     9. SMALL HELPERS
+     ========================================================= */
+  // Replaces [x], [score], [date] ... in a sentence ("[x]" can appear twice)
+  function fill(text, values) {
+    return text.replace(/\[(\w+)\]/g, function (all, key) { return key in values ? String(values[key]) : all; });
+  }
+  // 1050 -> "1,050"; 719.9 -> "719.90"
+  function formatChf(n) {
+    const fixed = Number.isInteger(n) ? String(n) : n.toFixed(2);
+    return fixed.replace(/\B(?=(\d{3})+(?!\d))/, ",");
+  }
+  // 9 -> "9.0", 10 -> "10", 8.65 -> "8.65"
+  function formatScore(n) { return n === 10 ? "10" : Number.isInteger(n) ? n.toFixed(1) : String(n); }
+
+  // SETTINGS is shared so tests/coverage.js can try other level-fit weights
+  const Scoring = { recommend: recommend, weightsFor: weightsFor, scoreIron: scoreIron, formatChf: formatChf,
+                    WORDING: WORDING, SETTINGS: SETTINGS, LEVEL_FIT: LEVEL_FIT };
+  if (typeof module !== "undefined" && module.exports) module.exports = Scoring;   // Node
+  else root.Scoring = Scoring;                                                       // browser
+})(this);

@@ -1,0 +1,213 @@
+/*
+  build_irons.js  (written by Claude, AI, 29 Nov 2026, for Leon's PP website)
+
+  What it does:
+    Turns data/irons-sheet.csv (exported from Leon's "Iron data" Google Sheet)
+    into data/irons.json, the iron database the website reads.
+
+  Run it from the website folder every time the sheet changes:
+    node tools/build_irons.js
+
+  Rules (Leon, 29 Nov 2026; see docs/results-wording.md "Data rules" and docs/product-plan.md section 4):
+    - Rows whose "Leon check" starts with "remove" are skipped.
+    - Column "Claude note" is never used: it is notes for Leon only.
+    - Ratings 1–5 start from the type table in product-plan section 4. Then each MyGolfSpy sub-score
+      (accuracy, distance, forgiveness) adjusts its rating by
+        (sub-score − average of that sub-score among irons of the SAME type on the list) ÷ 0.5,
+      kept between −1 and +1 and rounded to 0.1 (Leon, 29 Nov, round 2). Comparing within one type
+      respects that MyGolfSpy scores are relative within each test. Ratings stay within 1–5.
+    - Value 1–5 comes from the price bands in product-plan section 4; an unknown price gets 3.
+*/
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = path.join(__dirname, "..");
+const CSV_FILE = path.join(ROOT, "data", "irons-sheet.csv");
+const JSON_FILE = path.join(ROOT, "data", "irons.json");
+
+// Type table (docs/product-plan.md section 4): forgiveness, distance, accuracy, launch, feel
+const TYPE_RATINGS = {
+  "game improvement":  { forgiveness: 5, distance: 5, accuracy: 2, launch: 5, feel: 2 },
+  "players' distance": { forgiveness: 4, distance: 4, accuracy: 3, launch: 4, feel: 3 },
+  "players' cavity":   { forgiveness: 3, distance: 2, accuracy: 4, launch: 3, feel: 4 },
+  "blade":             { forgiveness: 1, distance: 2, accuracy: 5, launch: 2, feel: 5 }
+};
+
+// Value bands (product-plan section 4): 5 = under CHF 500, 4 = 500–1,000, 3 = 1,000–1,400, 2 = 1,400–1,800, 1 = above
+function valueRating(price) {
+  if (price === null) return 3;   // unknown price (Leon, 29 Nov)
+  if (price < 500) return 5;
+  if (price < 1000) return 4;
+  if (price < 1400) return 3;
+  if (price < 1800) return 2;
+  return 1;
+}
+
+// Same as slug() in tools/prepare_photos.py: lowercase, every run of other characters becomes "-"
+function slug(name) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+
+// A small CSV reader (handles "quoted, text" and "" inside quotes)
+function parseCsv(text) {
+  const rows = [];
+  let row = [], field = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else field += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); field = "";
+      if (row.some(function (f) { return f.trim() !== ""; })) rows.push(row);
+      row = [];
+    } else field += c;
+  }
+  row.push(field);
+  if (row.some(function (f) { return f.trim() !== ""; })) rows.push(row);
+  const header = rows.shift().map(function (h) { return h.trim(); });
+  return rows.map(function (r) {
+    const obj = {};
+    header.forEach(function (h, i) { obj[h] = (r[i] || "").trim(); });
+    return obj;
+  });
+}
+
+// Finds a column by the start of its name, so small header changes in the sheet don't break the script
+function column(row, start) {
+  const key = Object.keys(row).find(function (k) { return k.toLowerCase().startsWith(start.toLowerCase()); });
+  if (key === undefined) throw new Error('Column starting with "' + start + '" not found in the sheet');
+  return row[key];
+}
+
+function chf(text) { return Number(text.replace(/[,'\s]/g, "")); }
+
+// "Game improvement (super game improvement)" -> type "game improvement", subtype "super game improvement"
+function readType(text) {
+  const lower = text.toLowerCase();
+  const inBrackets = (lower.match(/\(([^)]*)\)/) || [])[1] || null;
+  const afterSlash = lower.includes("/") ? lower.split("/")[1].replace(/\(.*\)/, "").trim() : null;
+  let type, subtype = inBrackets;
+  if (lower.startsWith("game improvement")) {
+    type = "game improvement";
+    if (afterSlash) subtype = afterSlash + (inBrackets ? ", " + inBrackets : "");
+  } else if (lower.startsWith("combo")) {
+    type = "game improvement";                                  // combo counts as game improvement (Leon)
+    subtype = "combo" + (inBrackets ? ", " + inBrackets : "");
+  } else if (lower.startsWith("players' distance")) type = "players' distance";
+  else if (lower.startsWith("players' cavity")) {
+    type = "players' cavity";
+    if (afterSlash) subtype = afterSlash;                       // "Players' cavity / compact"
+  } else if (lower.startsWith("blade")) type = "blade";
+  else throw new Error("Unknown type: " + text);
+  return { type: type, subtype: subtype };
+}
+
+// "CHF 1,116 for 6 irons (on offer from CHF 893)" / "approx. CHF 486 (US$ × 0.84)" / "Price to check"
+function readPrice(text) {
+  if (/^price to check/i.test(text)) return { priceCHF: null, offerFromCHF: null, priceApprox: false, priceUnknown: true };
+  const normal = text.match(/CHF\s*([\d,']+(?:\.\d+)?)/);
+  if (!normal) throw new Error("Can't read price: " + text);
+  if (/CHF\s*[\d,']+(?:\.\d+)?\s*[–-]\s*\d/.test(text)) throw new Error("Price is a range (needs one number): " + text);
+  const offer = text.match(/on offer from CHF\s*([\d,']+(?:\.\d+)?)/i);
+  return {
+    priceCHF: chf(normal[1]),
+    offerFromCHF: offer ? chf(offer[1]) : null,
+    priceApprox: /^approx/i.test(text),
+    priceUnknown: false
+  };
+}
+
+// "9.5 / 8.6 / 9.1 (2025 test)" -> { accuracy, distance, forgiveness, year }. "no score" -> null
+function readMgs(text) {
+  const m = text.match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
+  if (!m) return null;
+  return {
+    accuracy: Number(m[1]), distance: Number(m[2]), forgiveness: Number(m[3]),
+    year: /2025 test/.test(text) ? 2025 : 2026,                 // some scores in the 2026 guides come from 2025 tests
+    uncertain: /\?/.test(text.slice(0, m.index + m[0].length + 1))   // e.g. "9.0?" in the sheet
+  };
+}
+
+function readLeftHanded(text) {
+  if (/^yes/i.test(text)) return "yes";
+  if (/^no\b/i.test(text)) return "no";
+  return "unknown";                                            // "Unknown: check", "Unclear: check"
+}
+
+// Brand = first word of the model name; PING is written in capitals everywhere on the site
+function readBrand(name) {
+  const first = name.split(" ")[0];
+  return first.toLowerCase() === "ping" ? "PING" : first;
+}
+
+function main() {
+  const rows = parseCsv(fs.readFileSync(CSV_FILE, "utf8"));
+  const irons = [], skipped = [];
+
+  rows.forEach(function (r) {
+    const name = column(r, "Model");
+    if (/^remove/i.test(column(r, "Leon check"))) { skipped.push(name); return; }
+
+    const t = readType(column(r, "Type"));
+    const price = readPrice(column(r, "Price on site"));
+    const mgs = readMgs(column(r, "MyGolfSpy"));
+    const id = slug(name);
+    const photoUrl = column(r, "Photo URL");
+    const productUrl = column(r, "Brand / product page");
+    const brand = readBrand(name);
+
+    // Ratings: the type table for now; the MyGolfSpy adjustment is added below, once every iron is read
+    const ratings = Object.assign({}, TYPE_RATINGS[t.type]);
+    ratings.value = valueRating(price.priceCHF);
+
+    const checked = column(r, "Price checked");
+    irons.push({
+      id: id,
+      name: name,
+      brand: brand,
+      model: name.slice(name.split(" ")[0].length).trim(),
+      type: t.type,
+      subtype: t.subtype,
+      priceCHF: price.priceCHF,
+      offerFromCHF: price.offerFromCHF,
+      priceApprox: price.priceApprox,
+      priceChecked: price.priceUnknown ? null : checked,         // the date or "approx." text to show next to the price
+      priceUnknown: price.priceUnknown,
+      leftHanded: readLeftHanded(column(r, "Left-handed")),
+      onlineOnly: /online only/i.test(column(r, "Price found")),
+      soldOut: /sold out/i.test(column(r, "Left-handed") + " " + column(r, "Price found")),   // e.g. "Yes, but sold out right now"
+      mgs: mgs,
+      noTestScore: mgs === null,
+      ratings: ratings,
+      productUrl: /^https?:\/\//.test(productUrl) ? productUrl : null,
+      photo: /^https?:\/\//.test(photoUrl) ? "images/irons/" + id + ".webp" : null,
+      photoCredit: /^https?:\/\//.test(photoUrl) ? column(r, "Photo credit to show") : null
+    });
+  });
+
+  // MyGolfSpy adjustment (Leon, 29 Nov, round 2): compare each sub-score with the average of the
+  // irons of the same type that have a score, then (difference ÷ 0.5), kept within −1..+1, rounded to 0.1
+  const round1 = function (n) { return Math.round(n * 10) / 10; };
+  ["forgiveness", "distance", "accuracy"].forEach(function (f) {
+    Object.keys(TYPE_RATINGS).forEach(function (type) {
+      const scored = irons.filter(function (i) { return i.type === type && i.mgs; });
+      if (!scored.length) return;
+      const average = scored.reduce(function (sum, i) { return sum + i.mgs[f]; }, 0) / scored.length;
+      scored.forEach(function (i) {
+        const adjust = round1(Math.min(1, Math.max(-1, (i.mgs[f] - average) / 0.5)));
+        i.ratings[f] = round1(Math.min(5, Math.max(1, i.ratings[f] + adjust)));
+      });
+    });
+  });
+
+  fs.writeFileSync(JSON_FILE, JSON.stringify(irons, null, 2) + "\n");
+  console.log(irons.length + " irons written to data/irons.json");
+  console.log("Skipped (Leon check = remove): " + (skipped.join(", ") || "none"));
+}
+
+main();
