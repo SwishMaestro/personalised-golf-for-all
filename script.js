@@ -383,7 +383,7 @@ function startQuestionnaire() {
 }
 
 /* ---------------------------------------------------------
-   RESULTS (Stop 2, 30 Nov). The iron list (data/irons.json, made by tools/build_irons.js) is
+   RESULTS (style C, chosen by Leon on 30 Nov). The iron list (data/irons.json, made by tools/build_irons.js) is
    loaded once when the page opens. scoring.js turns the answers into the result; the functions
    below only put that result on the page, using the exact wording scoring.js returns.
    --------------------------------------------------------- */
@@ -399,215 +399,248 @@ const ironsReady = fetch("data/irons.json")
   })
   .catch(function () { return null; });   // e.g. index.html opened as a file: the page shows a message instead
 
-// rise = true: the verdict rises up after the dive into the cup (never with reduced motion)
-function showResults(rise) {
+// Shows the results after the hole-out. The reveal (style.css section 8) plays whenever motion is
+// allowed, also after a skipped hole-out; never with reduced motion.
+function showResults() {
   fillScorecard();
   ironsReady.then(function (irons) {
-    const error = document.getElementById("results-error");
-    error.hidden = Boolean(irons);
+    document.getElementById("results-error").hidden = Boolean(irons);
     if (irons) renderResults(Scoring.recommend(answers, irons));
     showScreen("results");
-    const motion = !reducedMotion();
-    screens.results.classList.toggle("is-rising", Boolean(rise) && motion);
-    // Cards appear one after another (CSS, section 8). Removing and re-adding the class restarts it.
     screens.results.classList.remove("is-revealing");
-    void screens.results.offsetWidth;
-    screens.results.classList.toggle("is-revealing", motion);
+    void screens.results.offsetWidth;   // makes the browser notice, so the reveal can play again
+    screens.results.classList.toggle("is-revealing", !reducedMotion());
     document.getElementById("results-title").focus();
   });
 }
 
-// Names used on the page for the 4 iron types, and the drawing for each
-const TYPE_NAMES = { "game improvement": "Game improvement", "players' distance": "Players' distance",
-                     "players' cavity": "Players' cavity", "blade": "Blade" };
 // Leon's drawings (images/irons/drawings/), used when an iron has no photo (or SHOW_PHOTOS is false)
 const TYPE_DRAWINGS = { "game improvement": "game-improvement", "players' distance": "players-distance",
                         "players' cavity": "players-cavity", "blade": "blade" };
-// Used in "a typical … iron" (drawing caption and its screen-reader label)
+// Used in "a typical … iron" (drawing credit)
 const TYPE_ADJECTIVES = { "game improvement": "game-improvement", "players' distance": "players' distance",
                           "players' cavity": "players' cavity", "blade": "blade" };
 const RATING_NAMES = [["forgiveness", "Forgiveness"], ["distance", "Distance"], ["accuracy", "Accuracy"],
                       ["launch", "Launch"], ["feel", "Feel"]];
+const SLOT_CLASSES = ["r-pick-best", "r-pick-value", "r-pick-also"];
+const REVEAL_ORDER = [2, 0, 1];   // the photos rise: Best value, Also great, then the Best match last
+const HINTS = { other: "See why it suits you", selected: "Showing details" };   // Leon, 30 Nov
 
+let shown = null;      // the result on the page (from scoring.js)
+let selected = 0;      // which iron the detail panel shows (0 = Best match)
+
+// --- Small helpers for the results page ---
+function esc(text) {   // makes text safe to put inside HTML
+  return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function citeHtml(sources) { return sources ? ' <cite>(' + esc(sources) + ')</cite>' : ""; }
+function priceText(iron) {   // "approx. CHF 1,176" / "CHF 1,254" / "Price to check"
+  if (iron.priceUnknown) return "Price to check";
+  return (iron.priceApprox ? "approx. " : "") + "CHF " + Scoring.formatChf(iron.priceCHF);
+}
+function setText(iron) { return iron.setSize ? iron.setSize + " irons" : ""; }   // "6 irons", only when the sheet says it
+function imageFor(iron) {
+  const photo = SHOW_PHOTOS && iron.photo;
+  return {
+    src: photo ? iron.photo : "images/irons/drawings/" + TYPE_DRAWINGS[iron.type] + ".svg",
+    size: photo ? 1000 : 400,   // width and height are known, so nothing jumps while loading
+    credit: photo ? iron.photoCredit : "Drawing: a typical " + TYPE_ADJECTIVES[iron.type] + " iron"
+  };
+}
+// A card only shows a limitation that is specific to that iron. "Prices change…" is said once at the
+// bottom, and sold-out irons are never on a card (Leon, 30 Nov).
+function specificLimitation(card) {
+  const L = Scoring.WORDING.limitation;
+  const text = card.limitation && card.limitation.text;
+  const generic = [L.price.text.split(";")[0], L.soldOut.text];
+  return (text && !generic.some(function (g) { return text.indexOf(g) === 0; })) ? card.limitation : null;
+}
+function matchBar(match) {
+  const filled = { great: 3, good: 2, worth: 1 }[match.level];
+  let html = "";
+  for (let k = 1; k <= 3; k++) html += "<i" + (k <= filled ? ' class="on" style="--seg:' + k + '"' : "") + "></i>";
+  return '<span class="r-bar" aria-hidden="true">' + html + "</span>";
+}
+function ratingDots(value) {   // 5 dots, rounded to the nearest half dot
+  const halves = Math.round(value * 2);
+  let html = "";
+  for (let d = 1; d <= 5; d++) html += '<i class="' + (halves >= d * 2 ? "full" : halves === d * 2 - 1 ? "half" : "") + '"></i>';
+  return '<span class="r-dots" role="img" aria-label="' + value + ' out of 5">' + html + "</span>";
+}
+
+// --- The whole results page for one result ---
 function renderResults(result) {
-  // Verdict: the first sentence is the heading, the rest follows with its sources
+  shown = result;
+  selected = 0;   // the Best match is selected first
+  const W = Scoring.WORDING;
+
+  // 1. Verdict: the first sentence is the heading; "The catch…" for the whole type under it
   const verdict = result.verdict.text;
   const cut = verdict.indexOf(". ") + 1;
   document.getElementById("results-title").textContent = verdict.slice(0, cut);
-  fillSentence(document.getElementById("verdict-text"), verdict.slice(cut).trim(), result.verdict.sources);
-  fillSentence(document.getElementById("starting-point"), result.startingPoint.text, result.startingPoint.sources);
-
-  // "Nothing matched…" or "Only [n] new set(s) fit your budget…" (only when it applies)
+  document.getElementById("verdict-text").innerHTML = esc(verdict.slice(cut).trim()) + citeHtml(result.verdict.sources);
+  const catchLine = W.tradeOff[result.verdict.type];
+  document.getElementById("verdict-catch").innerHTML = esc(catchLine.text) + citeHtml(catchLine.sources);
   const note = document.getElementById("budget-note");
   note.hidden = !result.noMatch;
-  if (result.noMatch) fillSentence(note, result.noMatch.text, result.noMatch.sources);
+  note.innerHTML = result.noMatch ? esc(result.noMatch.text) + citeHtml(result.noMatch.sources) : "";
 
-  // The 3 cards
-  const list = document.getElementById("shortlist");
-  list.innerHTML = "";
-  result.cards.forEach(function (card, i) { list.append(buildCard(card, i)); });
+  // 2. The podium: 3 tabs. Each shows only label, photo, brand, model, price, match and the hint.
+  document.getElementById("podium").innerHTML = result.cards.map(function (card, k) {
+    const iron = card.iron, image = imageFor(iron);
+    return '<button type="button" role="tab" class="r-pick ' + SLOT_CLASSES[k] + '" id="tab-' + k + '" aria-controls="detail"' +
+      ' aria-selected="' + (k === 0) + '" tabindex="' + (k === 0 ? 0 : -1) + '" style="--order:' + REVEAL_ORDER[k] + '">' +
+      '<span class="caps r-slot"><span class="num">0' + (k + 1) + "</span> " + esc(card.label) + "</span>" +
+      '<span class="r-tile"><img src="' + esc(image.src) + '" alt="" width="' + image.size + '" height="' + image.size + '"></span>' +
+      '<span class="r-brand">' + esc(iron.brand) + '</span><span class="r-model">' + esc(iron.model) + "</span>" +
+      '<span class="r-price">' + esc(priceText(iron)) + (iron.setSize ? " · " + esc(setText(iron)) : "") + "</span>" +
+      '<span class="r-match">' + matchBar(card.match) + esc(card.match.words) + "</span>" +
+      '<span class="r-hint" aria-hidden="true"></span></button>';
+  }).join("");
   const labelLine = document.getElementById("label-line");
   labelLine.hidden = !result.labelLine;
   labelLine.textContent = result.labelLine || "";
 
-  // Tips that apply
-  const tips = document.getElementById("tips-list");
-  tips.innerHTML = "";
-  result.tips.forEach(function (tip) {
-    const li = document.createElement("li");
-    fillSentence(li, tip.text, tip.sources);
-    tips.append(li);
-  });
+  // 4. Compare your 3 (columns in label order 01, 02, 03); the headings also choose an iron
+  document.getElementById("compare-head").innerHTML = '<th scope="col"><span class="sr-only">Feature</span></th>' +
+    result.cards.map(function (card, k) {
+      return '<th scope="col" data-col="' + k + '"><button type="button" class="r-col-btn" data-select="' + k + '"' +
+        ' aria-label="Show details for ' + esc(card.iron.name) + '"><span class="r-t-brand">' + esc(card.iron.brand) +
+        '</span><span class="r-t-model">' + esc(card.iron.model) + "</span></button></th>";
+    }).join("");
+  document.getElementById("compare-body").innerHTML = RATING_NAMES.map(function (pair) {
+    return '<tr><th scope="row">' + pair[1] + "</th>" + result.cards.map(function (card, k) {
+      return '<td data-col="' + k + '">' + ratingDots(card.iron.ratings[pair[0]]) + "</td>";
+    }).join("") + "</tr>";
+  }).join("") + '<tr class="r-price-row"><th scope="row">Price</th>' + result.cards.map(function (card, k) {
+    return '<td data-col="' + k + '">' + esc(priceText(card.iron)) + (card.iron.setSize ? '<span class="r-set"> · ' + esc(setText(card.iron)) + "</span>" : "") + "</td>";
+  }).join("") + "</tr>";
 
-  // Screen readers: one short summary of the result
+  // 5. Good to know, and 7. the end (said once): "Prices change…" and "starting point, not a fitting"
+  document.getElementById("tips-list").innerHTML = result.tips.map(function (tip) {
+    return "<li>" + esc(tip.text) + citeHtml(tip.sources) + "</li>";
+  }).join("");
+  const dates = result.cards.map(function (c) { return c.iron.priceChecked; })
+    .filter(function (d, i, all) { return d && /^\d{1,2} \w+ \d{4}$/.test(d) && all.indexOf(d) === i; });
+  const prices = document.getElementById("prices-line");
+  prices.hidden = dates.length === 0;
+  prices.textContent = dates.length ? "Prices change; we checked them on " + dates.join(" and ") + "." : "";   // Leon's line, said once for all 3
+  document.getElementById("starting-point").innerHTML = esc(result.startingPoint.text) + citeHtml(result.startingPoint.sources);
+
+  updateSelection();
+  showDetail(false);
+
+  // Screen readers: the verdict and the 3 irons, read out once
   const announcer = document.getElementById("results-announcer");
   announcer.textContent = "";
   setTimeout(function () {
-    announcer.textContent = verdict.slice(0, cut) + " " + result.cards.map(function (c) {
-      return c.label + ": " + c.iron.name + ".";
-    }).join(" ");
+    announcer.textContent = verdict.slice(0, cut) + " " + result.cards.map(function (c) { return c.label + ": " + c.iron.name + "."; }).join(" ");
   }, 300);
 }
 
-// One result card. i = 0, 1, 2 (the first one is wide on laptop)
-function buildCard(card, i) {
-  const iron = card.iron;
-  const article = make("article", "iron-card" + (i === 0 ? " is-first" : ""));
-  article.style.setProperty("--i", i);   // used to stagger the cards appearing
-  article.setAttribute("aria-labelledby", "card-" + i + "-title");
+// 3. The detail panel for the selected iron
+function detailHtml(card, k) {
+  const iron = card.iron, W = Scoring.WORDING;
+  const limitation = specificLimitation(card);
+  // The full price line, like the card: price + set size, "on offer from", over budget, approx. / Price to check
+  let price = esc(priceText(iron)) + (iron.setSize ? " · " + esc(setText(iron)) : "");
+  if (iron.offerFromCHF) price += " · on offer from CHF " + Scoring.formatChf(iron.offerFromCHF);
+  if (card.overBudget) price += ' <span class="r-over">' + esc(card.overBudget) + "</span>";
+  const before = (limitation || card.leftHandedCheck) ? '<div class="r-before"><h3 class="caps">Before you buy</h3>' +
+      (limitation ? "<p>" + esc(limitation.text) + citeHtml(limitation.sources) + "</p>" : "") +
+      (card.leftHandedCheck ? "<p>" + esc(card.leftHandedCheck.text) + "</p>" : "") + "</div>" : "";
+  const ownCatch = iron.type !== shown.verdict.type ? W.tradeOff[iron.type] : null;   // only if its type differs from the verdict
+  return '<header class="r-detail-head"><p class="caps r-slot"><span class="num">0' + (k + 1) + "</span> " + esc(card.label) + "</p>" +
+    '<h2 id="detail-title" tabindex="-1">' + esc(iron.name) + "</h2>" +
+    '<p class="r-price-line">' + price + "</p>" +
+    '<p class="r-credit">' + esc(imageFor(iron).credit) + "</p></header>" +
+    '<div class="r-cols"><div class="r-why"><h3 class="caps">Why it suits you</h3><ol class="r-reasons">' +
+    card.reasons.map(function (r) { return "<li><span>" + esc(r.text) + citeHtml(r.sources) + "</span></li>"; }).join("") + "</ol>" +
+    (card.alsoLook ? '<p class="r-also">' + esc(card.alsoLook) + "</p>" : "") + "</div>" +
+    '<div class="r-side">' + before +
+    (ownCatch ? '<p class="r-own-catch">' + esc(ownCatch.text) + citeHtml(ownCatch.sources) + "</p>" : "") +
+    (iron.productUrl ? '<a class="button small r-shop" href="' + esc(iron.productUrl) + '" target="_blank" rel="noopener">Shop page' +
+      '<span class="sr-only"> for ' + esc(iron.name) + ' (opens in a new tab)</span><span class="arrow" aria-hidden="true">' +
+      '<svg viewBox="0 0 16 16" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a>' : "") +
+    "</div></div>";
+}
 
-  // Photo on a soft square tile, or a drawing of the iron type when there is no photo yet
-  const media = make("figure", "iron-media");
-  const tile = make("div", "iron-tile");
-  const showPhoto = SHOW_PHOTOS && iron.photo;
-  if (showPhoto) {
-    const img = document.createElement("img");
-    img.src = iron.photo;
-    img.alt = iron.name;
-    img.width = 1000; img.height = 1000;
-    img.loading = "lazy";
-    tile.append(img);
-  } else {
-    const drawing = document.createElement("img");
-    drawing.className = "drawing";
-    drawing.src = "images/irons/drawings/" + TYPE_DRAWINGS[iron.type] + ".svg";
-    drawing.alt = "Drawing of a typical " + TYPE_ADJECTIVES[iron.type] + " iron";
-    drawing.width = 400; drawing.height = 400;   // size known in advance, so nothing jumps while loading
-    tile.append(drawing);
-  }
-  media.append(tile, make("figcaption", "credit", showPhoto ? iron.photoCredit : "Drawing: a typical " + TYPE_ADJECTIVES[iron.type] + " iron"));
+// Shows the selected iron in the panel (with a quick cross-fade, none with reduced motion)
+function showDetail(fade, afterSwap) {
+  const panel = document.getElementById("detail");
+  const put = function () {
+    panel.innerHTML = detailHtml(shown.cards[selected], selected);
+    panel.setAttribute("aria-labelledby", "tab-" + selected);
+    panel.classList.remove("is-swapping");
+    if (afterSwap) afterSwap();
+  };
+  if (!fade || reducedMotion()) { put(); return; }
+  panel.classList.add("is-swapping");
+  setTimeout(put, 180);
+}
 
-  const body = make("div", "iron-body");
+// Tabs, hints and the highlighted table column follow the selected iron
+function updateSelection() {
+  document.querySelectorAll("#podium .r-pick").forEach(function (tab, i) {
+    const isSelected = i === selected;
+    tab.setAttribute("aria-selected", String(isSelected));
+    tab.tabIndex = isSelected ? 0 : -1;
+    tab.querySelector(".r-hint").innerHTML = isSelected ? HINTS.selected + ' <span class="r-arrow">↓</span>'
+                                                        : HINTS.other + ' <span class="r-arrow">→</span>';
+  });
+  document.querySelectorAll("#compare-head [data-col], #compare-body [data-col]").forEach(function (cell) {
+    cell.classList.toggle("is-sel", Number(cell.dataset.col) === selected);
+  });
+}
 
-  // Label, name and type
-  const head = make("header", "iron-head");
-  const label = make("p", "slot caps");
-  label.append(make("span", "num", "0" + (i + 1)), " " + card.label);
-  const title = make("h2", "iron-name");
-  title.id = "card-" + i + "-title";
-  title.append(make("span", "brand", iron.brand), make("span", "model", iron.model));
-  head.append(label, title, make("p", "iron-type caps", TYPE_NAMES[iron.type]));
-
-  // Price: normal price, "on offer from", checked date / approx. / "Price to check", over budget
-  const price = make("div", "iron-price");
-  if (iron.priceUnknown) {
-    price.append(make("p", "price-main", "Price to check"));
-  } else {
-    // e.g. "CHF 1,560 · 6 irons" (the set size only when the sheet states it; Leon, 30 Nov)
-    price.append(make("p", "price-main", (iron.priceApprox ? "approx. " : "") + "CHF " + Scoring.formatChf(iron.priceCHF) +
-                                         (iron.setSize ? " · " + iron.setSize + " irons" : "")));
-    if (iron.offerFromCHF) price.append(make("p", "price-offer", "on offer from CHF " + Scoring.formatChf(iron.offerFromCHF)));
-    if (iron.priceChecked) price.append(make("p", "price-checked", /^approx/i.test(iron.priceChecked) ? iron.priceChecked : "checked " + iron.priceChecked));
-  }
-  if (card.overBudget) price.append(make("p", "price-over", card.overBudget));
-
-  // Match in words + a 3-step bar (no %)
-  const match = make("div", "match match-" + card.match.level);
-  const bar = make("span", "match-bar");
-  bar.setAttribute("aria-hidden", "true");
-  bar.append(make("span"), make("span"), make("span"));
-  match.append(bar, make("p", "match-words", card.match.words));
-
-  // Mini ratings: 5 dots each, rounded to the nearest half dot (Leon, 29 Nov)
-  const ratings = make("dl", "ratings");
-  RATING_NAMES.forEach(function (pair) {
-    const value = iron.ratings[pair[0]];
-    const row = make("div", "rating");
-    const dots = make("dd", "dots");
-    dots.setAttribute("role", "img");
-    dots.setAttribute("aria-label", value + " out of 5");
-    const halves = Math.round(value * 2);
-    for (let d = 1; d <= 5; d++) {
-      dots.append(make("span", "dot" + (halves >= d * 2 ? " is-full" : halves === d * 2 - 1 ? " is-half" : "")));
+function selectIron(k) {
+  if (!shown || k === selected) return;
+  selected = k;
+  updateSelection();
+  // Narrow screens (Leon, 30 Nov): choosing an iron other than the Best match brings the panel into view
+  // and moves focus to its heading, for keyboard and screen reader users
+  const narrow = window.matchMedia("(max-width: 899px)").matches;
+  showDetail(true, function () {
+    if (narrow && k !== 0) {
+      document.getElementById("detail").scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth", block: "start" });
+      document.getElementById("detail-title").focus({ preventScroll: true });
     }
-    row.append(make("dt", "", pair[1]), dots);
-    ratings.append(row);
   });
-  const ratingsBox = make("div", "ratings-box");
-  ratingsBox.append(ratings, make("p", "ratings-note", "Rating out of 5, based on the iron type and MyGolfSpy test scores (Leon's view, from my research)"));
+}
 
-  // Reasons, trade-off, limitation (+ left-handed check), with their sources
-  const why = make("section", "card-block why");
-  why.append(make("h3", "caps", "Why it suits you"));
-  const reasons = make("ol", "reasons");
-  card.reasons.forEach(function (r) {
-    const li = document.createElement("li");
-    const p = document.createElement("p");
-    fillSentence(p, r.text, r.sources);
-    li.append(p);
-    reasons.append(li);
+// Click, tap, Enter or Space on a card (they are real buttons) chooses that iron
+document.getElementById("podium").addEventListener("click", function (event) {
+  const tab = event.target.closest('[role="tab"]');
+  if (tab) selectIron(Number(tab.id.slice(4)));
+});
+// Arrow keys (and Home / End) move between the cards in the order you see them; Enter or Space chooses
+document.getElementById("podium").addEventListener("keydown", function (event) {
+  const tabs = Array.prototype.slice.call(document.querySelectorAll('#podium [role="tab"]'));
+  const visual = tabs.slice().sort(function (a, b) {   // side by side: left to right; one above the other: top first
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    if (ra.right <= rb.left) return -1;
+    if (rb.right <= ra.left) return 1;
+    return ra.top - rb.top;
   });
-  why.append(reasons);
-
-  const split = make("div", "card-split");
-  const trade = make("section", "trade");
-  trade.append(make("h3", "caps", "Trade-off"));
-  trade.append(fillSentence(document.createElement("p"), card.tradeOff.text, card.tradeOff.sources));
-  const next = make("section", "next-step");
-  next.append(make("h3", "caps", "Before you buy"));
-  if (card.limitation) next.append(fillSentence(document.createElement("p"), card.limitation.text, card.limitation.sources));
-  if (card.leftHandedCheck) next.append(fillSentence(document.createElement("p"), card.leftHandedCheck.text, card.leftHandedCheck.sources));
-  split.append(trade, next);
-
-  // Shop link (only when the sheet has one) and "Also worth a look"
-  const foot = make("div", "iron-foot");
-  if (card.alsoLook) foot.append(make("p", "also-look", card.alsoLook));
-  if (iron.productUrl) {
-    const link = make("a", "shop-link");
-    link.href = iron.productUrl;
-    link.target = "_blank";
-    link.rel = "noopener";
-    link.append("Shop page", make("span", "sr-only", " for " + iron.name + " (opens in a new tab)"));
-    link.insertAdjacentHTML("beforeend", '<svg aria-hidden="true" focusable="false"><use href="#out"/></svg>');
-    foot.append(link);
+  const i = visual.indexOf(document.activeElement);
+  if (i === -1) return;
+  let next = null;
+  if (event.key === "ArrowRight" || event.key === "ArrowDown") next = visual[(i + 1) % visual.length];
+  if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = visual[(i - 1 + visual.length) % visual.length];
+  if (event.key === "Home") next = visual[0];
+  if (event.key === "End") next = visual[visual.length - 1];
+  if (next) {
+    event.preventDefault();
+    tabs.forEach(function (t) { t.tabIndex = -1; });
+    next.tabIndex = 0;
+    next.focus();
   }
-
-  const summary = make("div", "iron-summary");
-  summary.append(head, price, match, ratingsBox);
-  body.append(summary, why, split);
-  if (foot.childNodes.length) body.append(foot);
-  article.append(media, body);
-  return article;
-}
-
-// Puts a sentence and its sources "(Source 2026)" into an element; returns the element
-function fillSentence(element, text, sources) {
-  element.textContent = text;
-  if (sources) {
-    const cite = document.createElement("cite");
-    cite.textContent = "(" + sources + ")";
-    element.append(" ", cite);
-  }
-  return element;
-}
-
-// Small helper: make("p", "class", "text")
-function make(tag, className, text) {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  if (text !== undefined) element.textContent = text;
-  return element;
-}
+});
+// A column heading in "Compare your 3" also chooses that iron
+document.getElementById("compare-head").addEventListener("click", function (event) {
+  const button = event.target.closest("[data-select]");
+  if (button) selectIron(Number(button.dataset.select));
+});
 
 // The scorecard: your answers, one row per shot
 function fillScorecard() {
@@ -1149,7 +1182,7 @@ function samplePath(shot, upTo) {
   Skippable with a click or Enter. With reduced motion, the results appear straight away.
 */
 function holeOut() {
-  if (reducedMotion()) { showResults(false); return; }
+  if (reducedMotion()) { showResults(); return; }
   const start = performance.now();
   const from = lastCamera;
   playing = { holeOut: true, frameId: null };
@@ -1188,7 +1221,7 @@ function endHoleOut(rise) {
   cancelAnimationFrame(playing.frameId);
   playing = null;
   app.classList.remove("is-playing");
-  showResults(rise);
+  showResults();
 }
 
 // Puts back everything the dive faded out (used when a new round starts)

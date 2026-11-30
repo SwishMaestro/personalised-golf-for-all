@@ -599,109 +599,142 @@ legend { padding: 0; margin-bottom: 10px; }
 }
 
 /* =========================================================
-   8. RESULTS SCREEN (Stop 2, 30 Nov; "D, refined" like the example card on the home page)
-   Phone: everything in one column. Laptop (section 9): the Best match is a wide card,
-   Best value and Also great sit side by side below it.
+   8. RESULTS SCREEN (style C "Mix", chosen by Leon on 30 Nov after comparing design/results-a, -b and -c)
+   Centred verdict, a podium of 3 irons (a tab list), one detail panel for the selected iron,
+   "Compare your 3", Good to know, Your answers, the end. Classes start with "r-".
    ========================================================= */
-.results { max-width: var(--max); margin-inline: auto; padding-block: clamp(8px, 3vh, 40px) 56px; }
+.results { --ease: cubic-bezier(0.22, 0.61, 0.36, 1);   /* calm ease-out, no bounce */
+           max-width: 1180px; margin-inline: auto; padding-block: clamp(8px, 3vh, 40px) 56px; }
 .results cite { font-style: normal; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
-
-/* The verdict: the iron type first */
-.verdict { max-width: 50rem; margin-bottom: clamp(28px, 5vw, 48px); }
-.results-kicker { margin: 0 0 14px; color: var(--brass-ink); }
-.results h1 { margin: 0 0 14px; font: 400 clamp(2.4rem, 5.6vw, 4.2rem)/1.02 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
-.results h1:focus { outline: none; }   /* focus is moved here by script.js; it isn't a control */
-.verdict-text { margin: 0 0 20px; max-width: 40em; font-size: 1.08rem; }
-.budget-note { margin: 0 0 20px; padding: 14px 18px; border-left: 3px solid var(--brass-ink); border-radius: 0 10px 10px 0; background: var(--sand); font-weight: 500; }
-.starting-point { margin: 0; padding-top: 16px; border-top: 1px solid var(--line-strong); color: var(--muted); font-size: 0.95rem; }
 .results-error { margin: 0 0 24px; padding: 16px 18px; border: 1px solid var(--brass-ink); border-radius: 10px; background: var(--paper); font-weight: 500; }
 
-/* The 3 cards */
-.shortlist { display: grid; gap: 20px; }
-.iron-card {
-  display: grid; overflow: hidden;
-  background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
-  box-shadow: 0 30px 60px -44px rgba(38, 42, 36, 0.45);
+/* 1. The verdict: centred, with a thin gold line */
+.r-verdict { max-width: 46rem; margin: 0 auto clamp(32px, 5vw, 52px); text-align: center; }
+.r-kicker { margin: 0 0 14px; color: var(--brass-ink); }
+.results h1 { margin: 0; font: 400 clamp(2.25rem, 1.72rem + 2.25vw, 3.75rem)/1.04 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }   /* about 36px on phone, 60px on laptop */
+.results h1:focus { outline: none; }   /* focus is moved here by script.js; it isn't a control */
+.r-rule { display: block; width: 72px; height: 1px; margin: 22px auto 20px; background: var(--brass-ink); transform-origin: center; }
+.r-verdict-text { margin: 0 auto 14px; max-width: 38em; font-size: 1.05rem; }
+.r-catch { margin: 0 auto; max-width: 36em; font-size: 0.95rem; color: var(--muted); }
+.r-note { margin: 18px auto 0; max-width: 36em; padding: 12px 16px; border-radius: 10px; background: var(--sand); font-weight: 500; }
+
+/* 2. The podium: 3 cards that work as tabs. Phone: Best match first, full width, then two side by side. */
+.r-podium { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
+.r-pick {
+  display: flex; flex-direction: column; min-width: 0; min-height: 44px;
+  padding: 12px 12px 14px; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+  background: var(--paper); border: 1.5px solid var(--line); border-radius: 20px;
+  box-shadow: 0 18px 36px -32px rgba(38, 42, 36, 0.45);
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
-/* Photo (or drawing) on a soft white tile; the credit in small text underneath */
-.iron-media { margin: 0; padding: 18px 18px 0; }
-.iron-tile { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #FFFFFF; }
-.iron-tile img { width: 100%; height: 100%; object-fit: contain; }
-.iron-tile .drawing { width: 84%; height: 84%; object-fit: contain; }   /* Leon's drawings (images/irons/drawings/) */
-.credit { margin-top: 8px; font-size: 0.72rem; color: var(--muted); }
+.r-pick[aria-selected="true"] { border-color: var(--deep); transform: translateY(-4px); box-shadow: 0 26px 44px -30px rgba(38, 42, 36, 0.55); }
+.r-pick:active { transform: scale(0.98); }   /* phone: a quick press effect when tapped */
+.r-pick:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+.r-pick-best { grid-column: 1 / -1; }
+.r-pick .r-slot { display: block; margin: 0 0 10px; font-size: 0.68rem; color: var(--brass-ink); }
+.r-slot .num { margin-right: 4px; }
+.r-pick .r-brand { display: block; margin-top: 12px; font: 500 0.7rem/1.3 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.r-pick .r-model { display: block; margin-top: 2px; font: 400 clamp(1.35rem, 1.1rem + 1vw, 1.9rem)/1.05 var(--serif); font-variant-numeric: lining-nums; overflow-wrap: anywhere; }
+.r-pick-best .r-model { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.5rem); }
+.r-pick .r-price { display: block; margin-top: 8px; font-size: 0.92rem; font-weight: 500; font-variant-numeric: lining-nums; }
+.r-match { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; font-size: 0.92rem; font-weight: 500; }
+.r-bar { display: inline-grid; grid-template-columns: repeat(3, 18px); gap: 4px; }
+.r-bar i { position: relative; height: 6px; overflow: hidden; border-radius: 3px; background: var(--line); }
+.r-bar i.on::after { content: ""; position: absolute; inset: 0; background: var(--deep); transform-origin: left; }
+/* The hint that shows the cards can be chosen (Leon, 30 Nov). Always visible, so phones see it too. */
+.r-hint { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font: 500 0.8rem/1.3 var(--sans); color: var(--deep); }
+.r-hint .r-arrow { display: inline-block; transition: transform 0.2s var(--ease); }
+.r-pick[aria-selected="true"] .r-hint { color: var(--muted); }
+.r-label-line { margin: 20px auto 0; max-width: 46rem; text-align: center; font-size: 0.86rem; color: var(--muted); }
 
-.iron-body { padding: 4px clamp(18px, 3vw, 32px) 24px; }
-.iron-summary { display: grid; gap: 16px; padding-block: 14px 22px; border-bottom: 1px solid var(--line-strong); }
-.slot { margin: 0 0 8px; color: var(--brass-ink); }
-.slot .num { margin-right: 4px; }
-.iron-name { margin: 0; display: flex; flex-direction: column; gap: 4px; }
-.iron-name .brand { font: 500 0.78rem/1.2 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
-.iron-name .model { font: 400 clamp(2rem, 4.6vw, 2.7rem)/1.02 var(--serif); font-variant-numeric: lining-nums; }
-.iron-type { margin: 10px 0 0; font-size: 0.68rem; color: var(--deep); }
+/* 3. Photo tiles: square, cream gradient; "multiply" makes the white photo backgrounds disappear */
+.r-tile { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 8%; overflow: hidden; border-radius: 16px;
+          background: radial-gradient(120% 95% at 50% 36%, #F8F2E6 0%, #EFE7D6 60%, #E7DEC9 100%); }
+.r-tile::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 9%; height: 7%; border-radius: 50%;
+                 background: radial-gradient(closest-side, rgba(38, 42, 36, 0.16), rgba(38, 42, 36, 0)); }   /* soft shadow under the club */
+.r-tile img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform 0.2s var(--ease); }
 
-/* Price: normal price, "on offer from", checked date, over budget */
-.iron-price p { margin: 0; }
-.price-main { font-size: 1.2rem; font-weight: 500; font-variant-numeric: lining-nums; }
-.price-offer { font-size: 0.92rem; color: var(--deep); }
-.price-checked { font: 0.72rem/1.5 var(--mono); color: var(--muted); }
-.iron-price .price-over { margin-top: 4px; font-size: 0.9rem; font-weight: 500; color: var(--brass-ink); }
+/* Hover (mouse only) and keyboard focus look the same: lift, stronger shadow, green border, photo 1.03, arrow slides */
+@media (hover: hover) {
+  .r-pick:hover { transform: translateY(-4px); border-color: var(--deep); box-shadow: 0 30px 48px -30px rgba(38, 42, 36, 0.6); }
+  .r-pick:hover .r-tile img { transform: scale(1.03); }
+  .r-pick:hover .r-arrow { transform: translateX(4px); }
+}
+.r-pick:focus-visible { transform: translateY(-4px); border-color: var(--deep); box-shadow: 0 30px 48px -30px rgba(38, 42, 36, 0.6); }
+.r-pick:focus-visible .r-tile img { transform: scale(1.03); }
+.r-pick:focus-visible .r-arrow { transform: translateX(4px); }
 
-/* Match in words + a 3-step bar (no %) */
-.match { display: flex; align-items: center; gap: 12px; }
-.match-words { margin: 0; font-weight: 500; }
-.match-bar { display: inline-grid; grid-template-columns: repeat(3, 22px); gap: 4px; }
-.match-bar span { height: 6px; border-radius: 3px; background: var(--line); }
-.match-great .match-bar span,
-.match-good .match-bar span:nth-child(-n+2),
-.match-worth .match-bar span:first-child { background: var(--deep); }
+/* 5. The detail panel for the selected iron */
+.r-detail { margin-top: clamp(28px, 4vw, 44px); padding: clamp(20px, 3vw, 36px); border: 1px solid var(--line); border-radius: 22px; background: var(--paper);
+            scroll-margin-top: 16px; transition: opacity 0.18s var(--ease); }
+.r-detail.is-swapping { opacity: 0; }   /* quick cross-fade when another iron is chosen */
+.r-detail-head { padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid var(--line-strong); }
+.r-detail-head .r-slot { margin: 0 0 6px; font-size: 0.68rem; color: var(--brass-ink); }
+.r-detail h2 { margin: 0 0 8px; font: 400 clamp(1.9rem, 1.4rem + 1.8vw, 2.8rem)/1.05 var(--serif); font-variant-numeric: lining-nums; }
+.r-detail h2:focus { outline: none; }
+.r-detail h2:focus-visible { outline: 3px solid var(--deep); outline-offset: 4px; border-radius: 4px; }
+.r-price-line { margin: 0; font-size: 0.95rem; font-variant-numeric: lining-nums; }
+.r-price-line .r-over { color: var(--brass-ink); font-weight: 500; }
+.r-credit { margin: 8px 0 0; font-size: 0.72rem; color: var(--muted); }
+.r-cols { display: grid; gap: 24px; }
+.r-cols h3 { margin: 0 0 14px; font-size: 0.72rem; color: var(--muted); }
+.r-reasons { margin: 0; padding: 0; list-style: none; counter-reset: w; display: grid; gap: 14px; }
+.r-reasons li { counter-increment: w; display: grid; grid-template-columns: 2.2rem 1fr; }
+.r-reasons li::before { content: "0" counter(w); padding-top: 3px; font: 500 0.78rem var(--mono); color: var(--brass-ink); }
+.r-also { margin: 20px 0 0; font-size: 0.92rem; color: var(--muted); }
+.r-side > * + * { margin-top: 18px; }
+.r-before { padding: 18px 20px; border-radius: 14px; background: var(--deep); color: var(--on-dark); }
+.r-before h3 { color: var(--brass); }
+.r-before p { margin: 0; }
+.r-before p + p { margin-top: 10px; }
+.r-before cite { color: rgba(244, 239, 227, 0.8); }
+.r-side .r-own-catch { margin: 0; font-size: 0.92rem; color: var(--muted); }
+.button.small.r-shop { min-height: 44px; text-decoration: none; }   /* touch target at least 44px */
+.r-shop .arrow svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 
-/* Mini ratings: 5 dots each, half dots allowed */
-.ratings { margin: 0; display: grid; gap: 7px; }
-.rating { display: grid; grid-template-columns: 7rem auto; align-items: center; }
-.rating dt { font-size: 0.9rem; color: var(--muted); }
-.dots { margin: 0; display: flex; gap: 5px; }
-.dot { width: 11px; height: 11px; border: 1.5px solid var(--deep); border-radius: 50%; }
-.dot.is-full { background: var(--deep); }
-.dot.is-half { background: linear-gradient(90deg, var(--deep) 50%, transparent 50%); }
-.ratings-note { margin: 10px 0 0; max-width: 32em; font-size: 0.74rem; color: var(--muted); }
+/* 6. Compare your 3: the selected iron's column is highlighted; the headings also choose an iron */
+.r-compare { margin-top: clamp(40px, 6vw, 64px); }
+.r-compare h2, .r-tips h2 { margin: 0 0 12px; font-size: 0.75rem; color: var(--muted); }
+.r-table-wrap { overflow-x: auto; }
+.r-compare table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: lining-nums; }
+.r-compare th, .r-compare td { padding: 10px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); background: var(--stone); }
+.r-compare thead th { padding: 4px; vertical-align: bottom; }
+.r-compare tbody th { font-weight: 400; font-size: 0.9rem; color: var(--muted); white-space: nowrap; }
+.r-compare .is-sel { background: #EFE5CF; }
+.r-col-btn { display: flex; flex-direction: column; align-items: flex-start; width: 100%; min-height: 44px; padding: 6px; border: 0; border-radius: 8px; background: transparent; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.r-col-btn:focus-visible { outline: 3px solid var(--deep); outline-offset: 1px; }
+.r-col-btn .r-t-brand { font: 500 0.62rem/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.r-col-btn .r-t-model { font: 400 1.05rem/1.15 var(--serif); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.r-dots { display: inline-flex; gap: 4px; }
+.r-dots i { width: 10px; height: 10px; border: 1.5px solid var(--deep); border-radius: 50%; }
+.r-dots i.full { background: var(--deep); }
+.r-dots i.half { background: linear-gradient(90deg, var(--deep) 50%, transparent 50%); }
+.r-price-row td { font-size: 0.88rem; font-weight: 500; }
+.r-rating-note { margin: 10px 0 0; font-size: 0.74rem; color: var(--muted); }
 
-/* Reasons, trade-off and "Before you buy" reuse the home page card styles (section 6) */
-.iron-card h3 { margin: 0 0 12px; font-size: 0.7rem; color: var(--muted); }
-.iron-card .next-step h3 { color: var(--brass); }
-.iron-card .next-step p + p { margin-top: 10px; }
-.iron-card .card-split { padding-block: 22px 20px; }
-.iron-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 16px; border-top: 1px solid var(--line); }
-.also-look { margin: 0; font-size: 0.92rem; color: var(--muted); }
-.shop-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; color: var(--deep); text-underline-offset: 4px; }
-.shop-link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* 7. Good to know, Your answers (closed at first), the end */
+.r-tips, .r-answers, .r-end { max-width: 46rem; }
+.r-tips { margin-top: 48px; }
+.r-tips ul { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.r-tips li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.97rem; }
+.r-answers { margin-top: 32px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--paper); }
+.r-answers summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 20px; cursor: pointer; list-style: none;
+                     font-size: 0.75rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.r-answers summary::-webkit-details-marker { display: none; }
+.r-answers summary::after { content: "+"; font-size: 1.1rem; letter-spacing: 0; color: var(--deep); }
+.r-answers[open] summary::after { content: "–"; }
+.r-answers summary:focus-visible { outline: 3px solid var(--deep); outline-offset: -3px; }
+.r-answers .card-table { border-top: 2px solid var(--deep); }
+.r-end { margin-top: 36px; color: var(--muted); font-size: 0.92rem; }
+.r-end p { margin: 0 0 10px; }
+.r-end .button { margin-top: 18px; }
 
 /* "Photos belong to their brands…" (results page and home page How it works) */
 .photo-note { margin: 28px 0 24px; font-size: 0.78rem; color: var(--muted); }
-.results .photo-note { margin-top: 0; }
+.results .photo-note { margin: 0 0 10px; }
 #how .photo-note { margin: 28px 0 0; }
 
-/* What the 3 labels mean, under the cards */
-.label-line { max-width: 50rem; margin: 18px 0 0; font-size: 0.88rem; color: var(--muted); }
-
-/* Tips that apply */
-.tips { max-width: 50rem; margin-top: clamp(40px, 6vw, 64px); }
-.tips h2, .scorecard h2 { margin: 0; font-size: 0.75rem; color: var(--muted); }
-.tips-list { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
-.tips-list li { padding-block: 14px; border-bottom: 1px solid var(--line); font-size: 0.98rem; }
-
-/* The scorecard of your answers */
-.scorecard {
-  max-width: 50rem; margin: clamp(40px, 6vw, 64px) 0 32px; overflow: hidden;
-  border: 1px solid var(--line-strong); border-radius: 14px; background: var(--paper);
-}
-.scorecard-head { padding: 16px 22px; border-bottom: 2px solid var(--deep); }
-
-/* Motion: the verdict rises after the dive into the cup, then the cards appear one after another.
-   Nothing moves with reduced motion (section 10). */
-.results.is-rising .verdict { animation: card-rise 0.9s var(--slow) both; }
-@keyframes card-rise { from { transform: translateY(40px); opacity: 0; } }
-.results.is-revealing .iron-card { animation: card-in 0.7s var(--slow) both; animation-delay: calc(0.2s + var(--i) * 0.16s); }
-@keyframes card-in { from { transform: translateY(18px); opacity: 0; } }
+/* The scorecard table inside "Your answers" */
 .card-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: lining-nums; }
 .card-table th { padding: 10px 12px; text-align: left; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); background: var(--stone); border-bottom: 1px solid var(--line); }
 .card-table td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -714,6 +747,45 @@ legend { padding: 0; margin-bottom: 10px; }
 .ranked-list li { counter-increment: rank; display: grid; grid-template-columns: 1.4em 1fr; align-items: baseline; }   /* long names wrap under the name, not the number */
 .ranked-list li + li { margin-top: 4px; }
 .ranked-list li::before { content: counter(rank); font: 500 0.8rem var(--mono); color: var(--brass-ink); }
+
+/* Laptop (900px and wider): the podium, Best match in the middle and about 15% bigger */
+@media (min-width: 900px) {
+  .r-podium { grid-template-columns: 1fr 1.15fr 1fr; gap: 22px; align-items: end; }   /* side cards aligned to its bottom */
+  .r-pick { padding: 16px 16px 18px; }
+  .r-pick-best { grid-column: auto; order: 2; padding: 18px 18px 20px; }
+  .r-pick-value { order: 1; }
+  .r-pick-also { order: 3; }
+  .r-cols { grid-template-columns: 1.4fr 1fr; gap: 40px; }
+}
+/* Phones: "02 Closest value" fits on one line; the compare table fits at 375px with a sticky first column */
+@media (max-width: 599px) {
+  .r-pick:not(.r-pick-best) .r-slot { letter-spacing: 0.12em; }
+  .r-compare th, .r-compare td { padding: 8px 4px; }
+  .r-compare tbody th { position: sticky; left: 0; z-index: 1; padding-right: 8px; font-size: 0.8rem; }
+  .r-compare thead th:first-child { position: sticky; left: 0; z-index: 1; }
+  .r-col-btn .r-t-brand, .r-price-row .r-set { display: none; }
+  .r-col-btn .r-t-model { font-size: 0.92rem; }
+  .r-dots { gap: 3px; }
+  .r-dots i { width: 8px; height: 8px; border-width: 1.3px; }
+  .r-price-row td { font-size: 0.76rem; }
+}
+
+/* The reveal after the hole-out (about 1.4 s): the verdict fades up and the gold line draws, the photos rise
+   one after another (Best match last, with a tiny scale-in), the match bars fill, then the detail panel fades in.
+   Nothing moves with reduced motion (section 10). */
+.results.is-revealing .r-verdict h1, .results.is-revealing .r-kicker, .results.is-revealing .r-verdict-text { animation: r-fade-up 0.45s var(--ease) both; }
+.results.is-revealing .r-rule { animation: r-draw 0.45s var(--ease) 0.3s both; }
+.results.is-revealing .r-catch, .results.is-revealing .r-note { animation: r-fade 0.4s var(--ease) 0.35s both; }
+.results.is-revealing .r-pick { animation: r-rise 0.5s var(--ease) both; animation-delay: calc(0.55s + var(--order) * 0.12s); }
+.results.is-revealing .r-pick-best { animation-name: r-rise-best; }
+.results.is-revealing .r-bar i.on::after { animation: r-fill 0.3s var(--ease) both; animation-delay: calc(0.9s + var(--order) * 0.08s + var(--seg) * 0.06s); }
+.results.is-revealing .r-detail, .results.is-revealing .r-label-line { animation: r-fade 0.4s var(--ease) 1s both; }
+@keyframes r-fade-up { from { opacity: 0; transform: translateY(12px); } }
+@keyframes r-fade { from { opacity: 0; } }
+@keyframes r-draw { from { transform: scaleX(0); } }
+@keyframes r-rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes r-rise-best { from { opacity: 0; transform: translateY(24px) scale(1.03); } }
+@keyframes r-fill { from { transform: scaleX(0); } }
 
 /* =========================================================
    9. LAPTOP LAYOUT (1024px and wider)
@@ -741,20 +813,6 @@ legend { padding: 0; margin-bottom: 10px; }
   .app[data-screen="questions"] .content[data-more-below] { --fade-bottom: 40px; }
   .q-card { --leave-x: -28px; --leave-y: 0px; padding: 30px 32px 24px; }   /* the hole is on the left */
   .hole-caption { display: block; padding: 12px 32px 22px; max-width: 46em; }
-
-  /* Results (Leon, 29 Nov: layout A): the Best match is a wide card (photo left, details right),
-     Best value and Also great sit side by side below it */
-  .shortlist { grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
-  .iron-card.is-first { grid-column: 1 / -1; grid-template-columns: minmax(280px, 0.75fr) 1.25fr; }
-  .iron-card.is-first .iron-media { padding: 28px 0 28px 28px; }
-  .iron-card.is-first .iron-tile { aspect-ratio: 1; }
-  .iron-card:not(.is-first) .iron-tile { aspect-ratio: 16 / 9; }   /* the two lower cards: a lower tile */
-  .iron-card.is-first .iron-body { padding: 14px 36px 28px; }
-  /* In the wide card: name and price on the left, match and ratings on the right */
-  .iron-card.is-first .iron-summary { grid-template-columns: 1fr 1fr; column-gap: 36px; align-items: start; }
-  .iron-card.is-first .iron-head, .iron-card.is-first .iron-price { grid-column: 1; }
-  .iron-card.is-first .match { grid-column: 2; grid-row: 1; align-self: end; }
-  .iron-card.is-first .ratings-box { grid-column: 2; grid-row: 2; }
 }
 
 /* Short laptop screens (e.g. 1024 × 768): slightly tighter spacing in the question card so more
@@ -777,7 +835,10 @@ legend { padding: 0; margin-bottom: 10px; }
 @media (prefers-reduced-motion: reduce) {
   .q-card, .button, .button .arrow, .option, .option input, .marker-tip, .content, .q-nav::before { transition: none; }
   .q-card.is-leaving { transform: none; opacity: 1; }
-  #flag-cloth, .clouds span, .marker.is-new, .option.is-ranked .rank,
-  .results.is-rising .verdict, .results.is-revealing .iron-card { animation: none; }
+  #flag-cloth, .clouds span, .marker.is-new, .option.is-ranked .rank { animation: none; }
+  .results *, .results *::after { animation: none !important; }   /* results: no reveal */
+  .r-pick, .r-pick:hover, .r-pick:focus-visible, .r-pick:active, .r-pick[aria-selected="true"] { transform: none; transition: border-color 0.2s, box-shadow 0.2s; }
+  .r-pick .r-tile img, .r-pick .r-arrow { transform: none !important; transition: none; }
+  .r-detail { transition: none; }
   .clouds { display: none; }
 }

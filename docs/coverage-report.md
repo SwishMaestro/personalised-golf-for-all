@@ -1,7 +1,7 @@
 <!-- Written automatically by tests/coverage.js (Claude, AI, for Leon). Re-run: node tests/coverage.js -->
 # Coverage report
 
-Run on 2026-11-30 with 40 irons (data/irons.json) and scoring.js. Took 103 s.
+Run on 2026-11-30 with 40 irons (data/irons.json) and scoring.js. Took 105 s.
 
 Level-fit weight: 3 (level fit ratings: first type 5, second type 3, other 1).
 
