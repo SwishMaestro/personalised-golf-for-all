@@ -382,9 +382,219 @@ function startQuestionnaire() {
   showQuestion(0, false);
 }
 
-// The results screen (PLACEHOLDER): your answers as a scorecard.
-// rise = true: the scorecard rises up (after the dive into the cup).
+/* ---------------------------------------------------------
+   RESULTS (Stop 2, 30 Nov). The iron list (data/irons.json, made by tools/build_irons.js) is
+   loaded once when the page opens. scoring.js turns the answers into the result; the functions
+   below only put that result on the page, using the exact wording scoring.js returns.
+   --------------------------------------------------------- */
+const ironsReady = fetch("data/irons.json")
+  .then(function (response) {
+    if (!response.ok) throw new Error("data/irons.json: " + response.status);
+    return response.json();
+  })
+  .catch(function () { return null; });   // e.g. index.html opened as a file: the page shows a message instead
+
+// rise = true: the verdict rises up after the dive into the cup (never with reduced motion)
 function showResults(rise) {
+  fillScorecard();
+  ironsReady.then(function (irons) {
+    const error = document.getElementById("results-error");
+    error.hidden = Boolean(irons);
+    if (irons) renderResults(Scoring.recommend(answers, irons));
+    showScreen("results");
+    const motion = !reducedMotion();
+    screens.results.classList.toggle("is-rising", Boolean(rise) && motion);
+    // Cards appear one after another (CSS, section 8). Removing and re-adding the class restarts it.
+    screens.results.classList.remove("is-revealing");
+    void screens.results.offsetWidth;
+    screens.results.classList.toggle("is-revealing", motion);
+    document.getElementById("results-title").focus();
+  });
+}
+
+// Names used on the page for the 4 iron types, and the drawing for each
+const TYPE_NAMES = { "game improvement": "Game improvement", "players' distance": "Players' distance",
+                     "players' cavity": "Players' cavity", "blade": "Blade" };
+const TYPE_DRAWINGS = { "game improvement": "head-game-improvement", "players' distance": "head-players-distance",
+                        "players' cavity": "head-players-cavity", "blade": "head-blade" };
+// Used in "a typical … iron" (drawing caption and its screen-reader label)
+const TYPE_ADJECTIVES = { "game improvement": "game-improvement", "players' distance": "players' distance",
+                          "players' cavity": "players' cavity", "blade": "blade" };
+const RATING_NAMES = [["forgiveness", "Forgiveness"], ["distance", "Distance"], ["accuracy", "Accuracy"],
+                      ["launch", "Launch"], ["feel", "Feel"]];
+
+function renderResults(result) {
+  // Verdict: the first sentence is the heading, the rest follows with its sources
+  const verdict = result.verdict.text;
+  const cut = verdict.indexOf(". ") + 1;
+  document.getElementById("results-title").textContent = verdict.slice(0, cut);
+  fillSentence(document.getElementById("verdict-text"), verdict.slice(cut).trim(), result.verdict.sources);
+  fillSentence(document.getElementById("starting-point"), result.startingPoint.text, result.startingPoint.sources);
+
+  // "Nothing matched…" or "Only [n] new set(s) fit your budget…" (only when it applies)
+  const note = document.getElementById("budget-note");
+  note.hidden = !result.noMatch;
+  if (result.noMatch) fillSentence(note, result.noMatch.text, result.noMatch.sources);
+
+  // The 3 cards
+  const list = document.getElementById("shortlist");
+  list.innerHTML = "";
+  result.cards.forEach(function (card, i) { list.append(buildCard(card, i)); });
+
+  // Tips that apply
+  const tips = document.getElementById("tips-list");
+  tips.innerHTML = "";
+  result.tips.forEach(function (tip) {
+    const li = document.createElement("li");
+    fillSentence(li, tip.text, tip.sources);
+    tips.append(li);
+  });
+
+  // Screen readers: one short summary of the result
+  const announcer = document.getElementById("results-announcer");
+  announcer.textContent = "";
+  setTimeout(function () {
+    announcer.textContent = verdict.slice(0, cut) + " " + result.cards.map(function (c) {
+      return c.label + ": " + c.iron.name + ".";
+    }).join(" ");
+  }, 300);
+}
+
+// One result card. i = 0, 1, 2 (the first one is wide on laptop)
+function buildCard(card, i) {
+  const iron = card.iron;
+  const article = make("article", "iron-card" + (i === 0 ? " is-first" : ""));
+  article.style.setProperty("--i", i);   // used to stagger the cards appearing
+  article.setAttribute("aria-labelledby", "card-" + i + "-title");
+
+  // Photo on a soft square tile, or a drawing of the iron type when there is no photo yet
+  const media = make("figure", "iron-media");
+  const tile = make("div", "iron-tile");
+  if (iron.photo) {
+    const img = document.createElement("img");
+    img.src = iron.photo;
+    img.alt = iron.name;
+    img.width = 1000; img.height = 1000;
+    img.loading = "lazy";
+    tile.append(img);
+  } else {
+    tile.innerHTML = '<svg viewBox="0 0 240 160" role="img" focusable="false"><use href="#' + TYPE_DRAWINGS[iron.type] + '"/></svg>';
+    tile.firstChild.setAttribute("aria-label", "Drawing of a typical " + TYPE_ADJECTIVES[iron.type] + " iron");
+  }
+  media.append(tile, make("figcaption", "credit", iron.photo ? iron.photoCredit : "Drawing: a typical " + TYPE_ADJECTIVES[iron.type] + " iron (no photo yet)"));
+
+  const body = make("div", "iron-body");
+
+  // Label, name and type
+  const head = make("header", "iron-head");
+  const label = make("p", "slot caps");
+  label.append(make("span", "num", "0" + (i + 1)), " " + card.label);
+  const title = make("h2", "iron-name");
+  title.id = "card-" + i + "-title";
+  title.append(make("span", "brand", iron.brand), make("span", "model", iron.model));
+  head.append(label, title, make("p", "iron-type caps", TYPE_NAMES[iron.type]));
+
+  // Price: normal price, "on offer from", checked date / approx. / "Price to check", over budget
+  const price = make("div", "iron-price");
+  if (iron.priceUnknown) {
+    price.append(make("p", "price-main", "Price to check"));
+  } else {
+    price.append(make("p", "price-main", (iron.priceApprox ? "approx. " : "") + "CHF " + Scoring.formatChf(iron.priceCHF)));
+    if (iron.offerFromCHF) price.append(make("p", "price-offer", "on offer from CHF " + Scoring.formatChf(iron.offerFromCHF)));
+    if (iron.priceChecked) price.append(make("p", "price-checked", /^approx/i.test(iron.priceChecked) ? iron.priceChecked : "checked " + iron.priceChecked));
+  }
+  if (card.overBudget) price.append(make("p", "price-over", card.overBudget));
+
+  // Match in words + a 3-step bar (no %)
+  const match = make("div", "match match-" + card.match.level);
+  const bar = make("span", "match-bar");
+  bar.setAttribute("aria-hidden", "true");
+  bar.append(make("span"), make("span"), make("span"));
+  match.append(bar, make("p", "match-words", card.match.words));
+
+  // Mini ratings: 5 dots each, rounded to the nearest half dot (Leon, 29 Nov)
+  const ratings = make("dl", "ratings");
+  RATING_NAMES.forEach(function (pair) {
+    const value = iron.ratings[pair[0]];
+    const row = make("div", "rating");
+    const dots = make("dd", "dots");
+    dots.setAttribute("role", "img");
+    dots.setAttribute("aria-label", value + " out of 5");
+    const halves = Math.round(value * 2);
+    for (let d = 1; d <= 5; d++) {
+      dots.append(make("span", "dot" + (halves >= d * 2 ? " is-full" : halves === d * 2 - 1 ? " is-half" : "")));
+    }
+    row.append(make("dt", "", pair[1]), dots);
+    ratings.append(row);
+  });
+  const ratingsBox = make("div", "ratings-box");
+  ratingsBox.append(ratings, make("p", "ratings-note", "Our rating out of 5, from the iron type and MyGolfSpy test scores (the tool's interpretation)."));
+
+  // Reasons, trade-off, limitation (+ left-handed check), with their sources
+  const why = make("section", "card-block why");
+  why.append(make("h3", "caps", "Why it suits you"));
+  const reasons = make("ol", "reasons");
+  card.reasons.forEach(function (r) {
+    const li = document.createElement("li");
+    const p = document.createElement("p");
+    fillSentence(p, r.text, r.sources);
+    li.append(p);
+    reasons.append(li);
+  });
+  why.append(reasons);
+
+  const split = make("div", "card-split");
+  const trade = make("section", "trade");
+  trade.append(make("h3", "caps", "Trade-off"));
+  trade.append(fillSentence(document.createElement("p"), card.tradeOff.text, card.tradeOff.sources));
+  const next = make("section", "next-step");
+  next.append(make("h3", "caps", "Before you buy"));
+  if (card.limitation) next.append(fillSentence(document.createElement("p"), card.limitation.text, card.limitation.sources));
+  if (card.leftHandedCheck) next.append(fillSentence(document.createElement("p"), card.leftHandedCheck.text, card.leftHandedCheck.sources));
+  split.append(trade, next);
+
+  // Shop link (only when the sheet has one) and "Also worth a look"
+  const foot = make("div", "iron-foot");
+  if (card.alsoLook) foot.append(make("p", "also-look", card.alsoLook));
+  if (iron.productUrl) {
+    const link = make("a", "shop-link");
+    link.href = iron.productUrl;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.append("Shop page", make("span", "sr-only", " for " + iron.name + " (opens in a new tab)"));
+    link.insertAdjacentHTML("beforeend", '<svg aria-hidden="true" focusable="false"><use href="#out"/></svg>');
+    foot.append(link);
+  }
+
+  const summary = make("div", "iron-summary");
+  summary.append(head, price, match, ratingsBox);
+  body.append(summary, why, split);
+  if (foot.childNodes.length) body.append(foot);
+  article.append(media, body);
+  return article;
+}
+
+// Puts a sentence and its sources "(Source 2026)" into an element; returns the element
+function fillSentence(element, text, sources) {
+  element.textContent = text;
+  if (sources) {
+    const cite = document.createElement("cite");
+    cite.textContent = "(" + sources + ")";
+    element.append(" ", cite);
+  }
+  return element;
+}
+
+// Small helper: make("p", "class", "text")
+function make(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+// The scorecard: your answers, one row per shot
+function fillScorecard() {
   const body = document.getElementById("answers-list");
   body.innerHTML = "";
   QUESTIONS.forEach(function (q, i) {
@@ -409,9 +619,6 @@ function showResults(rise) {
     }
     body.append(row);
   });
-  showScreen("results");
-  screens.results.classList.toggle("is-rising", Boolean(rise) && !reducedMotion());
-  document.getElementById("results-title").focus();
 }
 
 // Turns a stored answer back into readable text (scorecard and markers)

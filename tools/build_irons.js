@@ -147,6 +147,10 @@ function readBrand(name) {
   return first.toLowerCase() === "ping" ? "PING" : first;
 }
 
+function hasPhoto(photoUrl, id) {
+  return /^https?:\/\//.test(photoUrl) && fs.existsSync(path.join(ROOT, "images", "irons", id + ".webp"));
+}
+
 function main() {
   const rows = parseCsv(fs.readFileSync(CSV_FILE, "utf8"));
   const irons = [], skipped = [];
@@ -187,8 +191,10 @@ function main() {
       noTestScore: mgs === null,
       ratings: ratings,
       productUrl: /^https?:\/\//.test(productUrl) ? productUrl : null,
-      photo: /^https?:\/\//.test(photoUrl) ? "images/irons/" + id + ".webp" : null,
-      photoCredit: /^https?:\/\//.test(photoUrl) ? column(r, "Photo credit to show") : null
+      // Photo: only when tools/prepare_photos.py has made the file, so the site never asks for a
+      // missing image (re-run this script after the photos are ready). Otherwise: the type drawing.
+      photo: hasPhoto(photoUrl, id) ? "images/irons/" + id + ".webp" : null,
+      photoCredit: hasPhoto(photoUrl, id) ? column(r, "Photo credit to show") : null
     });
   });
 

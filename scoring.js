@@ -46,12 +46,12 @@
       tooLow:     { text: "You said your shots stay low, so a low centre of gravity will help you launch it higher.", sources: "Covey 2025; Summitt 2026" },
       tooHigh:    { text: "You said your shots fly too high, so a more compact head should bring the flight down.", sources: "Covey 2025" },
       mgsScore:   { text: "You picked [x], and this iron scored [score]/10 for [x] in MyGolfSpy's [year] test.", sources: "Bishop, MyGolfSpy 2026" },
-      feel:       { text: "You picked feel, and many golfers prefer the solid feel of compact, forged-style heads like this one.", sources: "my interpretation; shown as opinion" },
+      feel:       { text: "You picked feel, and many golfers prefer the solid feel of compact, forged-style heads like this one.", sources: "Leon's view, from my research" },   // round 4: how "my interpretation" shows on the site
       looks:      { text: "You picked looks, and this iron has a sleek, players-style look.", sources: "Covey 2025" },
       value:      { text: "You told us value matters, and this is one of the best-value irons on our list.", sources: "coach; Ferguson 2026" },
       ranking:    { text: "You put [x] first, so it counted most in your result.", sources: "my design, based on the ASQ decision matrix" },
       longTerm:   { text: "Forgiving irons still help good players, so we only nudged your result a little towards control.", sources: "MyGolfSpy Labs; Saternus" },
-      sliceHook:  { text: "A slice or hook usually comes from the swing, so a lesson or fitting will help more than a new iron.", sources: "my interpretation; coach" },
+      sliceHook:  { text: "A slice or hook usually comes from the swing, so a lesson or fitting will help more than a new iron.", sources: "Leon's view, from my research; coach" },
       // Added 29 Nov, round 2
       levelFit:   { text: "Golf Monthly suggests this type of iron for golfers at your level.", sources: "Weston 2025; Covey 2025" },
       fallbackBudget:    { text: "It comes in your hand and fits your budget.", sources: "" },
@@ -93,6 +93,7 @@
                  sources: "Johnson & Stachura 2019; coach" },
     matchWords: { great: "Great match", good: "Good match", worth: "Worth a look" },
     cardLabels: { bestMatch: "Best match", bestValue: "Best value", alsoGreat: "Also great" },
+    noMatchLabels: { bestMatch: "Closest match", bestValue: "Closest value", alsoGreat: "Also close" },   // round 4
     // "Not sure" names (results-wording.md, Added 29 Nov), by question id
     notSureNames: { budget: "your budget", used: "used irons", level: "your level", miss: "your usual miss",
                     flight: "your ball flight", priority: "what matters most", goal: "your goal" }
@@ -240,7 +241,12 @@
       let base = knownPrice(confirmed);
       if (base.length < 3) base = knownPrice(scored);
       fitCount = base.filter(function (c) { return c.over === 0; }).length;
-      const overs = base.map(function (c) { return c.over; }).sort(function (x, y) { return x - y; });
+      // Round 4 (b): when 0 sets fit, relax the budget until 3 irons that are at least a Good match fit
+      // (compared with the best iron on the list in the golfer's hand). With 1 or 2 fitting: the 3 closest by price.
+      const top = Math.max.apply(null, scored.map(function (c) { return c.score; }));
+      const goodOnes = base.filter(function (c) { return c.score / top >= GOOD; });
+      const relaxList = (fitCount === 0 && goodOnes.length >= 3) ? goodOnes : base;
+      const overs = relaxList.map(function (c) { return c.over; }).sort(function (x, y) { return x - y; });
       allowanceUsed = overs[Math.min(2, overs.length - 1)];
       pool = base.filter(function (c) { return c.over <= allowanceUsed; });
     }
@@ -298,7 +304,7 @@
       const similar = alsoLookFor(iron, lookPool, chosenIds);
       return {
         slot: p.slot,
-        label: WORDING.cardLabels[p.slot],
+        label: (shortOfIrons && fitCount === 0 ? WORDING.noMatchLabels : WORDING.cardLabels)[p.slot],
         iron: iron,
         score: p.c.score,
         match: { level: matchLevel(p.c), words: WORDING.matchWords[matchLevel(p.c)] },

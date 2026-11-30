@@ -2,6 +2,19 @@
 
 Newest entries at the top. Format and rules: see CLAUDE.md, section 3.
 
+## 2026-11-30 — Results Stop 2: the real results page ("D, refined")
+- What changed:
+  - scoring.js (round 4 decisions): in a "Nothing matched" result the budget is relaxed until 3 irons that are at least a Good match fit; the cards are then labelled "Closest match", "Closest value", "Also close"; sources marked "my interpretation" show as "Leon's view, from my research".
+  - index.html: new results screen: the iron-type verdict (first sentence as the heading, the rest with its sources), the "Nothing matched" / short-list message when it applies, "starting point, not a fitting" once, 3 cards, "Good to know" (tips that apply), the scorecard of answers and "Start again". Loads scoring.js. Four line drawings of iron heads (game improvement → blade) for cards without a photo. Empty tab icon so the browser doesn't ask for a missing favicon.
+  - script.js: loads data/irons.json once; builds each card: photo tile or drawing (+ credit), brand and model, iron type, normal price / "on offer from" / checked date or "approx." / "Price to check", "CHF [x] over your budget.", match words + 3-step bar, 5 ratings as dots (half dots), 2–3 reasons, trade-off, one limitation (+ left-handed check), sources next to each sentence, "Also worth a look", shop link (new tab). Screen readers hear a one-line summary (aria-live); focus moves to the verdict. A clear message if the iron list can't load.
+  - style.css (sections 8–10): card styles reused from the home page example card; laptop layout A (Best match wide, the other two side by side); cards appear one after another; nothing moves with reduced motion.
+  - tools/build_irons.js: a photo path is only set when the photo file exists (no missing-image errors before Stop 3).
+- Tested at 375 × 740 and 1440 × 900 with 3 answer sets and a full round through the hole: no sideways scrolling or clipped text, keyboard reaches every link and button with a visible focus ring, reduced motion shows everything at once, "Start again" works, 0 console errors.
+- Why: Leon to add
+- Decided by: Leon (order, card contents, layout A, half dots, labels and source wording); design and the drawings by Claude. Page labels written by Claude for Leon to check: "Good to know", "Your scorecard", "Why it suits you", "Trade-off", "Before you buy", "Shop page", "Drawing: a typical … iron (no photo yet)", the ratings note and the loading error message.
+- Source: docs/results-wording.md (all golf wording); data/irons-sheet.csv
+- Criterion: R1, R2, R3, U2, U3, design
+
 ## 2026-11-29 — Results Stop 1, round 4: Best value suits the golfer, no sold-out irons on cards
 - What changed:
   - scoring.js: Best value is the cheapest "Good match" of the verdict type; only if there is none, of the second type from level fit (Claude read Leon's rule this way so profile 2 doesn't get a budget game-improvement set). Sold-out irons are never on a card; they can be named in "Also worth a look" with "(sold out when we checked)". Up to 2 fallback reasons when both are true.
