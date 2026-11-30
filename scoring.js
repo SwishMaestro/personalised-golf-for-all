@@ -69,7 +69,7 @@
     limitation: {
       always:      { text: "This is importantly a starting point, not a fitting. Try it before you buy, at a shop or a demo day.", sources: "Johnson 2026" },
       onlineOnly:  { text: "You can't try this one in a shop, so we recommend checking your lie and length somewhere first.", sources: "Ferguson 2026" },
-      noTestScore: { text: "No independent test score for this one yet.", sources: "" },
+      noTestScore: { text: "No MyGolfSpy test score for this one yet.", sources: "" },   // Leon, 30 Nov
       leftHanded:  { text: "Check it comes left-handed before you buy.", sources: "" },
       price:       { text: "Prices change; we checked this one on [date].", sources: "" },
       // Added 29 Nov, round 2
@@ -82,6 +82,8 @@
       flex:        { text: "Your speed suggests a [flex] shaft as a starting point. The chart is for drivers and brands differ, so confirm it at a fitting. Flex changes launch and direction, not your speed.", sources: "MyGolfSpy; GOLF.com 2020; MacKenzie & Sprigings 2009" },
       lie:         { text: "Ask the shop for a lie check: in one test, the right lie puts shots about 5 yards closer together.", sources: "PING; Saternus" },
       notSure:     { text: "You weren't sure about [x], so it didn't change your results. A lesson or fitting can tell you.", sources: "" },
+      // Leon, 30 Nov: all "Not sure" answers in ONE sentence when there are 2 or more
+      notSureMany: { text: "You weren't sure about [x], so they didn't change your results. A lesson or fitting can tell you.", sources: "" },
       outsideEurope: { text: "There are more options in the US, for example, Haywood.", sources: "" }
     },
     alsoLook: "Also worth a look: [model] and [model] (same type, similar price).",
@@ -468,11 +470,16 @@
     const m = (a.measurements && a.measurements !== "skipped") ? a.measurements : {};
     if (m.driverSpeedMph) tips.push({ text: fill(T.flex.text, { flex: flexFor(m.driverSpeedMph) }), sources: T.flex.sources });
     if (m.heightCm || m.wristToFloorCm) tips.push(T.lie);
-    Object.keys(WORDING.notSureNames).forEach(function (id) {
+    // "Not sure" answers: one sentence for all of them, e.g. "used irons, your usual miss and your goal"
+    const unsureNames = Object.keys(WORDING.notSureNames).filter(function (id) {
       const v = a[id];
-      const unsure = id === "priority" ? (Array.isArray(v) && v[0] === "not-sure") : v === "not-sure";
-      if (unsure) tips.push({ text: fill(T.notSure.text, { x: WORDING.notSureNames[id] }), sources: T.notSure.sources });
-    });
+      return id === "priority" ? (Array.isArray(v) && v[0] === "not-sure") : v === "not-sure";
+    }).map(function (id) { return WORDING.notSureNames[id]; });
+    if (unsureNames.length === 1) tips.push({ text: fill(T.notSure.text, { x: unsureNames[0] }), sources: T.notSure.sources });
+    if (unsureNames.length > 1) {
+      const list = unsureNames.slice(0, -1).join(", ") + " and " + unsureNames[unsureNames.length - 1];
+      tips.push({ text: fill(T.notSureMany.text, { x: list }), sources: T.notSureMany.sources });
+    }
     tips.push(T.outsideEurope);
     return tips;
   }

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results A: Podium (test page)</title>
+  <link rel="icon" href="data:,">
+  <!-- Test page made by Claude (AI), 30 Nov 2026, for Leon to compare with results-b.html.
+       Real data: scoring.js + data/irons.json for test profile 2. Generated, so edit the real page, not this file. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+/* Test page only: the small bar at the top */
+.test-bar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 10px var(--gutter); background: var(--deep); color: var(--on-dark); font-size: 0.82rem; }
+.test-bar a, .test-bar button { color: var(--on-dark); }
+.test-bar button { min-height: 36px; padding: 4px 14px; border: 1px solid rgba(244,239,227,.6); border-radius: 999px; background: transparent; font: inherit; cursor: pointer; }
+.test-only { opacity: 0.85; }
+
+.r { max-width: 1240px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) var(--gutter) 64px; }
+.r cite { font-style: normal; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+.caps.kick { margin: 0 0 14px; color: var(--brass-ink); }
+.v { max-width: 52rem; margin-bottom: clamp(32px, 5vw, 56px); }
+.v h1 { margin: 0 0 14px; font: 400 clamp(2.5rem, 6vw, 4.6rem)/1 var(--serif); letter-spacing: -0.012em; text-wrap: balance; }
+.v h1:focus { outline: none; }
+.v-text { margin: 0 0 18px; max-width: 40em; font-size: 1.08rem; }
+.v-catch { margin: 0; padding: 12px 0 0 16px; border-left: 2px solid var(--brass-ink); max-width: 40em; color: var(--ink); }
+.v-note { margin: 16px 0 0; padding: 12px 16px; border-radius: 10px; background: var(--sand); font-weight: 500; }
+
+/* Photo on a soft cream tile: "multiply" lets the cream show through the white photo background */
+.tile { margin: 0; display: grid; place-items: center; aspect-ratio: 1; border-radius: 18px; overflow: hidden;
+        background: radial-gradient(120% 95% at 50% 36%, #F8F2E6 0%, #EFE7D6 60%, #E7DEC9 100%); }
+.tile img { width: 84%; height: 84%; object-fit: contain; mix-blend-mode: multiply; }
+.tile svg { width: 86%; height: auto; }
+.credit { margin: 8px 0 0; font-size: 0.7rem; color: var(--muted); }
+
+
+.slot { margin: 18px 0 6px; color: var(--brass-ink); }
+.slot .num { margin-right: 4px; }
+.g-name { margin: 0 0 10px; font-weight: 400; display: flex; flex-direction: column; gap: 4px; }
+.g-name .brand { font: 500 0.76rem/1.2 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.g-name .model { font: 400 clamp(1.8rem, 3vw, 2.3rem)/1.02 var(--serif); font-variant-numeric: lining-nums; }
+.price { margin: 0; font-weight: 500; font-variant-numeric: lining-nums; }
+.offer { margin: 0; font-size: 0.88rem; color: var(--deep); }
+.over { margin: 4px 0 0; font-size: 0.88rem; font-weight: 500; color: var(--brass-ink); }
+.match { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; font-weight: 500; }
+.bar { display: inline-grid; grid-template-columns: repeat(3, 20px); gap: 4px; }
+.bar i { height: 6px; border-radius: 3px; background: var(--line); position: relative; overflow: hidden; }
+.bar i.on::after { content: ""; position: absolute; inset: 0; background: var(--deep); transform-origin: left; }
+.note { margin: 12px 0 0; padding-left: 12px; border-left: 2px solid var(--line-strong); font-size: 0.9rem; color: var(--muted); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: 16px; }
+.why-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--deep); border-radius: 999px; background: transparent; color: var(--deep); font: 500 0.82rem var(--sans); letter-spacing: 0.04em; cursor: pointer; }
+.why-btn:hover { background: var(--deep); color: var(--on-dark); }
+.why-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transition: transform .3s var(--slow); }
+.why-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.shop { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 500; color: var(--deep); text-underline-offset: 4px; }
+.shop svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.why { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.why-list { margin: 0; padding: 0; list-style: none; counter-reset: w; display: grid; gap: 12px; }
+.why-list li { counter-increment: w; display: grid; grid-template-columns: 2rem 1fr; font-size: 0.97rem; }
+.why-list li::before { content: "0" counter(w); padding-top: 2px; font: 500 0.76rem var(--mono); color: var(--brass-ink); }
+.also { margin: 14px 0 0; font-size: 0.88rem; color: var(--muted); }
+
+/* Compare your 3 */
+.compare h2, .compare h3 { margin: 0 0 12px; font-size: 0.75rem; color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+.compare table { width: 100%; border-collapse: collapse; font-variant-numeric: lining-nums; }
+.compare th, .compare td { padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.compare thead th { font: 400 1.05rem/1.15 var(--serif); vertical-align: bottom; }
+.compare .t-brand { display: block; font: 500 0.62rem/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.compare tbody th { font-weight: 400; font-size: 0.9rem; color: var(--muted); white-space: nowrap; }
+.compare .is-best { background: rgba(205, 170, 102, 0.12); }
+.compare .price-row td { font-size: 0.88rem; font-weight: 500; }
+.dots { display: inline-flex; gap: 4px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--deep); }
+.dots i.full { background: var(--deep); }
+.dots i.half { background: linear-gradient(90deg, var(--deep) 50%, transparent 50%); }
+.rnote { margin: 10px 0 0; font-size: 0.74rem; color: var(--muted); }
+.podium > *, .more > *, .feature > * { min-width: 0; }   /* the table never stretches its grid column */
+/* Phones: the table fits at 375px (smaller dots and padding) */
+@media (max-width: 599px) {
+  .compare th, .compare td { padding: 9px 5px; }
+  .compare tbody th { font-size: 0.82rem; }
+  .compare thead th { font-size: 0.92rem; }
+  .dots { gap: 3px; }
+  .dots i { width: 8px; height: 8px; border-width: 1.3px; }
+  .compare .price-row td { font-size: 0.78rem; }
+}
+
+.label-line { margin: 28px 0 0; max-width: 52rem; font-size: 0.88rem; color: var(--muted); }
+.tips { max-width: 52rem; margin-top: 48px; }
+.tips h2 { margin: 0; font-size: 0.75rem; color: var(--muted); }
+.tips ul { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.tips li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.97rem; }
+.end { max-width: 52rem; margin-top: 40px; color: var(--muted); font-size: 0.92rem; }
+.end p { margin: 0 0 10px; }
+.end .small { font-size: 0.78rem; }
+.end .button { margin-top: 18px; }
+.drawings { margin-top: 64px; padding-top: 24px; border-top: 1px dashed var(--line-strong); }
+.drawings h2 { margin: 0 0 14px; font-size: 0.72rem; color: var(--muted); }
+.drawing-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; }
+.drawing-row figure { margin: 0; }
+.drawing-row figcaption { margin-top: 6px; font-size: 0.78rem; color: var(--muted); }
+
+/* Reveal after the hole-out: verdict fades up, photos rise 120 ms apart, match bars fill. Total about 1.1 s. */
+@media (prefers-reduced-motion: no-preference) {
+  .r.is-revealing .v { animation: fade-up 0.45s var(--slow) both; }
+  .r.is-revealing .g .tile { animation: rise 0.5s var(--slow) both; animation-delay: calc(0.2s + var(--i) * 0.12s); }
+  .r.is-revealing .g .bar i.on::after { animation: fill 0.3s var(--slow) both; animation-delay: calc(0.6s + var(--i) * 0.12s); }
+}
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+@keyframes fill { from { transform: scaleX(0); } }
+
+.v-center { margin-inline: auto; text-align: center; }
+.v-center .v-text, .v-center .v-catch { margin-inline: auto; }
+.v-center .v-catch { padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--line-strong); max-width: 34em; }
+.podium { display: grid; gap: 28px; }
+.g { padding: 18px; border-radius: 22px; background: var(--paper); border: 1px solid var(--line); }
+.g-best { border-color: rgba(122, 92, 38, 0.45); box-shadow: 0 40px 70px -48px rgba(38, 42, 36, 0.55); }
+.g-best .slot { color: var(--brass-ink); }
+.compare { margin-top: 48px; max-width: 900px; margin-inline: auto; }
+@media (min-width: 900px) {
+  .podium { grid-template-columns: 1fr 1.24fr 1fr; align-items: start; gap: 24px; }
+  .g-value { order: 1; margin-top: 64px; }
+  .g-best  { order: 2; padding: 22px; }
+  .g-also  { order: 3; margin-top: 64px; }
+  .g-best .g-name .model { font-size: clamp(2.2rem, 3.4vw, 3rem); }
+  .label-line, .tips, .end { margin-inline: auto; }
+}
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs></defs></svg>
+  <div class="test-bar"><strong>Test page A · Podium</strong><span>Real result for test profile 2 (15–24, CHF 1,000–1,400, distance first)</span><button type="button" id="replay">Replay the reveal</button><a href="results-b.html">Go to B · Editorial</a></div>
+  <main class="r is-revealing" id="r">
+    
+    <header class="v v-center">
+      <p class="caps kick">Hole 15 · Par 5 · In the hole</p>
+      <h1 id="results-title" tabindex="-1">Your best fit: players' distance irons.</h1>
+      <p class="v-text">You get lots of distance and some forgiveness in a sleeker head that looks phenomenal, and in Today's Golfer's test, they were more consistent than game-improvement irons. <cite>(Covey 2025; Weston 2025; Today's Golfer 2026)</cite></p>
+      <p class="v-catch">The catch: a little less forgiving than game-improvement irons, and often pricier. <cite>(Covey 2025)</cite></p>
+      
+    </header>
+    <p class="sr-only" aria-live="polite" id="announce"></p>
+    <div class="podium">
+    <article class="g g-best" style="--i:0" aria-labelledby="g0-name">
+      <figure class="tile"><img src="../images/irons/wilson-dynapwr-forged-2026.webp" alt="Wilson DYNAPWR Forged 2026" width="1000" height="1000"></figure>
+      <p class="credit">Image: Wilson</p>
+      <div class="g-text">
+        <p class="slot caps"><span class="num">01</span> Best match</p>
+        <h2 class="g-name" id="g0-name"><span class="brand">Wilson</span> <span class="model">DYNAPWR Forged 2026</span></h2>
+        <p class="price">approx. CHF 1,176</p>
+        
+        
+        <p class="match"><span class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Great match</p>
+        <p class="note">This price is approx. (converted from US$), so check the Swiss price before you buy.</p>
+        
+        
+        <div class="actions">
+          <button class="why-btn" type="button" aria-expanded="true" aria-controls="why0">Why it suits you<svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
+          
+        </div>
+        <div class="why" id="why0">
+          <ol class="why-list"><li><span>Golf Monthly suggests this type of iron for golfers at your level. <cite>(Weston 2025; Covey 2025)</cite></span></li><li><span>You picked distance, and this iron scored 8.8/10 for distance in MyGolfSpy's 2026 test. <cite>(Bishop, MyGolfSpy 2026)</cite></span></li><li><span>At your level, lots of golfers move to a more compact iron that's still forgiving. <cite>(Covey 2025; Weston 2025)</cite></span></li></ol>
+          <p class="also">Also worth a look: PING i540 and Srixon ZXi5 (same type, similar price).</p>
+        </div>
+      </div>
+    </article>
+    <article class="g g-value" style="--i:1" aria-labelledby="g1-name">
+      <figure class="tile"><img src="../images/irons/mizuno-jpx925-hot-metal-pro.webp" alt="Mizuno JPX925 Hot Metal Pro" width="1000" height="1000" loading="lazy"></figure>
+      <p class="credit">Image: Mizuno (via golfimport.ch)</p>
+      <div class="g-text">
+        <p class="slot caps"><span class="num">02</span> Best value</p>
+        <h2 class="g-name" id="g1-name"><span class="brand">Mizuno</span> <span class="model">JPX925 Hot Metal Pro</span></h2>
+        <p class="price">CHF 1,254 · 6 irons</p>
+        <p class="offer">on offer from CHF 1,003</p>
+        
+        <p class="match"><span class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Great match</p>
+        <p class="note">No MyGolfSpy test score for this one yet.</p>
+        
+        
+        <div class="actions">
+          <button class="why-btn" type="button" aria-expanded="false" aria-controls="why1">Why it suits you<svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
+          <a class="shop" href="https://www.golfimport.ch/de/produkt/mizuno-jpx-925-hot-metal-pro-irons-steel-custom" target="_blank" rel="noopener">Shop page<span class="sr-only"> for Mizuno JPX925 Hot Metal Pro (opens in a new tab)</span><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+        </div>
+        <div class="why" id="why1" hidden>
+          <ol class="why-list"><li><span>At your level, lots of golfers move to a more compact iron that's still forgiving. <cite>(Covey 2025; Weston 2025)</cite></span></li><li><span>You put distance first, so it counted most in your result. <cite>(my design, based on the ASQ decision matrix)</cite></span></li></ol>
+          <p class="also">Also worth a look: PING i540 and Srixon ZXi5 (same type, similar price).</p>
+        </div>
+      </div>
+    </article>
+    <article class="g g-also" style="--i:2" aria-labelledby="g2-name">
+      <figure class="tile"><img src="../images/irons/callaway-apex-ai200.webp" alt="Callaway Apex Ai200" width="1000" height="1000" loading="lazy"></figure>
+      <p class="credit">Image: Callaway (via golfimport.ch)</p>
+      <div class="g-text">
+        <p class="slot caps"><span class="num">03</span> Also great</p>
+        <h2 class="g-name" id="g2-name"><span class="brand">Callaway</span> <span class="model">Apex Ai200</span></h2>
+        <p class="price">CHF 1,368 · 6 irons</p>
+        <p class="offer">on offer from CHF 1,026</p>
+        
+        <p class="match"><span class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Great match</p>
+        
+        
+        
+        <div class="actions">
+          <button class="why-btn" type="button" aria-expanded="false" aria-controls="why2">Why it suits you<svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
+          <a class="shop" href="https://www.golfimport.ch/en/product/callaway-apex-ai-200-irons-steel" target="_blank" rel="noopener">Shop page<span class="sr-only"> for Callaway Apex Ai200 (opens in a new tab)</span><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+        </div>
+        <div class="why" id="why2" hidden>
+          <ol class="why-list"><li><span>You picked distance, and this iron scored 9.5/10 for distance in MyGolfSpy's 2025 test. <cite>(Bishop, MyGolfSpy 2026)</cite></span></li><li><span>You put distance first, so it counted most in your result. <cite>(my design, based on the ASQ decision matrix)</cite></span></li></ol>
+          <p class="also">Also worth a look: PING i540 and Srixon ZXi5 (same type, similar price).</p>
+        </div>
+      </div>
+    </article>
+    </div>
+    
+    <section class="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title" class="caps">Compare your 3</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="is-best"><span class="t-brand">Wilson</span>DYNAPWR Forged 2026</th><th scope="col"><span class="t-brand">Mizuno</span>JPX925 Hot Metal Pro</th><th scope="col"><span class="t-brand">Callaway</span>Apex Ai200</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Forgiveness</th><td class="is-best"><span class="dots" role="img" aria-label="5 out of 5"><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i></span></td><td><span class="dots" role="img" aria-label="4 out of 5"><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class=""></i></span></td><td><span class="dots" role="img" aria-label="3 out of 5"><i class="full"></i><i class="full"></i><i class="full"></i><i class=""></i><i class=""></i></span></td></tr>
+            <tr><th scope="row">Distance</th><td class="is-best"><span class="dots" role="img" aria-label="3.8 out of 5"><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class=""></i></span></td><td><span class="dots" role="img" aria-label="4.1 out of 5"><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class=""></i></span></td><td><span class="dots" role="img" aria-label="5 out of 5"><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i></span></td></tr>
+            <tr><th scope="row">Accuracy</th><td class="is-best"><span class="dots" role="img" aria-label="4 out of 5"><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class=""></i></span></td><td><span class="dots" role="img" aria-label="2.9 out of 5"><i class="full"></i><i class="full"></i><i class="full"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" role="img" aria-label="3.4 out of 5"><i class="full"></i><i class="full"></i><i class="full"></i><i class="half"></i><i class=""></i></span></td></tr>
+            <tr><th scope="row">Launch</th><td class="is-best"><span class="dots" role="img" aria-label="4 out of 5"><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class=""></i></span></td><td><span class="dots" role="img" aria-label="4 out of 5"><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class=""></i></span></td><td><span class="dots" role="img" aria-label="4 out of 5"><i class="full"></i><i class="full"></i><i class="full"></i><i class="full"></i><i class=""></i></span></td></tr>
+            <tr><th scope="row">Feel</th><td class="is-best"><span class="dots" role="img" aria-label="3 out of 5"><i class="full"></i><i class="full"></i><i class="full"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" role="img" aria-label="3 out of 5"><i class="full"></i><i class="full"></i><i class="full"></i><i class=""></i><i class=""></i></span></td><td><span class="dots" role="img" aria-label="3 out of 5"><i class="full"></i><i class="full"></i><i class="full"></i><i class=""></i><i class=""></i></span></td></tr>
+            <tr class="price-row"><th scope="row">Price</th><td class="is-best">approx. CHF 1,176</td><td>CHF 1,254 · 6 irons</td><td>CHF 1,368 · 6 irons</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="rnote">Rating out of 5, based on the iron type and MyGolfSpy test scores (Leon's view, from my research)</p>
+    </section>
+    
+    <p class="label-line">Best match: the best fit for your answers. Best value: the cheapest iron that still suits you. Also great: a strong option from another brand.</p>
+    <section class="tips" aria-labelledby="tips-title">
+      <h2 id="tips-title" class="caps">Good to know</h2>
+      <ul><li>You weren't sure about used irons, your usual miss and your goal, so they didn't change your results. A lesson or fitting can tell you.</li><li>There are more options in the US, for example, Haywood.</li></ul>
+    </section>
+    <footer class="end">
+      <p>Prices change; we checked them on 29 Nov 2026.</p>
+      <p>This is importantly a starting point, not a fitting. Try it before you buy, at a shop or a demo day. <cite>(Johnson 2026)</cite></p>
+      <p class="small">Photos belong to their brands and are used with credit for a non-commercial school project.</p>
+      <p class="small test-only">On the real page the scorecard of answers follows here, then "Start again".</p>
+      <button class="button" type="button">Start again<span class="arrow" aria-hidden="true"><svg focusable="false" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></span></button>
+    </footer>
+    <section class="drawings test-only" aria-labelledby="drawings-title">
+      <h2 id="drawings-title" class="caps">Backup drawings (shown only when an iron has no photo)</h2>
+      <div class="drawing-row"><figure><div class="tile"><img class="drawing" src="../images/irons/drawings/game-improvement.svg" alt="Drawing of a typical game-improvement iron" width="400" height="400" loading="lazy"></div><figcaption>Game improvement</figcaption></figure><figure><div class="tile"><img class="drawing" src="../images/irons/drawings/players-distance.svg" alt="Drawing of a typical players' distance iron" width="400" height="400" loading="lazy"></div><figcaption>Players' distance</figcaption></figure><figure><div class="tile"><img class="drawing" src="../images/irons/drawings/players-cavity.svg" alt="Drawing of a typical players' cavity iron" width="400" height="400" loading="lazy"></div><figcaption>Players' cavity</figcaption></figure><figure><div class="tile"><img class="drawing" src="../images/irons/drawings/blade.svg" alt="Drawing of a typical blade iron" width="400" height="400" loading="lazy"></div><figcaption>Blade</figcaption></figure></div>
+    </section>
+  </main>
+  <script>
+    // "Why it suits you": a real button that opens and closes its panel and tells screen readers (aria-expanded)
+    document.querySelectorAll(".why-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var open = b.getAttribute("aria-expanded") === "true";
+        b.setAttribute("aria-expanded", String(!open));
+        document.getElementById(b.getAttribute("aria-controls")).hidden = open;
+      });
+    });
+    // Test page only: replay the reveal (the real page plays it once, after the hole-out)
+    var r = document.getElementById("r");
+    document.getElementById("replay").addEventListener("click", function () {
+      r.classList.remove("is-revealing"); void r.offsetWidth; r.classList.add("is-revealing");
+    });
+    document.getElementById("results-title").focus({ preventScroll: true });
+    setTimeout(function () { document.getElementById("announce").textContent = "Your best fit: players' distance irons. Best match: Wilson DYNAPWR Forged 2026. Best value: Mizuno JPX925 Hot Metal Pro. Also great: Callaway Apex Ai200."; }, 300);
+  </script>
+</body>
+</html>

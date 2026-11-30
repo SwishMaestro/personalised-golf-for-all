@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results C: Mix (test page)</title>
+  <link rel="icon" href="data:,">
+  <!-- Test page made by Claude (AI), 30 Nov 2026, for Leon to compare with results-a.html and results-b.html:
+       A's look (centred verdict, podium) + B's clarity (one detail panel, compare table).
+       Real data: scoring.js + data/irons.json for test profiles 2 and 1. Generated, so edit the real page, not this file. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+/* ===== Test bar (test page only) ===== */
+.test-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px var(--gutter); background: var(--deep); color: var(--on-dark); font-size: 0.82rem; }
+.test-bar a { color: var(--on-dark); }
+.test-bar button { min-height: 44px; padding: 4px 14px; border: 1px solid rgba(244,239,227,.6); border-radius: 999px; background: transparent; color: var(--on-dark); font: inherit; cursor: pointer; }
+.test-bar button[aria-pressed="true"] { background: var(--on-dark); color: var(--deep); font-weight: 500; }
+.test-bar .group { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+
+:root { --ease: cubic-bezier(0.22, 0.61, 0.36, 1); }   /* calm ease-out, no bounce */
+.rc { max-width: 1180px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) var(--gutter) 64px; }
+.rc cite { font-style: normal; font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+
+/* ===== 1. Verdict (from A): centred, thin gold line ===== */
+.v { max-width: 46rem; margin: 0 auto clamp(32px, 5vw, 52px); text-align: center; }
+.v .kick { margin: 0 0 14px; color: var(--brass-ink); }
+.v h1 { margin: 0; font: 400 clamp(2.25rem, 1.72rem + 2.25vw, 3.75rem)/1.04 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
+.v h1:focus { outline: none; }
+.v-rule { display: block; width: 72px; height: 1px; margin: 22px auto 20px; background: var(--brass-ink); transform-origin: center; }
+.v-text { margin: 0 auto 14px; max-width: 38em; font-size: 1.05rem; }
+.v-catch { margin: 0 auto; max-width: 36em; font-size: 0.95rem; color: var(--muted); }
+.v-note { margin: 18px auto 0; max-width: 36em; padding: 12px 16px; border-radius: 10px; background: var(--sand); font-weight: 500; }
+
+/* ===== 2. Podium (from A): a tab list of 3 cards ===== */
+.podium { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }   /* phone: the two smaller cards are the same height */
+.pick {
+  display: flex; flex-direction: column; align-items: stretch; gap: 0; min-width: 0; min-height: 44px;
+  padding: 12px 12px 16px; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+  background: var(--paper); border: 1.5px solid var(--line); border-radius: 20px;
+  transition: transform 0.35s var(--ease), border-color 0.25s, box-shadow 0.35s var(--ease);
+}
+.pick[aria-selected="true"] { border-color: var(--deep); transform: translateY(-4px); box-shadow: 0 24px 44px -30px rgba(38, 42, 36, 0.5); }
+.pick:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+.pick-best { grid-column: 1 / -1; }
+.pick .slot { display: block; margin: 0 0 10px; color: var(--brass-ink); font-size: 0.68rem; }
+.pick .slot .num { margin-right: 4px; }
+.pick .brand { display: block; margin-top: 12px; font: 500 0.7rem/1.3 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.pick .model { display: block; margin-top: 2px; font: 400 clamp(1.35rem, 1.1rem + 1vw, 1.9rem)/1.05 var(--serif); font-variant-numeric: lining-nums; overflow-wrap: anywhere; }
+.pick-best .model { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.5rem); }
+.pick .price { display: block; margin-top: 8px; font-size: 0.92rem; font-weight: 500; font-variant-numeric: lining-nums; }
+.pick .match { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; font-size: 0.92rem; font-weight: 500; }
+.bar { display: inline-grid; grid-template-columns: repeat(3, 18px); gap: 4px; }
+.bar i { height: 6px; border-radius: 3px; background: var(--line); position: relative; overflow: hidden; }
+.bar i.on::after { content: ""; position: absolute; inset: 0; background: var(--deep); transform-origin: left; }
+.label-line { margin: 20px auto 0; max-width: 46rem; text-align: center; font-size: 0.86rem; color: var(--muted); }
+
+/* ===== 3. Photo tiles: square, cream radial gradient, white photo backgrounds blended away ===== */
+.tile { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 8%; border-radius: 16px; overflow: hidden;
+        background: radial-gradient(120% 95% at 50% 36%, #F8F2E6 0%, #EFE7D6 60%, #E7DEC9 100%); }
+.tile::after { content: ""; position: absolute; left: 22%; right: 22%; bottom: 9%; height: 7%; border-radius: 50%;
+               background: radial-gradient(closest-side, rgba(38, 42, 36, 0.16), rgba(38, 42, 36, 0)); }   /* soft shadow under the club */
+.tile img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply;
+            transition: transform 0.4s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .pick:hover .tile img { transform: translateY(-4px) scale(1.02); } }
+
+/* ===== 5. Detail panel (from B) ===== */
+.detail { margin-top: clamp(28px, 4vw, 44px); padding: clamp(20px, 3vw, 36px); border-radius: 22px; background: var(--paper); border: 1px solid var(--line); transition: opacity 0.18s var(--ease); }
+.detail:focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
+.detail.is-swapping { opacity: 0; }
+.d-head { padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid var(--line-strong); }
+.d-head .slot { margin: 0 0 6px; color: var(--brass-ink); font-size: 0.68rem; }
+.d-head h2 { margin: 0 0 8px; font: 400 clamp(1.9rem, 1.4rem + 1.8vw, 2.8rem)/1.05 var(--serif); font-variant-numeric: lining-nums; }
+.d-meta { margin: 0; font-size: 0.95rem; }
+.d-meta .over { color: var(--brass-ink); font-weight: 500; }
+.d-head .credit { margin: 8px 0 0; font-size: 0.72rem; color: var(--muted); }
+.d-cols { display: grid; gap: 24px; }
+.d-cols h3 { margin: 0 0 14px; font-size: 0.72rem; color: var(--muted); }
+.d-why ol { margin: 0; padding: 0; list-style: none; counter-reset: w; display: grid; gap: 14px; }
+.d-why li { counter-increment: w; display: grid; grid-template-columns: 2.2rem 1fr; }
+.d-why li::before { content: "0" counter(w); padding-top: 3px; font: 500 0.78rem var(--mono); color: var(--brass-ink); }
+.before { padding: 18px 20px; border-radius: 14px; background: var(--deep); color: var(--on-dark); }
+.before h3 { color: var(--brass); }
+.before p { margin: 0; }
+.before p + p { margin-top: 10px; }
+.before cite { color: rgba(244, 239, 227, 0.8); }
+.d-side > * + * { margin-top: 18px; }
+.d-side .note { margin: 0; font-size: 0.92rem; color: var(--muted); }
+.also { margin: 0; font-size: 0.92rem; color: var(--muted); }
+.button.small.shop { min-height: 44px; }   /* touch target at least 44px */
+.shop svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+/* ===== 6. Compare your 3 ===== */
+.compare { margin-top: clamp(40px, 6vw, 64px); }
+.compare h2 { margin: 0 0 12px; font-size: 0.75rem; color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+.compare table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: lining-nums; }
+.compare th, .compare td { padding: 10px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; background: var(--stone); }
+.compare thead th { vertical-align: bottom; padding: 4px; }
+.compare tbody th { font-weight: 400; font-size: 0.9rem; color: var(--muted); white-space: nowrap; }
+.compare .is-sel { background: #EFE5CF; }            /* the selected iron's column */
+.col-btn { display: flex; flex-direction: column; align-items: flex-start; width: 100%; min-height: 44px; padding: 6px; border: 0; border-radius: 8px; background: transparent; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.col-btn:focus-visible { outline: 3px solid var(--deep); outline-offset: 1px; }
+.col-btn .t-brand { font: 500 0.62rem/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.col-btn .t-model { font: 400 1.05rem/1.15 var(--serif); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.dots { display: inline-flex; gap: 4px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--deep); }
+.dots i.full { background: var(--deep); }
+.dots i.half { background: linear-gradient(90deg, var(--deep) 50%, transparent 50%); }
+.price-row td { font-size: 0.88rem; font-weight: 500; }
+.rnote { margin: 10px 0 0; font-size: 0.74rem; color: var(--muted); }
+
+/* ===== 7. Good to know, Your answers, the end ===== */
+.tips, .answers, .end { max-width: 46rem; }
+.tips { margin-top: 48px; }
+.tips h2 { margin: 0; font-size: 0.75rem; color: var(--muted); }
+.tips ul { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.tips li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.97rem; }
+.answers { margin-top: 32px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--paper); overflow: hidden; }
+.answers summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 20px; cursor: pointer; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); list-style: none; }
+.answers summary::-webkit-details-marker { display: none; }
+.answers summary::after { content: "+"; font-size: 1.1rem; letter-spacing: 0; color: var(--deep); }
+.answers[open] summary::after { content: "–"; }
+.answers summary:focus-visible { outline: 3px solid var(--deep); outline-offset: -3px; }
+.answers .card-table { border-top: 2px solid var(--deep); }
+.end { margin-top: 36px; color: var(--muted); font-size: 0.92rem; }
+.end p { margin: 0 0 10px; }
+.end .small { font-size: 0.78rem; }
+.end .button { margin-top: 18px; }
+
+/* ===== Laptop: the podium ===== */
+@media (min-width: 900px) {
+  .podium { grid-template-columns: 1fr 1.15fr 1fr; gap: 22px; }
+  .podium { align-items: end; }   /* laptop: side cards aligned to the Best match's bottom */
+  .pick { padding: 16px 16px 20px; }
+  .pick-best { grid-column: auto; order: 2; padding: 18px 18px 22px; }
+  .pick-value { order: 1; }
+  .pick-also { order: 3; }
+  .d-cols { grid-template-columns: 1.4fr 1fr; gap: 40px; }
+}
+/* ===== Phones: the compare table fits at 375px, first column sticky ===== */
+@media (max-width: 599px) {
+  .pick:not(.pick-best) .slot { letter-spacing: 0.12em; }   /* "02 Closest value" fits on one line */
+  .compare th, .compare td { padding: 8px 4px; }
+  .compare tbody th { position: sticky; left: 0; z-index: 1; padding-right: 8px; font-size: 0.8rem; }
+  .compare thead th:first-child { position: sticky; left: 0; z-index: 1; }
+  .col-btn .t-brand, .price-row .set { display: none; }
+  .col-btn .t-model { font-size: 0.92rem; }
+  .dots { gap: 3px; }
+  .dots i { width: 8px; height: 8px; border-width: 1.3px; }
+  .price-row td { font-size: 0.76rem; }
+}
+
+/* ===== Reveal (about 1.4 s): verdict fades up and the gold line draws, the photos rise one after another
+   (Best match last, with a tiny scale-in), the match bars fill, then the detail panel fades in ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .rc.is-revealing .v h1, .rc.is-revealing .v .kick, .rc.is-revealing .v-text { animation: fade-up 0.45s var(--ease) both; }
+  .rc.is-revealing .v-rule { animation: draw 0.45s var(--ease) 0.3s both; }
+  .rc.is-revealing .v-catch, .rc.is-revealing .v-note { animation: fade 0.4s var(--ease) 0.35s both; }
+  .rc.is-revealing .pick { animation: rise 0.5s var(--ease) both; animation-delay: calc(0.55s + var(--order) * 0.12s); }
+  .rc.is-revealing .pick-best { animation-name: rise-best; }
+  .rc.is-revealing .bar i.on::after { animation: fill 0.3s var(--ease) both; animation-delay: calc(0.9s + var(--order) * 0.08s + var(--seg) * 0.06s); }
+  .rc.is-revealing .detail, .rc.is-revealing .label-line { animation: fade 0.4s var(--ease) 1s both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pick, .tile img, .detail { transition: none; }
+  .pick[aria-selected="true"] { transform: none; }
+}
+@keyframes fade-up { from { opacity: 0; transform: translateY(12px); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes rise-best { from { opacity: 0; transform: translateY(24px) scale(1.03); } }
+@keyframes fill { from { transform: scaleX(0); } }
+</style>
+</head>
+<body>
+  <div class="test-bar">
+    <strong>Test page C · Mix</strong>
+    <span class="group" role="group" aria-label="Which result to show">
+      <button type="button" data-profile="p2" aria-pressed="true">Profile 2 · normal result</button>
+      <button type="button" data-profile="p1" aria-pressed="false">Profile 1 · Nothing matched</button>
+    </span>
+    <button type="button" id="replay">Replay the reveal</button>
+    <a href="index.html">All design tests</a>
+  </div>
+
+  <main class="rc is-revealing" id="rc">
+    <!-- 1. Verdict -->
+    <header class="v">
+      <p class="caps kick">Hole 15 · Par 5 · In the hole</p>
+      <h1 id="results-title" tabindex="-1"></h1>
+      <span class="v-rule" aria-hidden="true"></span>
+      <p class="v-text" id="v-text"></p>
+      <p class="v-catch" id="v-catch"></p>
+      <p class="v-note" id="v-note" hidden></p>
+    </header>
+    <p class="sr-only" id="announce" aria-live="polite"></p>
+
+    <!-- 2. Podium: the 3 irons are tabs; the detail panel below shows the selected one -->
+    <div class="podium" id="podium" role="tablist" aria-label="Your 3 irons"></div>
+    <p class="label-line" id="label-line" hidden></p>
+
+    <!-- 5. Detail panel -->
+    <section class="detail" id="detail" role="tabpanel" tabindex="0"></section>
+
+    <!-- 6. Compare your 3 -->
+    <section class="compare" aria-labelledby="compare-title">
+      <h2 id="compare-title" class="caps">Compare your 3</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="sr-only">Ratings out of 5 and price for your 3 irons. Choose a column heading to see that iron's details.</caption>
+          <thead><tr id="compare-head"></tr></thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+      <p class="rnote">Rating out of 5, based on the iron type and MyGolfSpy test scores (Leon's view, from my research)</p>
+    </section>
+
+    <!-- 7. Good to know, Your answers, the end -->
+    <section class="tips" aria-labelledby="tips-title">
+      <h2 id="tips-title" class="caps">Good to know</h2>
+      <ul id="tips"></ul>
+    </section>
+    <details class="answers">
+      <summary>Your answers</summary>
+      <table class="card-table">
+        <caption class="sr-only">Your answers, one per shot</caption>
+        <thead><tr><th scope="col">Shot</th><th scope="col">Question</th><th scope="col">Your answer</th></tr></thead>
+        <tbody id="answers"></tbody>
+      </table>
+    </details>
+    <footer class="end">
+      <p id="prices-line"></p>
+      <p id="starting-point"></p>
+      <p class="small">Photos belong to their brands and are used with credit for a non-commercial school project.</p>
+      <button class="button" type="button">Start again<span class="arrow" aria-hidden="true"><svg focusable="false" viewBox="0 0 16 16"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></span></button>
+    </footer>
+  </main>
+  <script>
+var DATA = {"p2":{"button":"Profile 2 · normal result","verdict":{"first":"Your best fit: players' distance irons.","rest":"You get lots of distance and some forgiveness in a sleeker head that looks phenomenal, and in Today's Golfer's test, they were more consistent than game-improvement irons.","sources":"Covey 2025; Weston 2025; Today's Golfer 2026","type":"players' distance"},"catch":{"text":"The catch: a little less forgiving than game-improvement irons, and often pricier.","sources":"Covey 2025"},"noMatch":null,"labelLine":"Best match: the best fit for your answers. Best value: the cheapest iron that still suits you. Also great: a strong option from another brand.","cards":[{"label":"Best match","brand":"Wilson","model":"DYNAPWR Forged 2026","name":"Wilson DYNAPWR Forged 2026","type":"players' distance","img":"../images/irons/wilson-dynapwr-forged-2026.webp","imgSize":1000,"isDrawing":false,"imgAlt":"","credit":"Image: Wilson","price":"approx. CHF 1,176","setSize":null,"offer":null,"over":null,"match":{"level":"great","words":"Great match"},"ratings":{"forgiveness":5,"distance":3.8,"accuracy":4,"launch":4,"feel":3,"value":3},"reasons":[{"text":"Golf Monthly suggests this type of iron for golfers at your level.","sources":"Weston 2025; Covey 2025"},{"text":"You picked distance, and this iron scored 8.8/10 for distance in MyGolfSpy's 2026 test.","sources":"Bishop, MyGolfSpy 2026"},{"text":"At your level, lots of golfers move to a more compact iron that's still forgiving.","sources":"Covey 2025; Weston 2025"}],"limitation":{"text":"This price is approx. (converted from US$), so check the Swiss price before you buy.","sources":""},"leftHanded":null,"ownCatch":null,"alsoLook":"Also worth a look: PING i540 and Srixon ZXi5 (same type, similar price).","shop":null},{"label":"Best value","brand":"Mizuno","model":"JPX925 Hot Metal Pro","name":"Mizuno JPX925 Hot Metal Pro","type":"players' distance","img":"../images/irons/mizuno-jpx925-hot-metal-pro.webp","imgSize":1000,"isDrawing":false,"imgAlt":"","credit":"Image: Mizuno (via golfimport.ch)","price":"CHF 1,254","setSize":"6 irons","offer":"on offer from CHF 1,003","over":null,"match":{"level":"great","words":"Great match"},"ratings":{"forgiveness":4,"distance":4.1,"accuracy":2.9,"launch":4,"feel":3,"value":3},"reasons":[{"text":"At your level, lots of golfers move to a more compact iron that's still forgiving.","sources":"Covey 2025; Weston 2025"},{"text":"You put distance first, so it counted most in your result.","sources":"my design, based on the ASQ decision matrix"}],"limitation":{"text":"No MyGolfSpy test score for this one yet.","sources":""},"leftHanded":null,"ownCatch":null,"alsoLook":"Also worth a look: PING i540 and Srixon ZXi5 (same type, similar price).","shop":"https://www.golfimport.ch/de/produkt/mizuno-jpx-925-hot-metal-pro-irons-steel-custom"},{"label":"Also great","brand":"Callaway","model":"Apex Ai200","name":"Callaway Apex Ai200","type":"players' distance","img":"../images/irons/callaway-apex-ai200.webp","imgSize":1000,"isDrawing":false,"imgAlt":"","credit":"Image: Callaway (via golfimport.ch)","price":"CHF 1,368","setSize":"6 irons","offer":"on offer from CHF 1,026","over":null,"match":{"level":"great","words":"Great match"},"ratings":{"forgiveness":3,"distance":5,"accuracy":3.4,"launch":4,"feel":3,"value":3},"reasons":[{"text":"You picked distance, and this iron scored 9.5/10 for distance in MyGolfSpy's 2025 test.","sources":"Bishop, MyGolfSpy 2026"},{"text":"You put distance first, so it counted most in your result.","sources":"my design, based on the ASQ decision matrix"}],"limitation":null,"leftHanded":null,"ownCatch":null,"alsoLook":"Also worth a look: PING i540 and Srixon ZXi5 (same type, similar price).","shop":"https://www.golfimport.ch/en/product/callaway-apex-ai-200-irons-steel"}],"tips":[{"text":"You weren't sure about used irons, your usual miss and your goal, so they didn't change your results. A lesson or fitting can tell you.","sources":""},{"text":"There are more options in the US, for example, Haywood.","sources":""}],"pricesLine":"Prices change; we checked them on 29 Nov 2026.","startingPoint":{"text":"This is importantly a starting point, not a fitting. Try it before you buy, at a shop or a demo day.","sources":"Johnson 2026"},"answers":[[1,"Hand","Right"],[2,"Budget","CHF 1,000–1,400"],[3,"Used irons","Not sure"],[4,"Level","15–24"],[5,"How often","Regularly"],[6,"Usual miss","Not sure"],[7,"Ball flight","Normal"],[8,"Priority",["Distance"]],[9,"Goal","Not sure"],[10,"Measurements","Skipped"]],"announce":"Your best fit: players' distance irons. Best match: Wilson DYNAPWR Forged 2026. Best value: Mizuno JPX925 Hot Metal Pro. Also great: Callaway Apex Ai200."},"p1":{"button":"Profile 1 · Nothing matched","verdict":{"first":"Your best fit: game-improvement irons.","rest":"Their bigger heads, wider soles, and low centre of gravity help your mishits go further and get the ball up easily, which is something you might struggle with, and they carried the furthest on average in Today's Golfer's 81-iron test.","sources":"Covey 2025; Today's Golfer 2026; Weston 2025","type":"game improvement"},"catch":{"text":"The catch: less control and feel, and the widest shots left to right in Today's Golfer's test.","sources":"Today's Golfer 2026"},"noMatch":{"kind":"noMatch","text":"Nothing matched every answer, so here are the 3 closest irons. They're up to CHF 520 over your budget, and a good used set could bring the price down.","sources":""},"labelLine":null,"cards":[{"label":"Closest match","brand":"Decathlon","model":"Inesis 500","name":"Decathlon Inesis 500","type":"game improvement","img":"../images/irons/decathlon-inesis-500.webp","imgSize":1000,"isDrawing":false,"imgAlt":"","credit":"Image: Decathlon","price":"CHF 560","setSize":null,"offer":"on offer from CHF 450","over":"CHF 60 over your budget.","match":{"level":"great","words":"Great match"},"ratings":{"forgiveness":4.8,"distance":4.7,"accuracy":2,"launch":5,"feel":2,"value":4},"reasons":[{"text":"Golf Monthly suggests this type of iron for golfers at your level.","sources":"Weston 2025; Covey 2025"},{"text":"You're early in your golf journey, so forgiveness and an easy launch will help you most.","sources":"Weston 2025; Covey 2025"},{"text":"You told us value matters, and this is one of the best-value irons on our list.","sources":"coach; Ferguson 2026"}],"limitation":{"text":"No MyGolfSpy test score for this one yet.","sources":""},"leftHanded":null,"ownCatch":null,"alsoLook":"Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price).","shop":"https://www.decathlon.ch/fr/p/serie-fers-golf-droitier-vitesse-moyenne-regular-graphite-500/_/R-p-348027"},{"label":"Closest value","brand":"Decathlon","model":"Inesis 900 Combo","name":"Decathlon Inesis 900 Combo","type":"game improvement","img":"../images/irons/decathlon-inesis-900-combo.webp","imgSize":1000,"isDrawing":false,"imgAlt":"","credit":"Image: Decathlon","price":"CHF 719.90","setSize":null,"offer":null,"over":"CHF 219.90 over your budget.","match":{"level":"great","words":"Great match"},"ratings":{"forgiveness":4.8,"distance":4.7,"accuracy":2,"launch":5,"feel":2,"value":4},"reasons":[{"text":"You're early in your golf journey, so forgiveness and an easy launch will help you most.","sources":"Weston 2025; Covey 2025"},{"text":"You told us value matters, and this is one of the best-value irons on our list.","sources":"coach; Ferguson 2026"}],"limitation":{"text":"No MyGolfSpy test score for this one yet.","sources":""},"leftHanded":null,"ownCatch":null,"alsoLook":"Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price).","shop":"https://decathlon.ch/en/p/serie-de-fers-golf-gaucher-graphite-taille-2-vitesse-rapide-inesis-900-combo/_/R-p-343745"},{"label":"Also close","brand":"TaylorMade","model":"Qi Max","name":"TaylorMade Qi Max","type":"game improvement","img":"../images/irons/taylormade-qi-max.webp","imgSize":1000,"isDrawing":false,"imgAlt":"","credit":"Image: TaylorMade (via golfimport.ch)","price":"CHF 1,020","setSize":"6 irons","offer":"on offer from CHF 816","over":"CHF 520 over your budget.","match":{"level":"great","words":"Great match"},"ratings":{"forgiveness":4.9,"distance":5,"accuracy":1.7,"launch":5,"feel":2,"value":3},"reasons":[{"text":"You're early in your golf journey, so forgiveness and an easy launch will help you most.","sources":"Weston 2025; Covey 2025"},{"text":"It comes in your hand and is one of the closest options to your budget.","sources":""}],"limitation":null,"leftHanded":null,"ownCatch":null,"alsoLook":null,"shop":null}],"tips":[{"text":"A good set that's 2–4 years old loses extremely little, and the money you save could go on a few lessons which go a very long way, especially when starting out.","sources":"Johnson & Stachura 2019; coach"},{"text":"You weren't sure about used irons, your usual miss, what matters most and your goal, so they didn't change your results. A lesson or fitting can tell you.","sources":""},{"text":"There are more options in the US, for example, Haywood.","sources":""}],"pricesLine":"Prices change; we checked them on 29 Nov 2026.","startingPoint":{"text":"This is importantly a starting point, not a fitting. Try it before you buy, at a shop or a demo day.","sources":"Johnson 2026"},"answers":[[1,"Hand","Right"],[2,"Budget","Under CHF 500"],[3,"Used irons","Not sure"],[4,"Level","Beginner (no handicap)"],[5,"How often","A few times a year"],[6,"Usual miss","Not sure"],[7,"Ball flight","Normal"],[8,"Priority","Not sure"],[9,"Goal","Not sure"],[10,"Measurements","Skipped"]],"announce":"Your best fit: game-improvement irons. Closest match: Decathlon Inesis 500. Closest value: Decathlon Inesis 900 Combo. Also close: TaylorMade Qi Max."}};
+var SLOTS = ["best", "value", "also"];
+var REVEAL_ORDER = [2, 0, 1];   // photos rise: Best value, Also great, then the Best match last
+var current = "p2", selected = 0;
+var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+var $ = function (id) { return document.getElementById(id); };
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function cite(src) { return src ? ' <cite>(' + esc(src) + ')</cite>' : ""; }
+function bar(m) {
+  var n = { great: 3, good: 2, worth: 1 }[m.level], out = "";
+  for (var k = 1; k <= 3; k++) out += '<i' + (k <= n ? ' class="on" style="--seg:' + k + '"' : "") + '></i>';
+  return '<span class="bar" aria-hidden="true">' + out + '</span>';
+}
+function dots(v) {
+  var h = Math.round(v * 2), out = "";
+  for (var d = 1; d <= 5; d++) out += '<i class="' + (h >= d * 2 ? "full" : h === d * 2 - 1 ? "half" : "") + '"></i>';
+  return '<span class="dots" role="img" aria-label="' + v + ' out of 5">' + out + '</span>';
+}
+
+function render() {
+  var D = DATA[current];
+  $("results-title").textContent = D.verdict.first;
+  $("v-text").innerHTML = esc(D.verdict.rest) + cite(D.verdict.sources);
+  $("v-catch").innerHTML = esc(D["catch"].text) + cite(D["catch"].sources);
+  $("v-note").hidden = !D.noMatch;
+  $("v-note").innerHTML = D.noMatch ? esc(D.noMatch.text) + cite(D.noMatch.sources) : "";
+
+  // Podium: 3 tabs
+  $("podium").innerHTML = D.cards.map(function (c, k) {
+    return '<button type="button" role="tab" class="pick pick-' + SLOTS[k] + '" id="tab-' + k + '" aria-controls="detail"' +
+      ' aria-selected="' + (k === selected) + '" tabindex="' + (k === selected ? 0 : -1) + '" style="--order:' + REVEAL_ORDER[k] + '">' +
+      '<span class="slot caps"><span class="num">0' + (k + 1) + '</span> ' + esc(c.label) + '</span>' +
+      '<span class="tile"><img src="' + esc(c.img) + '" alt="" width="' + c.imgSize + '" height="' + c.imgSize + '"></span>' +
+      '<span class="brand">' + esc(c.brand) + '</span><span class="model">' + esc(c.model) + '</span>' +
+      '<span class="price">' + esc(c.price) + (c.setSize ? ' · ' + esc(c.setSize) : "") + '</span>' +
+      '<span class="match">' + bar(c.match) + esc(c.match.words) + '</span></button>';
+  }).join("");
+  $("label-line").hidden = !D.labelLine;
+  $("label-line").textContent = D.labelLine || "";
+
+  // Compare table (columns in label order 01, 02, 03)
+  var rows = [["forgiveness", "Forgiveness"], ["distance", "Distance"], ["accuracy", "Accuracy"], ["launch", "Launch"], ["feel", "Feel"]];
+  $("compare-head").innerHTML = '<th scope="col"><span class="sr-only">Feature</span></th>' + D.cards.map(function (c, k) {
+    return '<th scope="col" data-col="' + k + '"><button type="button" class="col-btn" data-select="' + k + '" aria-label="Show details for ' + esc(c.name) + '">' +
+      '<span class="t-brand">' + esc(c.brand) + '</span><span class="t-model">' + esc(c.model) + '</span></button></th>';
+  }).join("");
+  $("compare-body").innerHTML = rows.map(function (r) {
+    return '<tr><th scope="row">' + r[1] + '</th>' + D.cards.map(function (c, k) { return '<td data-col="' + k + '">' + dots(c.ratings[r[0]]) + '</td>'; }).join("") + '</tr>';
+  }).join("") + '<tr class="price-row"><th scope="row">Price</th>' + D.cards.map(function (c, k) {
+    return '<td data-col="' + k + '">' + esc(c.price) + (c.setSize ? '<span class="set"> · ' + esc(c.setSize) + '</span>' : "") + '</td>';
+  }).join("") + '</tr>';
+
+  // Good to know, Your answers, the end
+  $("tips").innerHTML = D.tips.map(function (t) { return '<li>' + esc(t.text) + cite(t.sources) + '</li>'; }).join("");
+  $("answers").innerHTML = D.answers.map(function (r) {
+    var a = Array.isArray(r[2]) ? '<ol class="ranked-list">' + r[2].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ol>' : esc(r[2]);
+    return '<tr><td>' + r[0] + '</td><td>' + esc(r[1]) + '</td><td>' + a + '</td></tr>';
+  }).join("");
+  $("prices-line").hidden = !D.pricesLine;
+  $("prices-line").textContent = D.pricesLine || "";
+  $("starting-point").innerHTML = esc(D.startingPoint.text) + cite(D.startingPoint.sources);
+
+  showDetail(false);
+  var a = $("announce"); a.textContent = "";
+  setTimeout(function () { a.textContent = D.announce; }, 300);
+}
+
+// The detail panel for the selected iron
+function detailHtml(c, k) {
+  var meta = [esc(c.price) + (c.setSize ? " · " + esc(c.setSize) : "")];
+  if (c.offer) meta.push(esc(c.offer));
+  var over = c.over ? ' <span class="over">' + esc(c.over) + '</span>' : "";
+  var before = (c.limitation || c.leftHanded) ? '<div class="before"><h3 class="caps">Before you buy</h3>' +
+    (c.limitation ? '<p>' + esc(c.limitation.text) + cite(c.limitation.sources) + '</p>' : "") +
+    (c.leftHanded ? '<p>' + esc(c.leftHanded.text) + '</p>' : "") + '</div>' : "";
+  return '<header class="d-head"><p class="slot caps"><span class="num">0' + (k + 1) + '</span> ' + esc(c.label) + '</p>' +
+    '<h2 id="detail-title">' + esc(c.name) + '</h2><p class="d-meta">' + meta.join(" · ") + over + '</p>' +
+    '<p class="credit">' + esc(c.credit) + '</p></header>' +
+    '<div class="d-cols"><div class="d-why"><h3 class="caps">Why it suits you</h3><ol>' +
+    c.reasons.map(function (r) { return '<li><span>' + esc(r.text) + cite(r.sources) + '</span></li>'; }).join("") + '</ol></div>' +
+    '<div class="d-side">' + before +
+    (c.ownCatch ? '<p class="note">' + esc(c.ownCatch.text) + cite(c.ownCatch.sources) + '</p>' : "") +
+    (c.alsoLook ? '<p class="also">' + esc(c.alsoLook) + '</p>' : "") +
+    (c.shop ? '<a class="button small shop" href="' + esc(c.shop) + '" target="_blank" rel="noopener">Shop page<span class="sr-only"> for ' + esc(c.name) + ' (opens in a new tab)</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a>' : "") +
+    '</div></div>';
+}
+function showDetail(fade) {
+  var D = DATA[current], panel = $("detail");
+  var put = function () {
+    panel.innerHTML = detailHtml(D.cards[selected], selected);
+    panel.setAttribute("aria-labelledby", "tab-" + selected);
+    document.querySelectorAll("[data-col]").forEach(function (cell) { cell.classList.toggle("is-sel", Number(cell.dataset.col) === selected); });
+  };
+  if (!fade || reduce.matches) { put(); return; }
+  panel.classList.add("is-swapping");                       // quick cross-fade
+  setTimeout(function () { put(); panel.classList.remove("is-swapping"); }, 180);
+}
+function select(k, focusTab) {
+  if (k === selected) return;
+  selected = k;
+  document.querySelectorAll('[role="tab"]').forEach(function (t, i) {
+    t.setAttribute("aria-selected", String(i === k));
+    t.tabIndex = i === k ? 0 : -1;
+  });
+  if (focusTab) document.getElementById("tab-" + k).focus();
+  showDetail(true);
+}
+
+// Tabs: click / Enter / Space select (they are real buttons); arrow keys move between irons in the order you see them
+$("podium").addEventListener("click", function (e) { var t = e.target.closest('[role="tab"]'); if (t) select(Number(t.id.slice(4)), false); });
+$("podium").addEventListener("keydown", function (e) {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  // Visual order: side-by-side cards go left to right; a card above another (phone) comes first
+  var visual = tabs.slice().sort(function (a, b) {
+    var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    if (ra.right <= rb.left) return -1;
+    if (rb.right <= ra.left) return 1;
+    return ra.top - rb.top;
+  });
+  var i = visual.indexOf(document.activeElement); if (i === -1) return;
+  var next = null;
+  if (e.key === "ArrowRight" || e.key === "ArrowDown") next = visual[(i + 1) % visual.length];
+  if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = visual[(i - 1 + visual.length) % visual.length];
+  if (e.key === "Home") next = visual[0];
+  if (e.key === "End") next = visual[visual.length - 1];
+  if (next) { e.preventDefault(); tabs.forEach(function (t) { t.tabIndex = -1; }); next.tabIndex = 0; next.focus(); }
+});
+// Tapping a column heading in the table also selects that iron
+$("compare-head").addEventListener("click", function (e) { var b = e.target.closest("[data-select]"); if (b) select(Number(b.dataset.select), false); });
+
+// Test page only: switch profile, replay the reveal
+function reveal() { var r = $("rc"); r.classList.remove("is-revealing"); void r.offsetWidth; r.classList.add("is-revealing"); }
+document.querySelectorAll("[data-profile]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    current = b.dataset.profile; selected = 0;
+    document.querySelectorAll("[data-profile]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    render(); reveal(); $("results-title").focus({ preventScroll: true });
+  });
+});
+$("replay").addEventListener("click", reveal);
+render();
+$("results-title").focus({ preventScroll: true });
+</script>
+</body>
+</html>

@@ -68,8 +68,8 @@
       "value": 3
     },
     "productUrl": "https://www.dormy.com/en/brands/srixon/zxir-01026326",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/srixon-zxir.webp",
+    "photoCredit": "Image: Srixon (via golfimport.ch)"
   },
   {
     "id": "callaway-quantum-max",
@@ -104,8 +104,8 @@
       "value": 3
     },
     "productUrl": "https://eu.callawaygolf.com/de/golf-clubs/iron-sets/irons-2026-quantum-max.html",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/callaway-quantum-max.webp",
+    "photoCredit": "Image: Callaway (via golfimport.ch)"
   },
   {
     "id": "callaway-ti-fusion-250",
@@ -176,8 +176,8 @@
       "value": 3
     },
     "productUrl": null,
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/taylormade-qi-max.webp",
+    "photoCredit": "Image: TaylorMade (via golfimport.ch)"
   },
   {
     "id": "titleist-t350",
@@ -212,8 +212,8 @@
       "value": 2
     },
     "productUrl": "https://www.titleist.com/product/t350/563C.html",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/titleist-t350.webp",
+    "photoCredit": "Image: Titleist (via golfimport.ch)"
   },
   {
     "id": "ping-g440",
@@ -248,8 +248,8 @@
       "value": 3
     },
     "productUrl": null,
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/ping-g440.webp",
+    "photoCredit": "Image: PING (via golfimport.ch)"
   },
   {
     "id": "cobra-king-3dp-x",
@@ -284,8 +284,8 @@
       "value": 3
     },
     "productUrl": null,
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/cobra-king-3dp-x.webp",
+    "photoCredit": "Image: Cobra"
   },
   {
     "id": "decathlon-inesis-900-combo",
@@ -314,8 +314,8 @@
       "value": 4
     },
     "productUrl": "https://decathlon.ch/en/p/serie-de-fers-golf-gaucher-graphite-taille-2-vitesse-rapide-inesis-900-combo/_/R-p-343745",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/decathlon-inesis-900-combo.webp",
+    "photoCredit": "Image: Decathlon"
   },
   {
     "id": "takomo-201-mkii",
@@ -386,8 +386,8 @@
       "value": 3
     },
     "productUrl": null,
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/wilson-dynapwr-forged-2026.webp",
+    "photoCredit": "Image: Wilson"
   },
   {
     "id": "ping-i540",
@@ -422,8 +422,8 @@
       "value": 3
     },
     "productUrl": "https://www.golfimport.ch/en/product/ping-i540-irons-steel-custom",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/ping-i540.webp",
+    "photoCredit": "Image: PING (via golfimport.ch)"
   },
   {
     "id": "mizuno-pro-m-15",
@@ -458,8 +458,8 @@
       "value": 2
     },
     "productUrl": null,
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/mizuno-pro-m-15.webp",
+    "photoCredit": "Image: Mizuno (via golfimport.ch)"
   },
   {
     "id": "titleist-t250",
@@ -494,8 +494,8 @@
       "value": 2
     },
     "productUrl": "https://www.golfimport.ch/de/produkt/titleist-t250-irons-steel",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/titleist-t250.webp",
+    "photoCredit": "Image: Titleist (via golfimport.ch)"
   },
   {
     "id": "taylormade-p790-2025",
@@ -530,8 +530,8 @@
       "value": 3
     },
     "productUrl": "https://golfimport.ch/pi/en/30/176/517/TaylorMade-P790-Irons-Steel2.html",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/taylormade-p790-2025.webp",
+    "photoCredit": "Image: TaylorMade (via golfimport.ch)"
   },
   {
     "id": "srixon-zxi5",
@@ -566,8 +566,8 @@
       "value": 3
     },
     "productUrl": "https://www.golfimport.ch/de/produkt/srixon-zxi5-irons-steel2",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/srixon-zxi5.webp",
+    "photoCredit": "Image: Srixon (via golfimport.ch)"
   },
   {
     "id": "mizuno-jpx925-forged",
@@ -638,8 +638,8 @@
       "value": 2
     },
     "productUrl": "https://www.golfimport.ch/en/product/mizuno-pro-m-13-irons-steel",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/mizuno-pro-m-13.webp",
+    "photoCredit": "Image: Mizuno (via golfimport.ch)"
   },
   {
     "id": "titleist-t100",
@@ -674,8 +674,8 @@
       "value": 2
     },
     "productUrl": "https://www.golfimport.ch/en/product/titleist-t100-irons-steel-custom",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/titleist-t100.webp",
+    "photoCredit": "Image: Titleist (via golfimport.ch)"
   },
   {
     "id": "taylormade-p7cb-2024",
@@ -704,8 +704,8 @@
       "value": 3
     },
     "productUrl": "https://golfimport.ch/pi/Golfschlaeger/Herren/Eisen-Sets/TaylorMade-P7CB-Irons-Steel-custom.html",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/taylormade-p7cb-2024.webp",
+    "photoCredit": "Image: TaylorMade (via golfimport.ch)"
   },
   {
     "id": "mizuno-pro-245",
@@ -734,8 +734,8 @@
       "value": 2
     },
     "productUrl": "https://golfimport.ch/pi/en/30/176/517/Mizuno-MP-245-Irons-Steel.html",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/mizuno-pro-245.webp",
+    "photoCredit": "Image: Mizuno (via golfimport.ch)"
   },
   {
     "id": "taylormade-p7mb",
@@ -764,8 +764,8 @@
       "value": 3
     },
     "productUrl": "https://www.golfimport.ch/pi/Golfschlaeger/Herren/Eisen-Sets/TaylorMade-P7MB-2023-Irons-Steel.html",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/taylormade-p7mb.webp",
+    "photoCredit": "Image: TaylorMade"
   },
   {
     "id": "callaway-apex-mb",
@@ -794,8 +794,8 @@
       "value": 2
     },
     "productUrl": "https://www.golfimport.ch/en/product/callaway-apex-mb-irons-custom",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/callaway-apex-mb.webp",
+    "photoCredit": "Image: Callaway (via golfimport.ch)"
   },
   {
     "id": "decathlon-inesis-500",
@@ -824,8 +824,8 @@
       "value": 4
     },
     "productUrl": "https://www.decathlon.ch/fr/p/serie-fers-golf-droitier-vitesse-moyenne-regular-graphite-500/_/R-p-348027",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/decathlon-inesis-500.webp",
+    "photoCredit": "Image: Decathlon"
   },
   {
     "id": "ping-g740",
@@ -860,8 +860,8 @@
       "value": 3
     },
     "productUrl": "https://www.golfimport.ch/de/produkt/205833",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/ping-g740.webp",
+    "photoCredit": "Image: PING (via golfimport.ch)"
   },
   {
     "id": "callaway-quantum-max-os",
@@ -896,8 +896,8 @@
       "value": 3
     },
     "productUrl": "https://www.golfimport.ch/en/product/callaway-quantum-max-os-irons-graphite-custom",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/callaway-quantum-max-os.webp",
+    "photoCredit": "Image: Callaway (via golfimport.ch)"
   },
   {
     "id": "cobra-king-max",
@@ -932,8 +932,8 @@
       "value": 3
     },
     "productUrl": "https://golfhome.ch/cobra-king-irons-3d-print-2026/",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/cobra-king-max.webp",
+    "photoCredit": "Image: Cobra"
   },
   {
     "id": "mizuno-jpx925-hot-metal",
@@ -968,8 +968,8 @@
       "value": 3
     },
     "productUrl": "https://www.golfimport.ch/en/product/mizuno-jpx-925-hot-metal-irons-steel-custom",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/mizuno-jpx925-hot-metal.webp",
+    "photoCredit": "Image: Mizuno (via golfimport.ch)"
   },
   {
     "id": "srixon-zxi4",
@@ -1004,8 +1004,8 @@
       "value": 3
     },
     "productUrl": "https://www.golfimport.ch/ds/sr25+zxi",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/srixon-zxi4.webp",
+    "photoCredit": "Image: Srixon (via golfimport.ch)"
   },
   {
     "id": "taylormade-p770",
@@ -1040,8 +1040,8 @@
       "value": 3
     },
     "productUrl": "https://www.golfimport.ch/en/product/taylormade-p770-irons-steel1",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/taylormade-p770.webp",
+    "photoCredit": "Image: TaylorMade (via golfimport.ch)"
   },
   {
     "id": "callaway-apex-ai200",
@@ -1076,8 +1076,8 @@
       "value": 3
     },
     "productUrl": "https://www.golfimport.ch/en/product/callaway-apex-ai-200-irons-steel",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/callaway-apex-ai200.webp",
+    "photoCredit": "Image: Callaway (via golfimport.ch)"
   },
   {
     "id": "titleist-t150",
@@ -1111,9 +1111,9 @@
       "feel": 4,
       "value": 2
     },
-    "productUrl": "https://www.golfimport.ch/ds/ti25ir",
-    "photo": null,
-    "photoCredit": null
+    "productUrl": "https://www.golfimport.ch/de/produkt/titleist-t150-irons-steel",
+    "photo": "images/irons/titleist-t150.webp",
+    "photoCredit": "Image: Titleist (via golfimport.ch)"
   },
   {
     "id": "srixon-zxi7",
@@ -1148,8 +1148,8 @@
       "value": 3
     },
     "productUrl": "https://www.golfimport.ch/de/produkt/srixon-zxi7-irons-steel-custom1",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/srixon-zxi7.webp",
+    "photoCredit": "Image: Srixon (via golfimport.ch)"
   },
   {
     "id": "ping-i240",
@@ -1184,8 +1184,8 @@
       "value": 3
     },
     "productUrl": "https://www.golfimport.ch/pi/en/30/176/517/PING-i240-Irons-Steel-custom.html",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/ping-i240.webp",
+    "photoCredit": "Image: PING (via golfimport.ch)"
   },
   {
     "id": "callaway-apex-ai150",
@@ -1220,8 +1220,8 @@
       "value": 3
     },
     "productUrl": null,
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/callaway-apex-ai150.webp",
+    "photoCredit": "Image: Callaway"
   },
   {
     "id": "ping-blueprint-t",
@@ -1250,8 +1250,8 @@
       "value": 2
     },
     "productUrl": "https://www.golfimport.ch/de/produkt/ping-blueprint-t-irons-steel",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/ping-blueprint-t.webp",
+    "photoCredit": "Image: PING (via golfimport.ch)"
   },
   {
     "id": "mizuno-jpx925-hot-metal-hl",
@@ -1286,8 +1286,8 @@
       "value": 3
     },
     "productUrl": "https://www.golfimport.ch/de/produkt/mizuno-jpx-925-hot-metal-hl-irons-steel-custom",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/mizuno-jpx925-hot-metal-hl.webp",
+    "photoCredit": "Image: Mizuno (via golfimport.ch)"
   },
   {
     "id": "mizuno-jpx925-hot-metal-pro",
@@ -1316,8 +1316,8 @@
       "value": 3
     },
     "productUrl": "https://www.golfimport.ch/de/produkt/mizuno-jpx-925-hot-metal-pro-irons-steel-custom",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/mizuno-jpx925-hot-metal-pro.webp",
+    "photoCredit": "Image: Mizuno (via golfimport.ch)"
   },
   {
     "id": "srixon-zxir-hl",
@@ -1352,8 +1352,8 @@
       "value": 3
     },
     "productUrl": "https://www.golfimport.ch/de/produkt/srixon-zxir-hl-irons-steel",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/srixon-zxir-hl.webp",
+    "photoCredit": "Image: Srixon (via golfimport.ch)"
   },
   {
     "id": "wilson-staff-model-xb",
@@ -1388,7 +1388,7 @@
       "value": 4
     },
     "productUrl": "https://www.decathlon.ch/en/p/mp/wilson-staff-model-xb-iron-set-silver/54932d1a-1d34-4ccf-8aaf-a9510c1ee10d/c249",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/wilson-staff-model-xb.webp",
+    "photoCredit": "Image: Wilson (via decathlon.ch)"
   }
 ]

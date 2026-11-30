@@ -2,6 +2,30 @@
 
 Newest entries at the top. Format and rules: see CLAUDE.md, section 3.
 
+## 2026-11-30 — Results test page C ("Mix"), Leon's drawings, two wording changes
+- What changed:
+  - design/results-c.html (new, listed in design/index.html): A's look + B's clarity, with the real results for test profile 2 and profile 1 ("Nothing matched"), switchable in the test bar. Centred verdict with a thin gold line and "The catch…" under it; a podium of 3 cards (Best match in the middle and about 15% bigger on laptop; on phone first at full width, then two side by side) showing only label, photo, brand, model, price + set size and the match; the cards are an accessible tab list (arrow keys follow what you see, Enter/Space select, focus ring); a detail panel for the selected iron (reasons with sources, "Before you buy", "Also worth a look", Shop page button, photo credit), cross-fading on change; "Compare your 3" with the selected column highlighted and column headings that also select (sticky first column and model names only on phones); "Good to know"; "Your answers" closed by default; bottom notes; Start again. Reveal about 1.4 s (verdict, gold line, photos rise with the Best match last, bars fill, panel fades in); nothing moves with reduced motion.
+  - Leon's drawings (images/irons/drawings/*.svg) are now used everywhere a drawing appears: the real results screen and test pages A and B. Claude's old inline drawings were deleted from index.html and style.css.
+  - scoring.js + docs/results-wording.md: all "You weren't sure about…" lines are one sentence ("…used irons, your usual miss and your goal, so they didn't change your results. …"; one answer keeps the old sentence). "No independent test score for this one yet." is now "No MyGolfSpy test score for this one yet."
+  - git: images/irons/originals/ removed from tracking (git rm --cached; the files stay on Leon's Mac).
+- Tested C at 375 × 740, 768 × 1024 and 1440 × 900 for both profiles: no sideways scrolling, table fits without scrolling, all buttons and links at least 44 px, keyboard-only use (podium arrows, Enter/Space, table headings, Your answers), reduced motion, 0 console errors. Real results screen and pages A/B re-checked; coverage test unchanged.
+- Why: "I like A's look and B's clarity" (Leon). Other changes: Leon to add.
+- Decided by: Leon (layout, interaction, reveal, wording); build by Claude
+- Source: all wording from scoring.js / docs/results-wording.md; drawings by Leon
+- Criterion: design, U2, U3
+
+## 2026-11-30 — Photos (Stop 3) and two results redesign test pages
+- What changed:
+  - Photos: Pillow installed (with Leon's OK); tools/prepare_photos.py made 36 photos (images/irons/*.webp, credits.json, contact-sheet.html). The script now skips rows marked "remove". Takomo 101 MKII, Takomo 201 MKII, Mizuno JPX925 Forged and Callaway TI Fusion 250 use the drawing (Leon's sheet); the 6 unused .webp files were deleted with Leon's OK. tools/build_irons.js sets a photo only when the sheet has a link AND the file exists, and leaves notes like "(crop out …)" out of the credit.
+  - script.js: SHOW_PHOTOS setting (true) turns all photos off in one place. index.html: "Photos belong to their brands and are used with credit for a non-commercial school project." at the bottom of the results page and under How it works on the home page (moves to the How it works page when it exists).
+  - CLAUDE.md section 5: photo rule replaced with Leon's wording. New .gitignore: images/irons/originals/.
+  - design/results-a.html ("Podium") and design/results-b.html ("Editorial"), listed in design/index.html: the real profile 2 result (scoring.js + irons.json), photos on cream tiles (white blended away), verdict with "The catch" under it, the 3 irons at a glance (label, brand, model, price + set size, match words + bar, only iron-specific limitations), one "Compare your 3" table (5 ratings in half dots + price), "Why it suits you" buttons (open on the Best match; aria-expanded), "Prices change…", "starting point" and the photo line once at the bottom, calm reveal (about 1.1 s; nothing moves with reduced motion), and new backup drawings in the hole's colours and line weight. The real results screen is unchanged.
+- Tested at 375 × 740 and 1440 × 900: no sideways scrolling, the compare table fits on phones, keyboard and Enter open/close the reasons, reduced motion shows everything at once, 0 console errors.
+- Why: brand photos with a credit and a shop link: Leon's decision from 24 Nov. Redesign: the page "feels like 3 long spec sheets" (Leon). Other changes: Leon to add.
+- Decided by: Leon (photo rule, which photos, page requirements, the two directions); designs and drawings by Claude, for Leon to choose
+- Source: brand and shop photos as credited in data/irons-sheet.csv; all wording from scoring.js / docs/results-wording.md
+- Criterion: design, R1, U2, U3
+
 ## 2026-11-30 — Results page: four small fixes
 - What changed:
   - scoring.js: in a "Nothing matched" result the verdict shows the type of the best iron on the whole list in the golfer's hand (profile 5 now: blades); the cards stay the closest by budget. New label line (Leon's wording): "Best match: the best fit for your answers. Best value: the cheapest iron that still suits you. Also great: a strong option from another brand." Shown under the cards, not in a "Nothing matched" result.

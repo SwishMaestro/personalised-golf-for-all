@@ -65,34 +65,6 @@
       <!-- Small arrow for links that open a shop page in a new tab -->
       <symbol id="out" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5"/></symbol>
 
-      <!-- IRON HEAD DRAWINGS (Claude, 30 Nov): shown on a result card when there is no photo yet.
-           One line style, back view of a right-handed iron, from a big forgiving head down to a thin blade.
-           Colours come from style.css (.h-body, .h-hosel, .h-line, .h-badge). -->
-      <symbol id="head-game-improvement" viewBox="0 0 240 160">
-        <path class="h-hosel" d="M52 14 h14 l12 62 h-17 z"/>
-        <path class="h-body" d="M61 76 C 66 70 74 68 84 66 L 186 46 C 204 43 214 54 214 74 C 214 96 208 116 196 124 C 190 128 182 130 172 130 L 76 134 C 64 134 56 128 56 116 Z"/>
-        <path class="h-line" d="M66 118 C 110 117 160 116 204 108"/>
-        <path class="h-line" d="M80 86 C 82 80 88 77 96 76 L 184 62 C 196 61 202 68 202 80 C 202 92 199 101 192 104 L 92 110 C 84 110 80 106 80 99 Z"/>
-        <path class="h-badge" d="M112 88 l 54 -8 l 2 12 l -54 7 z"/>
-      </symbol>
-      <symbol id="head-players-distance" viewBox="0 0 240 160">
-        <path class="h-hosel" d="M56 16 h13 l11 62 h-16 z"/>
-        <path class="h-body" d="M64 78 C 68 73 75 71 84 70 L 186 54 C 202 52 210 62 210 78 C 210 96 205 112 194 118 C 189 121 182 122 172 122 L 78 126 C 67 126 60 121 60 110 Z"/>
-        <path class="h-line" d="M68 112 C 110 111 160 110 200 104"/>
-        <path class="h-line" d="M90 104 C 120 92 160 80 198 72"/>
-        <path class="h-badge" d="M124 96 l 46 -7 l 1.5 9 l -46 6.5 z"/>
-      </symbol>
-      <symbol id="head-players-cavity" viewBox="0 0 240 160">
-        <path class="h-hosel" d="M60 18 h12 l10 62 h-15 z"/>
-        <path class="h-body" d="M67 80 C 71 75 77 73 85 72 L 184 60 C 198 58 205 67 205 81 C 205 96 201 108 192 113 C 187 116 181 117 172 117 L 80 120 C 70 120 64 116 64 106 Z"/>
-        <path class="h-line" d="M76 111 C 116 110 160 107 196 102"/>
-        <path class="h-line" d="M92 95 C 94 89 98 87 104 86 L 182 77 C 190 76 194 81 194 87 C 194 92 191 95 186 95 L 98 99 C 94 99 92 98 92 95 Z"/>
-      </symbol>
-      <symbol id="head-blade" viewBox="0 0 240 160">
-        <path class="h-hosel" d="M64 20 h11 l9 62 h-14 z"/>
-        <path class="h-body" d="M70 82 C 74 78 79 77 86 76 L 182 66 C 195 65 200 73 200 85 C 200 98 197 107 190 111 C 186 113 181 114 173 114 L 82 116 C 73 116 68 113 67 105 Z"/>
-        <path class="h-line" d="M86 108 C 120 101 160 96 192 94"/>
-      </symbol>
     </defs>
   </svg>
 
@@ -545,6 +517,8 @@
               <li><span class="num">02</span><h3>Filter, then score</h3><p>Irons that can never fit, like the wrong hand or far over budget, are taken out. The rest are scored on what you need.</p><cite>Felfernig et al., 2015 · ASQ</cite></li>
               <li><span class="num">03</span><h3>Your top 3</h3><p>Each with at least two reasons linked to your answers, a trade-off and an honest next step.</p></li>
             </ol>
+            <!-- Leon, 30 Nov (moves to the How it works page when that page is built) -->
+            <p class="photo-note">Photos belong to their brands and are used with credit for a non-commercial school project.</p>
           </div>
         </section>
 
@@ -752,6 +726,9 @@
             <tbody id="answers-list"></tbody>
           </table>
         </section>
+
+        <!-- Leon, 30 Nov: shown at the bottom of the results page -->
+        <p class="photo-note" id="photo-note">Photos belong to their brands and are used with credit for a non-commercial school project.</p>
 
         <button class="button" id="restart-button" type="button">
           Start again

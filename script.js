@@ -387,6 +387,11 @@ function startQuestionnaire() {
    loaded once when the page opens. scoring.js turns the answers into the result; the functions
    below only put that result on the page, using the exact wording scoring.js returns.
    --------------------------------------------------------- */
+// PHOTOS ON/OFF (Leon, 30 Nov): brand and shop photos are used with a credit and a shop link.
+// Set to false to turn ALL photos off (every card then shows the drawing), e.g. if Leon's
+// supervisor or a brand asks.
+const SHOW_PHOTOS = true;
+
 const ironsReady = fetch("data/irons.json")
   .then(function (response) {
     if (!response.ok) throw new Error("data/irons.json: " + response.status);
@@ -415,8 +420,9 @@ function showResults(rise) {
 // Names used on the page for the 4 iron types, and the drawing for each
 const TYPE_NAMES = { "game improvement": "Game improvement", "players' distance": "Players' distance",
                      "players' cavity": "Players' cavity", "blade": "Blade" };
-const TYPE_DRAWINGS = { "game improvement": "head-game-improvement", "players' distance": "head-players-distance",
-                        "players' cavity": "head-players-cavity", "blade": "head-blade" };
+// Leon's drawings (images/irons/drawings/), used when an iron has no photo (or SHOW_PHOTOS is false)
+const TYPE_DRAWINGS = { "game improvement": "game-improvement", "players' distance": "players-distance",
+                        "players' cavity": "players-cavity", "blade": "blade" };
 // Used in "a typical … iron" (drawing caption and its screen-reader label)
 const TYPE_ADJECTIVES = { "game improvement": "game-improvement", "players' distance": "players' distance",
                           "players' cavity": "players' cavity", "blade": "blade" };
@@ -473,7 +479,8 @@ function buildCard(card, i) {
   // Photo on a soft square tile, or a drawing of the iron type when there is no photo yet
   const media = make("figure", "iron-media");
   const tile = make("div", "iron-tile");
-  if (iron.photo) {
+  const showPhoto = SHOW_PHOTOS && iron.photo;
+  if (showPhoto) {
     const img = document.createElement("img");
     img.src = iron.photo;
     img.alt = iron.name;
@@ -481,10 +488,14 @@ function buildCard(card, i) {
     img.loading = "lazy";
     tile.append(img);
   } else {
-    tile.innerHTML = '<svg viewBox="0 0 240 160" role="img" focusable="false"><use href="#' + TYPE_DRAWINGS[iron.type] + '"/></svg>';
-    tile.firstChild.setAttribute("aria-label", "Drawing of a typical " + TYPE_ADJECTIVES[iron.type] + " iron");
+    const drawing = document.createElement("img");
+    drawing.className = "drawing";
+    drawing.src = "images/irons/drawings/" + TYPE_DRAWINGS[iron.type] + ".svg";
+    drawing.alt = "Drawing of a typical " + TYPE_ADJECTIVES[iron.type] + " iron";
+    drawing.width = 400; drawing.height = 400;   // size known in advance, so nothing jumps while loading
+    tile.append(drawing);
   }
-  media.append(tile, make("figcaption", "credit", iron.photo ? iron.photoCredit : "Drawing: a typical " + TYPE_ADJECTIVES[iron.type] + " iron (no photo yet)"));
+  media.append(tile, make("figcaption", "credit", showPhoto ? iron.photoCredit : "Drawing: a typical " + TYPE_ADJECTIVES[iron.type] + " iron"));
 
   const body = make("div", "iron-body");
 

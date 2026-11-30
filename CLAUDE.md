@@ -110,7 +110,9 @@ This log is how my other Claude chat and my process journal keep track of the bu
   large photography).
 - **Pages:** Home → Questions (one per screen, progress bar) → Results → How it works
   (sources, method, limits).
-- I will add **my own photos** later. Never use manufacturer images.
+- Brand and shop photos may be used with a visible credit and a link to the shop page, for this
+  non-commercial school project. If no suitable photo exists, use the drawing. One setting
+  (SHOW_PHOTOS in script.js) turns all photos off if my supervisor or a brand asks.
 - Motion should explain something, not just decorate. Always respect `prefers-reduced-motion`.
 - The final look is still open. I want to review and redesign it step by step.
 

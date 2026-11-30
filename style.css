@@ -627,11 +627,7 @@ legend { padding: 0; margin-bottom: 10px; }
 .iron-media { margin: 0; padding: 18px 18px 0; }
 .iron-tile { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #FFFFFF; }
 .iron-tile img { width: 100%; height: 100%; object-fit: contain; }
-.iron-tile svg { width: 80%; height: auto; }
-.h-body  { fill: #EEF0EC; stroke: var(--deep); stroke-width: 2; stroke-linejoin: round; }
-.h-hosel { fill: #DDE1DA; stroke: var(--deep); stroke-width: 2; stroke-linejoin: round; }
-.h-line  { fill: none; stroke: var(--deep); stroke-width: 1.3; stroke-linecap: round; opacity: 0.75; }
-.h-badge { fill: var(--brass); opacity: 0.55; }
+.iron-tile .drawing { width: 84%; height: 84%; object-fit: contain; }   /* Leon's drawings (images/irons/drawings/) */
 .credit { margin-top: 8px; font-size: 0.72rem; color: var(--muted); }
 
 .iron-body { padding: 4px clamp(18px, 3vw, 32px) 24px; }
@@ -678,6 +674,11 @@ legend { padding: 0; margin-bottom: 10px; }
 .also-look { margin: 0; font-size: 0.92rem; color: var(--muted); }
 .shop-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; color: var(--deep); text-underline-offset: 4px; }
 .shop-link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* "Photos belong to their brands…" (results page and home page How it works) */
+.photo-note { margin: 28px 0 24px; font-size: 0.78rem; color: var(--muted); }
+.results .photo-note { margin-top: 0; }
+#how .photo-note { margin: 28px 0 0; }
 
 /* What the 3 labels mean, under the cards */
 .label-line { max-width: 50rem; margin: 18px 0 0; font-size: 0.88rem; color: var(--muted); }
@@ -748,7 +749,6 @@ legend { padding: 0; margin-bottom: 10px; }
   .iron-card.is-first .iron-media { padding: 28px 0 28px 28px; }
   .iron-card.is-first .iron-tile { aspect-ratio: 1; }
   .iron-card:not(.is-first) .iron-tile { aspect-ratio: 16 / 9; }   /* the two lower cards: a lower tile */
-  .iron-card:not(.is-first) .iron-tile svg { width: 58%; }
   .iron-card.is-first .iron-body { padding: 14px 36px 28px; }
   /* In the wide card: name and price on the left, match and ratings on the right */
   .iron-card.is-first .iron-summary { grid-template-columns: 1fr 1fr; column-gap: 36px; align-items: start; }

@@ -1,9 +1,4 @@
 {
-  "takomo-101-mkii": {
-    "model": "Takomo 101 MKII",
-    "credit": "Image: Takomo",
-    "source": "https://takomogolf.com/cdn/shop/files/101_MKII_product_card_03.jpg?v=1768578120&width=1200"
-  },
   "srixon-zxir": {
     "model": "Srixon ZXiR",
     "credit": "Image: Srixon (via golfimport.ch)",
@@ -13,11 +8,6 @@
     "model": "Callaway Quantum Max",
     "credit": "Image: Callaway (via golfimport.ch)",
     "source": "https://www.golfimport.ch/shop/ProdukteBilder/CA26IRQUANTUMMAXS_gr.jpg"
-  },
-  "callaway-ti-fusion-250": {
-    "model": "Callaway TI Fusion 250",
-    "credit": "Image: Callaway (via golfimport.ch). Check: golfimport calls it 'Apex Ti Fusion'",
-    "source": "https://www.golfimport.ch/shop/ProdukteBilder/CA24IRAPEXTIFUSIONS_gr.jpg"
   },
   "taylormade-qi-max": {
     "model": "TaylorMade Qi Max",
@@ -34,11 +24,6 @@
     "credit": "Image: PING (via golfimport.ch)",
     "source": "https://www.golfimport.ch/shop/ProdukteBilder/PI25IRG440S_gr.jpg"
   },
-  "callaway-elyte-x": {
-    "model": "Callaway Elyte X",
-    "credit": "Image: Callaway",
-    "source": "https://eu.callawaygolf.com/dw/image/v2/AADH_PRD/on/demandware.static/-/Sites-CGI-ItemMaster/en_GB/v1795934478723/sits/irons-2025-elyte-x/irons-2025-elyte-x___1.png?sfrm=png&sw=600"
-  },
   "cobra-king-3dp-x": {
     "model": "Cobra King / 3DP X",
     "credit": "Image: Cobra",
@@ -48,11 +33,6 @@
     "model": "Decathlon Inesis 900 Combo",
     "credit": "Image: Decathlon",
     "source": "https://contents.mediadecathlon.com/p2046537/k$3845665dafc99eb358da7e192ac8bd06/picture.jpg?format=auto&f=1200x0"
-  },
-  "takomo-201-mkii": {
-    "model": "Takomo 201 MKII",
-    "credit": "Image: Takomo",
-    "source": "https://takomogolf.com/cdn/shop/files/201_MKII_product_card_03.jpg?v=1767805369&width=1200"
   },
   "wilson-dynapwr-forged-2026": {
     "model": "Wilson DYNAPWR Forged 2026",
@@ -83,16 +63,6 @@
     "model": "Srixon ZXi5",
     "credit": "Image: Srixon (via golfimport.ch)",
     "source": "https://www.golfimport.ch/shop/ProdukteBilder/SR27ZXI5S_gr.jpg"
-  },
-  "mizuno-jpx925-forged": {
-    "model": "Mizuno JPX925 Forged",
-    "credit": "Image: Mizuno",
-    "source": "https://mizunogolf.com/us/wp-content/themes/mizunotheme2015/images/jpx925/forged/jpx925-forged-gallery-2.webp"
-  },
-  "ping-i530": {
-    "model": "Ping i530",
-    "credit": "Image: PING",
-    "source": "https://api.next.ping.com/media/catalog/product/c/l/clubs.irons.i530.7_iron_cavity_1600x1600_fed8.png?quality=80&fit=bounds&height=&width="
   },
   "mizuno-pro-m-13": {
     "model": "Mizuno Pro M-13",
@@ -163,6 +133,11 @@
     "model": "Callaway Apex Ai200",
     "credit": "Image: Callaway (via golfimport.ch)",
     "source": "https://www.golfimport.ch/shop/ProdukteBilder/CA24IRAPEXAI200S_gr.jpg"
+  },
+  "titleist-t150": {
+    "model": "Titleist T150",
+    "credit": "Image: Titleist (via golfimport.ch)",
+    "source": "https://www.golfimport.ch/shop/ProdukteBilder/TI25IRT150S_gr.jpg"
   },
   "srixon-zxi7": {
     "model": "Srixon ZXi7",

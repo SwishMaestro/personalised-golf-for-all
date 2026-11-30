@@ -198,7 +198,8 @@ function main() {
       // Photo: only when tools/prepare_photos.py has made the file, so the site never asks for a
       // missing image (re-run this script after the photos are ready). Otherwise: the type drawing.
       photo: hasPhoto(photoUrl, id) ? "images/irons/" + id + ".webp" : null,
-      photoCredit: hasPhoto(photoUrl, id) ? column(r, "Photo credit to show") : null
+      // Brackets that are notes for Leon ("(crop out …)", "(check …)") are left out of the credit
+      photoCredit: hasPhoto(photoUrl, id) ? column(r, "Photo credit to show").replace(/\s*\((crop|check)[^)]*\)/gi, "").trim() : null
     });
   });
 

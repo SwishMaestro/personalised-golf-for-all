@@ -35,13 +35,13 @@
 - Online-only brands (e.g. Takomo): "You can't try this one in a shop, so we recommend checking your lie and length somewhere first." (Ferguson 2026)
 - Prices: "Prices change; we checked this one on [date]."
 - Left-handed unknown: "Check it comes left-handed before you buy."
-- No independent test score (e.g. Decathlon): "No independent test score for this one yet."
+- No MyGolfSpy test score (e.g. Decathlon): "No MyGolfSpy test score for this one yet." (changed 30 Nov; was "No independent test score for this one yet.")
 
 ## Tips, shown only when they apply (DRAFT)
 - Used irons + lessons (budget under CHF 500, plays a few times a year, or open to used): "A good set that's 2–4 years old loses extremely little, and the money you save could go on a few lessons which go a very long way, especially when starting out." (Johnson & Stachura 2019; coach)
 - Shaft flex (only if a driver swing speed is given): "Your speed suggests a [flex] shaft as a starting point. The chart is for drivers and brands differ, so confirm it at a fitting. Flex changes launch and direction, not your speed." (MyGolfSpy; GOLF.com 2020; MacKenzie & Sprigings 2009). Flex chart: Ladies under 72 mph, Senior 72–83, Regular 84–96, Stiff 97–104, X-Stiff 105+.
 - Lie check (if height or wrist-to-floor is given): "Ask the shop for a lie check: in one test, the right lie puts shots about 5 yards closer together." (PING; Saternus). Do NOT say upright or flat (no chart values yet).
-- Not sure (one line per "Not sure" answer): "You weren't sure about [x], so it didn't change your results. A lesson or fitting can tell you."
+- Not sure (one sentence for all "Not sure" answers, changed 30 Nov): one answer: "You weren't sure about [x], so it didn't change your results. A lesson or fitting can tell you." Two or more: "You weren't sure about [x], [y] and [z], so they didn't change your results. A lesson or fitting can tell you." (e.g. "You weren't sure about used irons, your usual miss and your goal, so they didn't change your results. A lesson or fitting can tell you.")
 - Outside Europe (always, small): "There are more options in the US, for example, Haywood."
 
 ## "Also look into" line (DRAFT)
@@ -52,7 +52,7 @@
 - Best value card: the cheapest iron that is at least a "Good match".
 - Over budget: "CHF [x] over your budget." Only for up to CHF 150 over; anything further only appears through the No match rules.
 - Not sure names for [x]: your budget, used irons, your level, your usual miss, your ball flight, what matters most, your goal.
-- One limitation per card, the most specific first: online only, then no test score ("No independent test score for this one yet."), then "Check it comes left-handed before you buy." The "starting point, not a fitting" line shows once, above the cards.
+- One limitation per card, the most specific first: online only, then no test score ("No MyGolfSpy test score for this one yet."), then "Check it comes left-handed before you buy." The "starting point, not a fitting" line shows once, above the cards.
 - Reasons that describe the iron (wider sole, high-MOI head, low centre of gravity, compact forged feel) only show when that iron's rating for the feature is 4 or more. "Sleek, players-style look" only on players' distance, players' cavity and blade irons. "Best value" only on the Best value card or irons with value 4+.
 
 ## Data rules (Leon, 29 Nov)

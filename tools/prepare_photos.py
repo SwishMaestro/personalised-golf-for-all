@@ -78,7 +78,10 @@ def main():
     rows = list(csv.DictReader(open(CSV, encoding="utf-8")))
     url_col = next(c for c in rows[0] if c.startswith("Photo URL"))
     credits, done, missing = {}, [], []
+    check_col = next(c for c in rows[0] if c.startswith("Leon check"))
     for r in rows:
+        if (r.get(check_col) or "").strip().lower().startswith("remove"):
+            continue   # removed irons (Leon check = remove) never get a photo (30 Nov)
         name, url = r["Model"].strip(), (r.get(url_col) or "").strip()
         s = slug(name)
         if not url.startswith("http"):

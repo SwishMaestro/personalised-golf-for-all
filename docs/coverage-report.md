@@ -1,7 +1,7 @@
 <!-- Written automatically by tests/coverage.js (Claude, AI, for Leon). Re-run: node tests/coverage.js -->
 # Coverage report
 
-Run on 2026-11-30 with 40 irons (data/irons.json) and scoring.js. Took 104 s.
+Run on 2026-11-30 with 40 irons (data/irons.json) and scoring.js. Took 103 s.
 
 Level-fit weight: 3 (level fit ratings: first type 5, second type 3, other 1).
 
@@ -151,8 +151,8 @@ Neutral answers used where the profile says nothing (chosen by Claude): right-ha
 
 | Card | Iron | Type | Price | Match (score) | Reasons | Limitation |
 |---|---|---|---|---|---|---|
-| Closest match | Decathlon Inesis 500 | game improvement | CHF 560 (CHF 60 over your budget.) | Great match (4.37) | 3 | No independent test score for this one yet. |
-| Closest value | Decathlon Inesis 900 Combo | game improvement | CHF 719.90 (CHF 219.90 over your budget.) | Great match (4.37) | 2 | No independent test score for this one yet. |
+| Closest match | Decathlon Inesis 500 | game improvement | CHF 560 (CHF 60 over your budget.) | Great match (4.37) | 3 | No MyGolfSpy test score for this one yet. |
+| Closest value | Decathlon Inesis 900 Combo | game improvement | CHF 719.90 (CHF 219.90 over your budget.) | Great match (4.37) | 2 | No MyGolfSpy test score for this one yet. |
 | Also close | TaylorMade Qi Max | game improvement | CHF 1,020 (CHF 520 over your budget.) | Great match (4.21) | 2 | Prices change; we checked this one on 29 Nov 2026. |
 
 Reasons shown:
@@ -162,7 +162,7 @@ Reasons shown:
 
 Also worth a look: Decathlon Inesis 500: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; Decathlon Inesis 900 Combo: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; TaylorMade Qi Max: –
 
-Tips: "A good set that's 2–4 years old loses extremely little, and …", "You weren't sure about used irons, so it didn't change your …", "You weren't sure about your usual miss, so it didn't change …", "You weren't sure about what matters most, so it didn't chang…", "You weren't sure about your goal, so it didn't change your r…", "There are more options in the US, for example, Haywood.…"
+Tips: "A good set that's 2–4 years old loses extremely little, and …", "You weren't sure about used irons, your usual miss, what mat…", "There are more options in the US, for example, Haywood.…"
 
 ### 2. 15–24, CHF 1,000–1,400, wants distance
 - Answers used: level 15–24, budget CHF 1,000–1,400, priority 1 Distance. Everything else: neutral answers (see below).
@@ -172,7 +172,7 @@ Tips: "A good set that's 2–4 years old loses extremely little, and …", "You 
 | Card | Iron | Type | Price | Match (score) | Reasons | Limitation |
 |---|---|---|---|---|---|---|
 | Best match | Wilson DYNAPWR Forged 2026 | players' distance | approx. CHF 1,176 | Great match (4.29) | 3 | This price is approx. (converted from US$), so check the Swiss price before you buy. |
-| Best value | Mizuno JPX925 Hot Metal Pro | players' distance | CHF 1,254 | Great match (4.10) | 2 | No independent test score for this one yet. |
+| Best value | Mizuno JPX925 Hot Metal Pro | players' distance | CHF 1,254 | Great match (4.10) | 2 | No MyGolfSpy test score for this one yet. |
 | Also great | Callaway Apex Ai200 | players' distance | CHF 1,368 | Great match (4.24) | 2 | Prices change; we checked this one on 29 Nov 2026. |
 
 Reasons shown:
@@ -182,7 +182,7 @@ Reasons shown:
 
 Also worth a look: Wilson DYNAPWR Forged 2026: "Also worth a look: PING i540 and Srixon ZXi5 (same type, similar price)."; Mizuno JPX925 Hot Metal Pro: "Also worth a look: PING i540 and Srixon ZXi5 (same type, similar price)."; Callaway Apex Ai200: "Also worth a look: PING i540 and Srixon ZXi5 (same type, similar price)."
 
-Tips: "You weren't sure about used irons, so it didn't change your …", "You weren't sure about your usual miss, so it didn't change …", "You weren't sure about your goal, so it didn't change your r…", "There are more options in the US, for example, Haywood.…"
+Tips: "You weren't sure about used irons, your usual miss and your …", "There are more options in the US, for example, Haywood.…"
 
 ### 3. 6–14, no limit, wants control
 - Answers used: level 6–14, budget No limit, priority 1 Control and accuracy. Everything else: neutral answers (see below).
@@ -202,7 +202,7 @@ Reasons shown:
 
 Also worth a look: Srixon ZXi7: "Also worth a look: PING i240 and TaylorMade P7CB (2024) (same type, similar price)."; Wilson Staff Model XB: –; Titleist T150: "Also worth a look: PING i240 and TaylorMade P7CB (2024) (same type, similar price)."
 
-Tips: "You weren't sure about used irons, so it didn't change your …", "You weren't sure about your usual miss, so it didn't change …", "You weren't sure about your goal, so it didn't change your r…", "There are more options in the US, for example, Haywood.…"
+Tips: "You weren't sure about used irons, your usual miss and your …", "There are more options in the US, for example, Haywood.…"
 
 ### 4. Left-handed, under CHF 500
 - Answers used: hand Left, budget Under CHF 500, level Not sure. Everything else: neutral answers (see below).
@@ -211,8 +211,8 @@ Tips: "You weren't sure about used irons, so it didn't change your …", "You we
 
 | Card | Iron | Type | Price | Match (score) | Reasons | Limitation |
 |---|---|---|---|---|---|---|
-| Closest match | Decathlon Inesis 500 | game improvement | CHF 560 (CHF 60 over your budget.) | Great match (3.70) | 2 | No independent test score for this one yet. |
-| Closest value | Decathlon Inesis 900 Combo | game improvement | CHF 719.90 (CHF 219.90 over your budget.) | Great match (3.70) | 2 | No independent test score for this one yet. |
+| Closest match | Decathlon Inesis 500 | game improvement | CHF 560 (CHF 60 over your budget.) | Great match (3.70) | 2 | No MyGolfSpy test score for this one yet. |
+| Closest value | Decathlon Inesis 900 Combo | game improvement | CHF 719.90 (CHF 219.90 over your budget.) | Great match (3.70) | 2 | No MyGolfSpy test score for this one yet. |
 | Also close | TaylorMade Qi Max | game improvement | CHF 1,020 (CHF 520 over your budget.) | Great match (3.72) | 2 | Prices change; we checked this one on 29 Nov 2026. |
 
 Reasons shown:
@@ -222,7 +222,7 @@ Reasons shown:
 
 Also worth a look: Decathlon Inesis 500: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; Decathlon Inesis 900 Combo: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; TaylorMade Qi Max: –
 
-Tips: "A good set that's 2–4 years old loses extremely little, and …", "You weren't sure about used irons, so it didn't change your …", "You weren't sure about your level, so it didn't change your …", "You weren't sure about your usual miss, so it didn't change …", "You weren't sure about what matters most, so it didn't chang…", "You weren't sure about your goal, so it didn't change your r…", "There are more options in the US, for example, Haywood.…"
+Tips: "A good set that's 2–4 years old loses extremely little, and …", "You weren't sure about used irons, your level, your usual mi…", "There are more options in the US, for example, Haywood.…"
 
 ### 5. Left-handed, under CHF 500, new only, 0–5, blades
 - Answers used: hand Left, budget Under CHF 500, used New only, level 0–5, priority 1 Feel, 2 Control and accuracy (Claude's stand-in for "wants blades"). Everything else: neutral answers (see below).
@@ -231,8 +231,8 @@ Tips: "A good set that's 2–4 years old loses extremely little, and …", "You 
 
 | Card | Iron | Type | Price | Match (score) | Reasons | Limitation |
 |---|---|---|---|---|---|---|
-| Closest match | Decathlon Inesis 500 | game improvement | CHF 560 (CHF 60 over your budget.) | Worth a look (2.32) | 2 | No independent test score for this one yet. |
-| Closest value | Decathlon Inesis 900 Combo | game improvement | CHF 719.90 (CHF 219.90 over your budget.) | Worth a look (2.32) | 2 | No independent test score for this one yet. |
+| Closest match | Decathlon Inesis 500 | game improvement | CHF 560 (CHF 60 over your budget.) | Worth a look (2.32) | 2 | No MyGolfSpy test score for this one yet. |
+| Closest value | Decathlon Inesis 900 Combo | game improvement | CHF 719.90 (CHF 219.90 over your budget.) | Worth a look (2.32) | 2 | No MyGolfSpy test score for this one yet. |
 | Also close | Srixon ZXi7 | players' cavity | CHF 1,302 (CHF 802 over your budget.) | Great match (4.17) | 3 | Prices change; we checked this one on 29 Nov 2026. |
 
 Reasons shown:
@@ -242,5 +242,5 @@ Reasons shown:
 
 Also worth a look: Decathlon Inesis 500: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; Decathlon Inesis 900 Combo: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; Srixon ZXi7: "Also worth a look: PING i240 and TaylorMade P7CB (2024) (same type, similar price)."
 
-Tips: "A good set that's 2–4 years old loses extremely little, and …", "You weren't sure about your usual miss, so it didn't change …", "You weren't sure about your goal, so it didn't change your r…", "There are more options in the US, for example, Haywood.…"
+Tips: "A good set that's 2–4 years old loses extremely little, and …", "You weren't sure about your usual miss and your goal, so the…", "There are more options in the US, for example, Haywood.…"
 
