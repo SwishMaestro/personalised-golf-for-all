@@ -23,9 +23,9 @@
    (all approved by Leon, 24 Nov). "value" is a short code the algorithm will use later.
    "short" = the name shown on the answer markers and the scorecard (Leon, 24 Nov).
 
-   "note" = the Caddie's note (why we ask). SUGGESTION: drafted by Claude (AI) from Leon's
-   research notes only, with the source from product-plan.md section 3. Leon approves or
-   rewrites each one; set approved: true to remove the "Draft" tag. No note on question 1 (Leon).
+   "note" = the Caddie's note (why we ask): Leon's final notes (30 Nov), his own writing, copied
+   word for word from docs/caddie-notes-final.md. approved: true = no "Draft" tag.
+   No note on question 1 (Leon).
    ========================================================= */
 const QUESTIONS = [
   {
@@ -49,8 +49,8 @@ const QUESTIONS = [
       { value: "no-limit", label: "No limit" },
       { value: "not-sure", label: "Not sure yet" }
     ],
-    note: { approved: false,
-      text: "Swiss prices run higher than US ones: MyGolfSpy's US game-improvement range works out to about CHF 670–1,090, but similar sets here often cost CHF 1,000 or more.",
+    note: { approved: true,
+      text: "This question helps us filter, as many club types fit under a specific price category. Swiss prices are also usually higher than US ones; for example, MyGolfSpy's US game-improvement range works out to about CHF 670–1,090, but similar sets here often cost CHF 1,000 or more.",
       source: "Leon's Swiss price research, Nov 2026; Covey, MyGolfSpy, 2025" }
   },
   {
@@ -62,8 +62,8 @@ const QUESTIONS = [
       { value: "open-to-used", label: "Open to used" },
       { value: "not-sure", label: "Not sure" }
     ],
-    note: { approved: false,
-      text: "Golf Digest says replacing irons is never a necessity. They suggest a set loses little in about five years, and estimate a 10-year-old set costs about a stroke every 9 holes.",
+    note: { approved: true,
+      text: "Replacing working irons is never a necessity but sometimes a great way forward regarding budget needs and profile around the game. Golf Digest suggests a set loses little in about five years, and estimates a 10-year-old set costs about a stroke every 9 holes.",
       source: "Johnson & Stachura, Golf Digest, 2019; coach interview" }
   },
   {
@@ -78,8 +78,8 @@ const QUESTIONS = [
       { value: "0-5", label: "0–5" },
       { value: "not-sure", label: "Not sure" }
     ],
-    note: { approved: false,
-      text: "The higher the handicap, the bigger and more forgiving the iron usually suggested. But it's only a rough guide: no single type of iron is best for everyone.",
+    note: { approved: true,
+      text: "Clubs are often put into categories; for example, players distance irons, which often have a fitting handicap range. Your range will help us understand where you are. The higher the handicap, the bigger and more forgiving the iron usually suggested. But it's only a rough guide: no single type of iron is best for everyone.",
       source: "Weston, Golf Monthly, 2025; Covey, MyGolfSpy, 2025; Today's Golfer, 2026" }
   },
   {
@@ -91,9 +91,9 @@ const QUESTIONS = [
       { value: "regularly", label: "Regularly" },
       { value: "improving", label: "Seriously trying to improve" }
     ],
-    note: { approved: false,
-      text: "In a large fitting study, golfers of every level improved with clubs that suited them, and higher handicaps gained the most. The study was run with a fitting company, so treat the numbers with care.",
-      source: "Shapcott, National Club Golfer, 2022; coach interview" }
+    note: { approved: true,
+      text: "Well-seasoned golfers with lots of motivation often have a much different need than higher handicap players and can benefit from more rewarding club types. My coach's advice is that casual golfers don't need to overspend: a good used set plus a few lessons can help more.",
+      source: "coach interview" }
   },
   {
     id: "miss", short: "Usual miss",
@@ -106,8 +106,8 @@ const QUESTIONS = [
       { value: "slice-hook", label: "Slice or hook" },
       { value: "not-sure", label: "Not sure" }
     ],
-    note: { approved: false,
-      text: "Different designs help different misses: a wide sole forgives fat shots, a high MOI keeps off-centre hits straighter, and more offset helps reduce a slice.",
+    note: { approved: true,
+      text: "This is where all the research truly comes into play. Different designs help different golfers and their types of misses. For example, a wide sole is able to forgive fat shots, and a high MOI keeps off-centre hits straighter.",
       source: "Summitt, Hireko Golf, 2026; Johnson, Golf Digest, 2026" }
   },
   {
@@ -120,9 +120,9 @@ const QUESTIONS = [
       { value: "too-high", label: "Too high" },
       { value: "not-sure", label: "Not sure" }
     ],
-    note: { approved: false,
-      text: "A centre of gravity that sits low and back helps launch the ball higher, and many golfers don't have the speed to launch it high on their own.",
-      source: "Covey, MyGolfSpy, 2025; Summitt, Hireko Golf, 2026; Johnson, Golf Digest, 2026" }
+    note: { approved: true,
+      text: "A centre of gravity that sits low and back helps launch the ball higher, and many golfers don't have the speed to launch it high on their own, so understanding where you need help will help us recommend clubs with more specific characteristics regarding MOI, sweet spots, and forgiveness of mishits.",
+      source: "Covey, MyGolfSpy, 2025; Summitt, Hireko Golf, 2026" }
   },
   {
     id: "priority", short: "Priority",
@@ -141,9 +141,9 @@ const QUESTIONS = [
       { value: "price", label: "Price" },
       { value: "not-sure", label: "Not sure" }
     ],
-    note: { approved: false,
-      text: "In one test at the same loft, distance irons carried about 5 yards further than blades, but the blades were more accurate for 4 of the 5 golfers.",
-      source: "Saternus, Club Champion, 2019; Today's Golfer, 2026; coach interview" }
+    note: { approved: true,
+      text: "As golf is a personal endeavour, preference matters. Looking at what you prefer will help us shape our output according to your choice of distance, for example. In one test at the same loft, distance irons carried about 5 yards further than blades, but the blades were more accurate for 4 of the 5 golfers.",
+      source: "Saternus, Club Champion, 2019; Today's Golfer, 2026" }
   },
   {
     id: "goal", short: "Goal",
@@ -154,9 +154,9 @@ const QUESTIONS = [
       { value: "long-term", label: "Improve my ball striking long term" },
       { value: "not-sure", label: "Not sure" }
     ],
-    note: { approved: false,
-      text: "In two tests, even good players hit more good shots with forgiving irons. Neither test measured whether harder irons help you improve over time.",
-      source: "Bishop, MyGolfSpy Labs; Saternus, Plugged In Golf; coach interview" }
+    note: { approved: true,
+      text: "In two tests, even good players hit more good shots with forgiving irons. Neither test measured whether harder irons help you improve over time, but this could become a possibility.",
+      source: "Bishop, MyGolfSpy Labs; Saternus, Plugged In Golf" }
   },
   {
     id: "measurements", short: "Measurements",
@@ -168,9 +168,9 @@ const QUESTIONS = [
       { id: "wristToFloorCm", label: "Wrist-to-floor (cm)" },
       { id: "driverSpeedMph", label: "Driver swing speed (mph)", hint: "Only if you've measured it on a launch monitor" }
     ],
-    note: { approved: false,
-      text: "Height and wrist-to-floor give a starting point for lie and length, which a fitter then checks. In a small test, the right lie put shots about 5 yards closer together.",
-      source: "PING colour code chart; Saternus, Plugged In Golf, 2018; MacKenzie & Sprigings, 2009" }
+    note: { approved: true,
+      text: "Height and wrist-to-floor give a starting point for lie and length, which a fitter then ultimately checks. In a small test, the right lie puts shots about 5 yards closer together.",
+      source: "PING colour code chart; Saternus, Plugged In Golf, 2018" }
   }
 ];
 
@@ -730,7 +730,8 @@ function showQuestion(index, arriving) {
   const fieldset = document.createElement("fieldset");
   fieldset.setAttribute("aria-describedby", "q-help");
   fieldset.innerHTML =
-    '<legend><h2 class="q-title" id="q-title" tabindex="-1"></h2></legend>' +
+    // The question is the h1 of the question screen (Leon, 30 Nov: one h1 per screen; looks the same)
+    '<legend><h1 class="q-title" id="q-title" tabindex="-1"></h1></legend>' +
     '<p class="hint" id="q-help"></p>';
   fieldset.querySelector("#q-title").textContent = q.text;
   fieldset.querySelector("#q-help").textContent = q.help;

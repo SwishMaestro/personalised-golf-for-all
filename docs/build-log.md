@@ -2,6 +2,30 @@
 
 Newest entries at the top. Format and rules: see CLAUDE.md, section 3.
 
+## 2026-11-30 — Fixes before going live: shop links, complete sources, question heading
+- What changed:
+  - data/irons.json rebuilt from Leon's updated sheet: Mizuno JPX925 Forged and TaylorMade P7MB have no shop link any more (their golfimport.ch pages are gone); 30 irons have one. Cards without a link show no "Shop page" button (checked with the P7MB).
+  - index.html, Sources: the incomplete entries were replaced with Leon's full ones (Olizarowicz, MyGolfSpy flex chart; Melton, GOLF.com, 12 June 2020; MyGolfSpy "Best Super Game Improvement Irons of 2026" and "Best Players Irons of 2026"), and two were added: MyGolfSpy "If You Miss The Center, Start Here: Most Forgiving Irons of 2026" and Today's Golfer "We Tested Them All – and These Are the Most Consistent Golf Irons of 2026" (the consistency test), separate from the iron categories article. 30 entries, MLA, alphabetical; each web address shown once, as the link.
+  - script.js: the question is now the h1 of the question screens (same look; no change to the flow).
+- Consistency test: no sentence on the site relies on it at the moment. The site's Today's Golfer citations are all about iron types (category averages and spread), which Leon's research notes credit to the iron categories test, so they stay with that entry. The per-iron carry SD numbers were only in the sheet's notes column, which is never shown.
+- Checks: coverage test unchanged; 8 answer sets at 375, 768 and 1440 px with 0 console errors.
+- Why: Leon to add
+- Decided by: Leon
+- Source: Leon's source details (research notes and Claude's research, 29 Nov 2026); data/irons-sheet.csv
+- Criterion: R1, U3
+
+## 2026-11-30 — Final polish before testing
+- What changed:
+  - script.js: the 9 Caddie's notes are Leon's final notes from docs/caddie-notes-final.md, word for word (checked automatically), all approved (no "Draft" tag).
+  - index.html + style.css: About section with Leon's own text (two paragraphs, no placeholder); the hero image has no "Placeholder" label and a real description ("Illustration of a golf course in the Alps …"); the "What you get" card is a real example result: Titleist T150, Best match for a right-handed golfer, 6–14 handicap, budget over CHF 1,400, "Control and accuracy" first (the T150 is the Best match in 344,170 of the 6.1 million answer combinations), with its photo and credit, price line, match, 2 real reasons, trade-off and the "starting point" line, exactly as the results page shows them. Unused placeholder styles removed.
+  - index.html: the Sources list now has all 28 sources cited anywhere on the site, MLA style, alphabetical, with links from Leon's docs. Details missing in the docs were left out (MyGolfSpy 2026 super game-improvement and players' iron guides: no title or link; the two flex charts: no title or link; Today's Golfer: no date; coach: no name).
+  - README.md: what the site is, how to run it, rebuild the data, run the test, photo credit note.
+- Checks: coverage test unchanged. 8 answer sets at 375, 768 and 1440 px: no sideways scrolling, 0 console errors. Every image loads and has alt text or is decorative; no duplicate ids; headings in order; keyboard-only works from the home page through all 10 questions to the results. No "Placeholder", "Draft", "SUGGESTION", "Example Iron", "TODO" or "Leon will write" on screen. Links: 2 shop pages are gone (404: Mizuno JPX925 Forged, TaylorMade P7MB), 3 EBSCO links need a school login, several sites refuse automated checks (403/429) but are expected to open in a browser. Page size: about 0.55 MB on first load (294 KB site files + about 258 KB fonts), about 0.63 MB with the results.
+- Why: Leon to add
+- Decided by: Leon (all texts, choices and checks); edits and checks by Claude
+- Source: docs/caddie-notes-final.md; Leon's About text; docs/research-notes.md, docs/results-wording.md, docs/mygolfspy-scores-2026.md (sources)
+- Criterion: R1, R3, U3, design
+
 ## 2026-11-30 — The real results screen rebuilt in style C
 - What changed:
   - index.html: the results screen now has the style C structure: centred verdict with a gold line and "The catch…", a podium of 3 irons (a tab list), the detail panel for the selected iron, "Compare your 3", "Good to know", "Your answers" (closed at first), "Prices change…", "starting point, not a fitting", the photo line and Start again. design/results-a, -b and -c.html are unchanged (evidence of the choice).

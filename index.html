@@ -485,9 +485,8 @@
 
         <!-- HERO: photo with the headline on it -->
         <section class="hero" aria-labelledby="home-title">
-          <div class="photo" role="img" aria-label="Placeholder for Leon's own photo of a golf course">
+          <div class="photo" role="img" aria-label="Illustration of a golf course in the Alps: rolling green fairways, a red flag on a distant green, and pale mountains under a warm morning sky">
             <svg aria-hidden="true" focusable="false"><use href="#landscape"/></svg>
-            <span class="photo-label">Placeholder · Leon's photo</span>
           </div>
           <div class="hero-text wrap">
             <p class="kicker caps"><span class="num">No.&nbsp;01</span> An iron finder for recreational golfers</p>
@@ -539,31 +538,40 @@
             <div class="stack" data-reveal>
               <div class="sheet sheet-3" aria-hidden="true"></div>
               <div class="sheet sheet-2" aria-hidden="true"></div>
-              <article class="card" aria-label="Example result card (placeholder)">
+              <!-- A REAL result (Leon, 30 Nov): what the results page shows for a right-handed golfer with a
+                   6–14 handicap, a budget over CHF 1,400 and "Control and accuracy" first (everything else
+                   "Not sure" or "Regularly"). The Titleist T150 is the Best match there (checked with scoring.js). -->
+              <article class="card" aria-label="Example result: Titleist T150">
                 <header class="card-head pad">
                   <p class="rank">01<span class="num">of 03</span></p>
                   <div>
-                    <p class="category caps">Game-improvement</p>
-                    <h3>Example Iron A</h3>
-                    <p class="placeholder-tag">Placeholder, not a real iron</p>
-                    <p class="price">New sets from big brands are often CHF 1,000–1,400 in Switzerland. <cite>Leon's price check, Nov 2026</cite></p>
+                    <p class="category caps">Example result</p>
+                    <p class="example-golfer">6–14 handicap, wants control</p>
+                    <h3><span class="example-brand">Titleist</span> T150</h3>
+                    <p class="example-type caps">Players' cavity · Best match</p>
+                    <p class="price">CHF 1,560 · 6 irons · on offer from CHF 1,248</p>
+                    <p class="example-match"><span class="r-bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>Great match</p>
                   </div>
                 </header>
+                <figure class="example-media pad">
+                  <div class="r-tile"><img src="images/irons/titleist-t150.webp" alt="" width="1000" height="1000" loading="lazy"></div>
+                  <figcaption>Image: Titleist (via golfimport.ch)</figcaption>
+                </figure>
                 <section class="card-block pad">
                   <h4 class="caps">Why it suits you</h4>
                   <ol class="reasons">
-                    <li><span class="answer-tag">You said: Fat (ground first)</span><p>A wide sole glides through the turf and forgives fat shots. <cite>Summitt, 2026</cite></p></li>
-                    <li><span class="answer-tag">You said: Forgiveness matters most</span><p>If forgiveness is your priority, game-improvement is probably the category for you. <cite>Covey, 2025</cite></p></li>
+                    <li><p>Golf Monthly suggests this type of iron for golfers at your level. <cite>(Weston 2025; Covey 2025)</cite></p></li>
+                    <li><p>You picked accuracy, and this iron scored 8.6/10 for accuracy in MyGolfSpy's 2026 test. <cite>(Bishop, MyGolfSpy 2026)</cite></p></li>
                   </ol>
                 </section>
                 <div class="card-split pad">
                   <section class="trade">
                     <h4 class="caps">Trade-off</h4>
-                    <p>The most carry of the iron types, but also the widest left-to-right spread. <cite>Today's Golfer, 2026</cite></p>
+                    <p>The catch: shorter and less forgiving than distance irons. <cite>(Today's Golfer 2026)</cite></p>
                   </section>
                   <section class="next-step">
                     <h4 class="caps">Before you buy</h4>
-                    <p>A questionnaire can't measure your swing. Try it in person, and ask for a lie check. <cite>Stachura, 2026 · Saternus, 2018</cite></p>
+                    <p>This is importantly a starting point, not a fitting. Try it before you buy, at a shop or a demo day. <cite>(Johnson 2026)</cite></p>
                   </section>
                 </div>
               </article>
@@ -594,9 +602,10 @@
             <div data-reveal>
               <p class="kicker caps"><span class="num">No.&nbsp;05</span> About this project</p>
               <h2 id="about-title">About this project</h2>
-              <div class="placeholder-box">
-                <span class="draft">Placeholder</span>
-                <p>Leon will write this section himself: his MYP Personal Project, why he made the tool, and what he learned.</p>
+              <!-- Leon's own text (30 Nov), exactly as he wrote it -->
+              <div class="about-text">
+                <p>Hello, I'm Leon, and I built this website for my MYP Personal Project in 2026. Buying irons has confused me from the moment I got into golf. There were hundreds of models, opinions and prices, and choosing my own set took ages and was very draining. I'd been playing old blades that were too hard for my level, a wedge fitting felt more like a sales pitch than help, and I kept wondering whether expensive clubs really make a significant difference.</p>
+                <p>So I researched how irons and fittings work, using golf magazine tests, studies and advice from my coach, and turned it into this tool to help the masses. It's an honest starting point that helps you understand what suits your game before you spend money or book a fitting.</p>
               </div>
               <div class="teaser">
                 <p>The questionnaire plays one hole, inspired by the 15th at Crans-sur-Sierre, Switzerland, where Ludvig Åberg hit his favourite shot on the way to winning the 2023 Omega European Masters.</p>
@@ -626,18 +635,39 @@
             </div>
             <div id="sources">
               <h2>Sources</h2>
+              <!-- Every source cited anywhere on the site, MLA style, alphabetical (30 Nov). Details only from
+                   Leon's docs; where an author, title or date is missing in them, it is left out. -->
               <ol class="source-list">
-                <li><a href="https://mygolfspy.com/news-opinion/game-improvement-vs-players-distance-irons-whats-the-difference/">Covey, T. "Game-Improvement vs. Players Distance Irons." MyGolfSpy, 2025.</a></li>
-                <li><a href="https://www.hirekogolf.com/blog/post/blades-vs-cavity-back-irons-a-clubmakers-engineering-guide">Summitt, J. "Blades vs Cavity Back Irons: A Clubmaker's Engineering Guide." Hireko Golf, 2026.</a></li>
-                <li><a href="https://www.todays-golfer.com/news-and-events/equipment-news/golf-iron-categories-comparison-2026/">Today's Golfer. "Game Improvement, Players' Distance, Cavity or Blades." 2026.</a></li>
-                <li>Stachura, M. "Your Next Custom Fitting Might Not Require a Single Swing." Golf Digest, 2026.</li>
-                <li>Wunder, J. "Fully Fit: 2026." Golf Magazine, 2026.</li>
-                <li><a href="https://pluggedingolf.com/much-lie-angle-matter-golf-myths-unplugged/">Saternus, M. "How Much Does Lie Angle Matter?" Plugged In Golf, 2018.</a></li>
-                <li><a href="https://www.golfmonthly.com/best-golf-deals/best-budget-irons-213550">Ferguson, J. "Best Budget Irons 2026." Golf Monthly, 2026.</a></li>
-                <li><a href="https://asq.org/quality-resources/decision-matrix">ASQ. "What Is a Decision Matrix?"</a></li>
-                <li><a href="https://web-ainf.aau.at/pub/jannach/files/BookChapter_Constraint-BasedRS_2015.pdf">Felfernig, A. et al. "Constraint-Based Recommender Systems." Springer, 2015.</a></li>
-                <li><a href="https://www.pgatour.com/article/news/daily-wrapup/2023/09/03/rookie-ludvig-aberg-surges-to-european-masters-win-and-into-europes-ryder-cup-selection-picture">PGA Tour / AP. "Rookie Ludvig Åberg surges to European Masters win." 3 Sept 2023.</a></li>
-                <li>Leon's Swiss price check (Galaxus, golfhome.ch, Decathlon), November 2026. Prices change.</li>
+                <li>ASQ (American Society for Quality). "What Is a Decision Matrix?" <i>ASQ</i>. <a href="https://asq.org/quality-resources/decision-matrix" target="_blank" rel="noopener">asq.org/quality-resources/decision-matrix<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>"Best Players Irons of 2026." <i>MyGolfSpy</i>, <a href="https://mygolfspy.com/buyers-guides/irons/best-players-irons-of-2026/" target="_blank" rel="noopener">mygolfspy.com/buyers-guides/irons/best-players-irons-of-2026/<span class="sr-only"> (opens in a new tab)</span></a>. Accessed 29 Nov. 2026.</li>
+                <li>"Best Super Game Improvement Irons of 2026." <i>MyGolfSpy</i>, <a href="https://mygolfspy.com/buyers-guides/irons/best-super-game-improvement-irons-of-2026/" target="_blank" rel="noopener">mygolfspy.com/buyers-guides/irons/best-super-game-improvement-irons-of-2026/<span class="sr-only"> (opens in a new tab)</span></a>. Accessed 29 Nov. 2026.</li>
+                <li>Bishop, Phillip. "Best Game-Improvement Irons of 2026." <i>MyGolfSpy</i>, 2026. <a href="https://mygolfspy.com/buyers-guides/game-improvement-irons/best-game-improvement-irons-of-2026/" target="_blank" rel="noopener">mygolfspy.com/buyers-guides/game-improvement-irons/best-game-improvement-irons-of-2026/<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Bishop, Phillip. "Best Player's Distance Irons of 2026." <i>MyGolfSpy</i>, 2026. <a href="https://mygolfspy.com/buyers-guides/irons/best-players-distance-irons-of-2026/" target="_blank" rel="noopener">mygolfspy.com/buyers-guides/irons/best-players-distance-irons-of-2026/<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Bishop, Phillip. "Which Is Better: A Blade or Game-Improvement Iron?" <i>MyGolfSpy Labs</i>. <a href="https://mygolfspy.com/labs/which-is-better-a-blade-or-game-improvement-iron/" target="_blank" rel="noopener">mygolfspy.com/labs/which-is-better-a-blade-or-game-improvement-iron/<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Covey, Tony. "Game-Improvement vs. Players Distance Irons: What's the Difference?" <i>MyGolfSpy</i>, 2025. <a href="https://mygolfspy.com/news-opinion/game-improvement-vs-players-distance-irons-whats-the-difference/" target="_blank" rel="noopener">mygolfspy.com/news-opinion/game-improvement-vs-players-distance-irons-whats-the-difference/<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Decathlon Switzerland. <i>decathlon.ch</i>. Prices accessed 29 Nov. 2026. <a href="https://www.decathlon.ch" target="_blank" rel="noopener">www.decathlon.ch<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Felfernig, Alexander, et al. "Constraint-Based Recommender Systems." <i>Recommender Systems Handbook</i>, 2nd ed., Springer, 2015. <a href="https://web-ainf.aau.at/pub/jannach/files/BookChapter_Constraint-BasedRS_2015.pdf" target="_blank" rel="noopener">web-ainf.aau.at/pub/jannach/files/BookChapter_Constraint-BasedRS_2015.pdf<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Ferguson, Joe. "Best Budget Irons 2026." <i>Golf Monthly</i>, 2026. <a href="https://www.golfmonthly.com/best-golf-deals/best-budget-irons-213550" target="_blank" rel="noopener">www.golfmonthly.com/best-golf-deals/best-budget-irons-213550<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Galaxus. <i>galaxus.ch</i>. Prices accessed 29 Nov. 2026. <a href="https://www.galaxus.ch" target="_blank" rel="noopener">www.galaxus.ch<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li><i>golfimport.ch</i>. Prices accessed 29 Nov. 2026. <a href="https://www.golfimport.ch" target="_blank" rel="noopener">www.golfimport.ch<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>"If You Miss The Center, Start Here: Most Forgiving Irons of 2026." <i>MyGolfSpy</i>, <a href="https://mygolfspy.com/news-opinion/best-irons-for-forgiveness-what-the-2026-data-shows/" target="_blank" rel="noopener">mygolfspy.com/news-opinion/best-irons-for-forgiveness-what-the-2026-data-shows/<span class="sr-only"> (opens in a new tab)</span></a>. Accessed 29 Nov. 2026.</li>
+                <li>Johnson, E. Michael. "'Easy-To-Hit' Clubs Might Not Be the Fix for Your Iron Game." <i>Golf Digest</i>, vol. 77, no. 5, 2026, p. 44. <a href="https://research.ebsco.com/plink/45b0e117-2908-3533-b48a-1c2b00b8b405" target="_blank" rel="noopener">research.ebsco.com/plink/45b0e117-2908-3533-b48a-1c2b00b8b405<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Johnson, E. Michael, and Mike Stachura. "Golf Equipment Truths: How Often Should You Replace Your Irons?" <i>Golf Digest</i>, 2019. <a href="https://www.golfdigest.com/story/golf-equipment-truths-how-often-should-you-replace-your-irons" target="_blank" rel="noopener">www.golfdigest.com/story/golf-equipment-truths-how-often-should-you-replace-your-irons<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Leon's golf coach. Personal interview. Nov. 2026.</li>
+                <li>MacKenzie, Sasho James, and Eric J. Sprigings. "Understanding the Role of Shaft Stiffness in the Golf Swing." <i>Sports Engineering</i>, vol. 12, 2009, pp. 13–19. <a href="https://link.springer.com/article/10.1007/s12283-009-0028-1" target="_blank" rel="noopener">link.springer.com/article/10.1007/s12283-009-0028-1<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Melton, Zephyr. "Here's the Shaft Flex You Should Play Based on Your Swing Speed." <i>GOLF.com</i>, 12 June 2020.</li>
+                <li>Olizarowicz, Brittany. "Golf Driver Shaft Flex Chart: Find the Right Flex for Your Swing Speed." <i>MyGolfSpy</i>.</li>
+                <li>PGA Tour / AP. "Rookie Ludvig Åberg Surges to European Masters Win." <i>PGA Tour</i>, 3 Sept. 2023. <a href="https://www.pgatour.com/article/news/daily-wrapup/2023/09/03/rookie-ludvig-aberg-surges-to-european-masters-win-and-into-europes-ryder-cup-selection-picture" target="_blank" rel="noopener">www.pgatour.com/article/news/daily-wrapup/2023/09/03/rookie-ludvig-aberg-surges-to-european-masters-win-and-into-europes-ryder-cup-selection-picture<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>PING. "Fitting Color Code Chart." <i>PING</i>. <a href="https://ping.com/en-us/fitting/color-code-chart" target="_blank" rel="noopener">ping.com/en-us/fitting/color-code-chart<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Saternus, Matt. "Are Distance Irons Longer Than Blades?" <i>Club Champion</i>, 30 Sept. 2019. <a href="https://clubchampion.com/content/blog/are-distance-irons-longer-than-blades" target="_blank" rel="noopener">clubchampion.com/content/blog/are-distance-irons-longer-than-blades<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Saternus, Matt. "Are Game Improvement Irons Easier to Hit? - Golf Myths Unplugged." <i>Plugged In Golf</i>. <a href="https://pluggedingolf.com/?p=37497" target="_blank" rel="noopener">pluggedingolf.com/?p=37497<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Saternus, Matt. "How Much Does Lie Angle Matter? - Golf Myths Unplugged." <i>Plugged In Golf</i>, 2018. <a href="https://pluggedingolf.com/much-lie-angle-matter-golf-myths-unplugged/" target="_blank" rel="noopener">pluggedingolf.com/much-lie-angle-matter-golf-myths-unplugged/<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Stachura, Mike. "Your Next Custom Fitting Might Not Require a Single Swing." <i>Golf Digest</i>, vol. 77, no. 4, 2026, p. 88. <a href="https://research.ebsco.com/plink/590a409f-f8bc-34b8-8b87-a0eac5ae7f98" target="_blank" rel="noopener">research.ebsco.com/plink/590a409f-f8bc-34b8-8b87-a0eac5ae7f98<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Summitt, Jeff. "Blades vs Cavity Back Irons: A Clubmaker's Engineering Guide." <i>Hireko Golf</i>, 2026. <a href="https://www.hirekogolf.com/blog/post/blades-vs-cavity-back-irons-a-clubmakers-engineering-guide" target="_blank" rel="noopener">www.hirekogolf.com/blog/post/blades-vs-cavity-back-irons-a-clubmakers-engineering-guide<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Today's Golfer. "Game Improvement, Players' Distance, Cavity or Blades – What Type of Golf Irons Should You Play?" <i>Today's Golfer</i>. <a href="https://www.todays-golfer.com/news-and-events/equipment-news/golf-iron-categories-comparison-2026/" target="_blank" rel="noopener">www.todays-golfer.com/news-and-events/equipment-news/golf-iron-categories-comparison-2026/<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>"We Tested Them All – and These Are the Most Consistent Golf Irons of 2026." <i>Today's Golfer</i>, <a href="https://www.todays-golfer.com/news-and-events/equipment-news/most-consistent-golf-irons-2026/" target="_blank" rel="noopener">todays-golfer.com/news-and-events/equipment-news/most-consistent-golf-irons-2026/<span class="sr-only"> (opens in a new tab)</span></a>. Accessed 29 Nov. 2026.</li>
+                <li>Weston, Michael. "The Perfect Golf Bag Set-Up For A 10, 20 And 30 Handicapper." <i>Golf Monthly</i>, 31 Oct. 2025. <a href="https://www.golfmonthly.com/features/the-perfect-golf-bag-set-up-for-a-10-20-and-30-handicapper" target="_blank" rel="noopener">www.golfmonthly.com/features/the-perfect-golf-bag-set-up-for-a-10-20-and-30-handicapper<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li>Wunder, Johnny. "Fully Fit: 2026." <i>Golf Magazine</i>, vol. 68, no. 2, 2026, p. 66. <a href="https://research.ebsco.com/plink/413849c4-3429-317d-9171-17e110ded943" target="_blank" rel="noopener">research.ebsco.com/plink/413849c4-3429-317d-9171-17e110ded943<span class="sr-only"> (opens in a new tab)</span></a></li>
               </ol>
             </div>
             <p class="fine">An MYP Personal Project, 2026. Not affiliated with any brand. Prices change; always check before you buy.</p>
