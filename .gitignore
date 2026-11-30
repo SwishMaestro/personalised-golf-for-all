@@ -1,3 +1,6 @@
 # Downloaded original photos (tools/prepare_photos.py). Only the finished images/irons/*.webp,
 # credits.json and contact-sheet.html are committed (Leon, 30 Nov).
 images/irons/originals/
+
+# Python cache files (made automatically when tools/prepare_photos.py runs)
+__pycache__/

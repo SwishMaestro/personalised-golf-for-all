@@ -32,8 +32,8 @@
       "value": 5
     },
     "productUrl": "https://takomogolf.com/products/iron-101-mkii",
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/takomo-101-mkii.webp",
+    "photoCredit": "Image: Takomo"
   },
   {
     "id": "srixon-zxir",
@@ -140,8 +140,8 @@
       "value": 1
     },
     "productUrl": null,
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/callaway-ti-fusion-250.webp",
+    "photoCredit": "Image: Callaway (via golfonline.co.uk)"
   },
   {
     "id": "taylormade-qi-max",
@@ -350,8 +350,8 @@
       "value": 3
     },
     "productUrl": null,
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/takomo-201-mkii.webp",
+    "photoCredit": "Image: Takomo"
   },
   {
     "id": "wilson-dynapwr-forged-2026",
@@ -602,8 +602,8 @@
       "value": 3
     },
     "productUrl": null,
-    "photo": null,
-    "photoCredit": null
+    "photo": "images/irons/mizuno-jpx925-forged.webp",
+    "photoCredit": "Image: Mizuno (via golfonline.co.uk)"
   },
   {
     "id": "mizuno-pro-m-13",

@@ -368,13 +368,61 @@ document.querySelectorAll('.site-header a[href^="#"]').forEach(function (link) {
     if (app.dataset.screen === "home") return;   // already on the home page: the browser scrolls normally
     event.preventDefault();
     if (playing) return;
-    showScreen("home");
+    goHome();
     const target = document.querySelector(link.getAttribute("href"));
     if (target) target.scrollIntoView();
   });
 });
 
+// The site name in the header goes to the top of the home page WITHOUT reloading the page,
+// so nobody loses their answers (it used to reload)
+document.querySelector(".site-header .wordmark").addEventListener("click", function (event) {
+  event.preventDefault();
+  if (playing) return;
+  if (app.dataset.screen !== "home") goHome();
+  window.scrollTo({ top: 0, behavior: reducedMotion() ? "instant" : "smooth" });
+});
+
+/* KEEP YOUR PLACE (Leon, 30 Nov). Leaving the questions (header link, site name, or Back on question 1)
+   or the results no longer loses anything: the home page then shows "Continue where you left off"
+   (with "Start over") or "Back to your results". Chosen instead of a "Leave the questions?" warning,
+   because it never interrupts and nothing can be lost by a wrong click. */
+let savedPlace = null;   // null, "questions" or "results"
+
+function goHome() {
+  const from = app.dataset.screen;
+  if (from === "questions") savedPlace = (current > 0 || answers[QUESTIONS[0].id] !== null) ? "questions" : null;
+  if (from === "results") savedPlace = "results";
+  showScreen("home");
+  updateHomeButtons();
+}
+
+// Shows the right buttons on the home page for where the golfer left off
+function updateHomeButtons() {
+  const inQuestions = savedPlace === "questions";
+  document.getElementById("start-button").hidden = inQuestions;            // Continue replaces Start…
+  document.getElementById("continue-button").hidden = !inQuestions;
+  document.getElementById("start-over-button").hidden = !inQuestions;      // …and "Start over" starts again
+  document.getElementById("back-to-results-button").hidden = savedPlace !== "results";
+  document.getElementById("hero-note").textContent = inQuestions
+    ? "You're on question " + (current + 1) + " of 10"
+    : "10 questions, played as one golf hole";
+  // The header and footer Start buttons continue too, so they never wipe the answers by accident
+  document.querySelectorAll("[data-start-label]").forEach(function (label) {
+    label.textContent = inQuestions ? "Continue" : "Start";
+  });
+}
+
+// Back to the question you were on: the ball, trail, markers and camera are drawn as they were
+function continueQuestionnaire() {
+  showScreen("questions");
+  placeBall(current);
+  showQuestion(current, false);
+}
+
 function startQuestionnaire() {
+  savedPlace = null;
+  updateHomeButtons();
   resetAnswers();
   current = 0;
   showScreen("questions");
@@ -402,6 +450,8 @@ const ironsReady = fetch("data/irons.json")
 // Shows the results after the hole-out. The reveal (style.css section 8) plays whenever motion is
 // allowed, also after a skipped hole-out; never with reduced motion.
 function showResults() {
+  savedPlace = null;        // the round is finished: nothing to continue
+  updateHomeButtons();
   fillScorecard();
   ironsReady.then(function (irons) {
     document.getElementById("results-error").hidden = Boolean(irons);
@@ -439,14 +489,35 @@ function priceText(iron) {   // "approx. CHF 1,176" / "CHF 1,254" / "Price to ch
   return (iron.priceApprox ? "approx. " : "") + "CHF " + Scoring.formatChf(iron.priceCHF);
 }
 function setText(iron) { return iron.setSize ? iron.setSize + " irons" : ""; }   // "6 irons", only when the sheet says it
+// Every iron has a photo (Leon, 30 Nov). Leon's drawing of its type is only a FALLBACK: when a photo
+// fails to load (see the "error" listener below) or when SHOW_PHOTOS is false.
+const failedPhotos = new Set();   // photos that could not load during this visit
+function drawingFor(iron) { return "images/irons/drawings/" + TYPE_DRAWINGS[iron.type] + ".svg"; }
 function imageFor(iron) {
-  const photo = SHOW_PHOTOS && iron.photo;
+  const photo = SHOW_PHOTOS && iron.photo && !failedPhotos.has(iron.photo);
   return {
-    src: photo ? iron.photo : "images/irons/drawings/" + TYPE_DRAWINGS[iron.type] + ".svg",
+    src: photo ? iron.photo : drawingFor(iron),
+    drawing: drawingFor(iron),
     size: photo ? 1000 : 400,   // width and height are known, so nothing jumps while loading
     credit: photo ? iron.photoCredit : "Drawing: a typical " + TYPE_ADJECTIVES[iron.type] + " iron"
   };
 }
+// If a photo fails to load, show the drawing instead, and say so in the credit under it
+document.addEventListener("error", function (event) {
+  const img = event.target;
+  if (!(img instanceof HTMLImageElement) || !img.dataset.drawing || img.getAttribute("src") === img.dataset.drawing) return;
+  failedPhotos.add(img.getAttribute("src"));
+  img.src = img.dataset.drawing;
+  img.width = img.height = 400;
+  if (img.dataset.credit) {   // e.g. the example card on the home page
+    const credit = document.getElementById(img.dataset.credit);
+    if (credit) credit.textContent = credit.dataset.drawingCredit;
+  }
+  if (shown) {   // results: the detail panel shows the drawing's credit for the selected iron
+    const credit = document.querySelector("#detail .r-credit");
+    if (credit) credit.textContent = imageFor(shown.cards[selected].iron).credit;
+  }
+}, true);   // "true": error events don't bubble, so listen while they travel down
 // A card only shows a limitation that is specific to that iron. "Prices change…" is said once at the
 // bottom, and sold-out irons are never on a card (Leon, 30 Nov).
 function specificLimitation(card) {
@@ -491,7 +562,7 @@ function renderResults(result) {
     return '<button type="button" role="tab" class="r-pick ' + SLOT_CLASSES[k] + '" id="tab-' + k + '" aria-controls="detail"' +
       ' aria-selected="' + (k === 0) + '" tabindex="' + (k === 0 ? 0 : -1) + '" style="--order:' + REVEAL_ORDER[k] + '">' +
       '<span class="caps r-slot"><span class="num">0' + (k + 1) + "</span> " + esc(card.label) + "</span>" +
-      '<span class="r-tile"><img src="' + esc(image.src) + '" alt="" width="' + image.size + '" height="' + image.size + '"></span>' +
+      '<span class="r-tile"><img src="' + esc(image.src) + '" data-drawing="' + esc(image.drawing) + '" alt="" width="' + image.size + '" height="' + image.size + '"></span>' +
       '<span class="r-brand">' + esc(iron.brand) + '</span><span class="r-model">' + esc(iron.model) + "</span>" +
       '<span class="r-price">' + esc(priceText(iron)) + (iron.setSize ? " · " + esc(setText(iron)) : "") + "</span>" +
       '<span class="r-match">' + matchBar(card.match) + esc(card.match.words) + "</span>" +
@@ -990,9 +1061,18 @@ function updateNextButton() {
    ========================================================= */
 // Every Start button on the home page (hero, navigation bar, footer) has data-start
 document.querySelectorAll("[data-start]").forEach(function (button) {
-  button.addEventListener("click", startQuestionnaire);
+  button.addEventListener("click", function () {
+    if (savedPlace === "questions") continueQuestionnaire();
+    else startQuestionnaire();
+  });
 });
 document.getElementById("restart-button").addEventListener("click", startQuestionnaire);
+document.getElementById("continue-button").addEventListener("click", continueQuestionnaire);
+document.getElementById("start-over-button").addEventListener("click", startQuestionnaire);
+document.getElementById("back-to-results-button").addEventListener("click", function () {
+  showScreen("results");
+  document.getElementById("results-title").focus();
+});
 
 // Next (also runs when Enter is pressed inside the form)
 document.getElementById("q-form").addEventListener("submit", function (event) {
@@ -1013,8 +1093,9 @@ skipButton.addEventListener("click", function () {
 backButton.addEventListener("click", function () {
   if (playing) return;
   if (current === 0) {
-    showScreen("home");
-    document.getElementById("start-button").focus();
+    goHome();
+    const hero = document.getElementById(savedPlace === "questions" ? "continue-button" : "start-button");
+    hero.focus();
     return;
   }
   placeBall(current - 1);
@@ -1489,5 +1570,49 @@ function reducedMotion() { return window.matchMedia("(prefers-reduced-motion: re
 /* =========================================================
    11. START-UP
    ========================================================= */
+/* SOURCES DROPDOWN (Leon, 30 Nov). A native <details>, so Enter/Space and screen readers work as usual.
+   Opening and closing get a quick height + fade animation (none with reduced motion). */
+const sourcesBox = document.getElementById("sources");
+const sourcesBody = sourcesBox.querySelector(".sources-body");
+let sourcesAnimation = null;
+let sourcesWanted = false;   // where the dropdown is heading (open or closed), also mid-animation
+document.getElementById("sources-count").textContent = sourcesBox.querySelectorAll(".source-list li").length;
+
+function setSourcesOpen(open, animate) {
+  sourcesWanted = open;
+  if (sourcesAnimation) { sourcesAnimation.cancel(); sourcesAnimation = null; }
+  if (!animate || reducedMotion() || !sourcesBody.animate) { sourcesBox.open = open; return; }
+  const ease = "cubic-bezier(0.22, 0.61, 0.36, 1)";
+  if (open) {
+    sourcesBox.open = true;
+    const height = sourcesBody.offsetHeight;
+    sourcesAnimation = sourcesBody.animate([{ height: "0px", opacity: 0 }, { height: height + "px", opacity: 1 }], { duration: 260, easing: ease });
+  } else {
+    const height = sourcesBody.offsetHeight;
+    sourcesAnimation = sourcesBody.animate([{ height: height + "px", opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 200, easing: ease });
+    sourcesAnimation.onfinish = function () { sourcesBox.open = false; sourcesAnimation = null; };
+  }
+}
+// Clicking the summary (or Enter / Space on it) toggles with the animation
+sourcesBox.querySelector("summary").addEventListener("click", function (event) {
+  event.preventDefault();
+  setSourcesOpen(!sourcesWanted, true);
+});
+// Every link to #sources (footer "Sources", results "All sources") opens the dropdown and scrolls to it
+function openSources() {
+  if (app.dataset.screen !== "home") goHome();
+  setSourcesOpen(true, false);
+  sourcesBox.scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth", block: "start" });
+  sourcesBox.querySelector("summary").focus({ preventScroll: true });
+}
+document.addEventListener("click", function (event) {
+  const link = event.target.closest('a[href="#sources"]');
+  if (!link || playing) return;
+  event.preventDefault();
+  openSources();
+});
+
 resetAnswers();
 showScreen("home");
+updateHomeButtons();
+if (location.hash === "#sources") openSources();   // e.g. a shared link to the sources

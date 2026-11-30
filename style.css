@@ -324,6 +324,7 @@ html.is-app-screen body {
 .hero-line { margin: 0 0 32px; max-width: 30em; font-size: 1.15rem; color: rgba(244, 239, 227, 0.94); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
 .hero-note { font-size: 0.92rem; color: rgba(244, 239, 227, 0.88); }
+.hero .text-button { color: var(--on-dark); }   /* "Start over" on the photo */
 
 /* How it works: three numbered steps */
 .intro { display: grid; gap: 24px; margin-bottom: 56px; }
@@ -423,13 +424,26 @@ html.is-app-screen body {
 .foot-links a, .link-button { padding: 0; background: none; border: 0; color: inherit; font: 500 0.72rem/1.6 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; cursor: pointer; }
 .foot-links a:hover, .link-button:hover { text-decoration: underline; text-underline-offset: 6px; }
 .site-footer :focus-visible { outline-color: var(--brass); }
-#sources { padding-top: 36px; }
-.home #sources h2 { font-size: 1.6rem; margin-bottom: 14px; }
-.source-list { margin: 0; padding-left: 1.2em; font-size: 0.85rem; line-height: 1.55; color: rgba(244, 239, 227, 0.82); }
-.source-list li { margin-bottom: 8px; break-inside: avoid; }
+.site-footer .fine + .fine { margin-top: 6px; }
+
+/* SOURCES: a dropdown, closed at first (Leon, 30 Nov). Looks like "Your answers" on the results page,
+   in the footer's colours. script.js animates opening and closing (not with reduced motion). */
+.sources { margin-top: 36px; border: 1px solid rgba(244, 239, 227, 0.28); border-radius: 14px; scroll-margin-top: 90px; }
+.sources summary { display: grid; gap: 4px; min-height: 52px; padding: 14px 20px; cursor: pointer; list-style: none; }
+.sources summary::-webkit-details-marker { display: none; }
+.sources summary:focus-visible { outline: 3px solid var(--brass); outline-offset: -3px; border-radius: 14px; }
+.sources-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.sources-title { font: 500 0.75rem/1.4 var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--on-dark); }
+.sources-chev { flex-shrink: 0; width: 16px; height: 16px; fill: none; stroke: var(--brass); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.sources[open] .sources-chev { transform: rotate(180deg); }
+.sources-line { font-size: 0.85rem; color: rgba(244, 239, 227, 0.72); }
+.sources-body { overflow: hidden; padding: 0 20px 18px; }
+.sources-group { margin: 18px 0 8px; font: 500 0.68rem/1.4 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass); break-after: avoid; }
+.source-list { margin: 0; padding: 0; list-style: none; font-size: 0.85rem; line-height: 1.55; color: rgba(244, 239, 227, 0.82); }
+.source-list li { margin-bottom: 8px; padding-left: 1.5em; text-indent: -1.5em; }   /* MLA hanging indent */
 .source-list a { color: var(--on-dark); text-underline-offset: 3px; overflow-wrap: anywhere; }   /* long web addresses wrap on phones */
 .fine { margin: 32px 0 0; font-size: 0.8rem; color: rgba(244, 239, 227, 0.68); }
-@media (min-width: 860px) { .foot-top { grid-template-columns: 1fr auto; } .source-list { columns: 2; column-gap: 48px; } }
+@media (min-width: 860px) { .foot-top { grid-template-columns: 1fr auto; } .sources-body { columns: 2; column-gap: 48px; } }
 
 /* Calm fades as the home page sections scroll in (only if motion is allowed) */
 @media (prefers-reduced-motion: no-preference) {
@@ -738,7 +752,7 @@ legend { padding: 0; margin-bottom: 10px; }
 /* "Photos belong to their brands…" (results page and home page How it works) */
 .photo-note { margin: 28px 0 24px; font-size: 0.78rem; color: var(--muted); }
 .results .photo-note { margin: 0 0 10px; }
-#how .photo-note { margin: 28px 0 0; }
+.r-all-sources { display: inline-block; padding: 13px 6px; margin: -13px 0 -13px 0; color: var(--deep); font-weight: 500; text-underline-offset: 3px; white-space: nowrap; }   /* 44px tap area, text stays in place */
 
 /* The scorecard table inside "Your answers" */
 .card-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: lining-nums; }
@@ -846,5 +860,6 @@ legend { padding: 0; margin-bottom: 10px; }
   .r-pick, .r-pick:hover, .r-pick:focus-visible, .r-pick:active, .r-pick[aria-selected="true"] { transform: none; transition: border-color 0.2s, box-shadow 0.2s; }
   .r-pick .r-tile img, .r-pick .r-arrow { transform: none !important; transition: none; }
   .r-detail { transition: none; }
+  .sources-chev { transition: none; }
   .clouds { display: none; }
 }

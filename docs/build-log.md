@@ -2,6 +2,48 @@
 
 Newest entries at the top. Format and rules: see CLAUDE.md, section 3.
 
+## 2026-11-30 — Correction: the new Takomo and TI Fusion photos are now really used
+- What was wrong: in the previous entry, the Takomo 101 MKII, Takomo 201 MKII and Callaway TI Fusion 250 photos were OLD cached files. download() in tools/prepare_photos.py trusted a file that was already there when it had no remembered URL, so the new links in the sheet were never fetched. So the "black APEX" TI Fusion photo and the upside-down Takomos (which were turned 180°) were the old photos.
+- What changed:
+  - tools/prepare_photos.py: download() now downloads again unless the file was downloaded from exactly the sheet's URL. The ROTATE setting was removed (the new Takomo photos are the right way up). New per-photo setting GRADIENT_TOL: the Takomo 201 uses 12 instead of 16, because at 16 part of its bright top line turned white and at 9 or lower grey streaks of background stayed. The Mizuno JPX925 Forged SCALE fix stays.
+  - The 3 old originals were moved to images/irons/originals/_old/ (not committed) and downloaded again; photos and data/irons.json rebuilt: 40 photos, 0 drawings.
+- Result (contact sheet checked): TI Fusion 250 is a chrome iron with "Ti FUSION" on the toe; both Takomos are straight back views with pure white backgrounds and readable text. Head widths: Takomo 101 MKII 562 px, Takomo 201 MKII 579 px, Callaway TI Fusion 250 553 px (other photos 538–559 px, game-improvement heads up to about 650 px).
+- Why: Leon to add (correction found by Claude in another session)
+- Decided by: Leon (new photo links); download fix and tol choice by Claude
+- Source: brand and shop photos as credited in data/irons-sheet.csv
+- Criterion: design, R1
+
+## 2026-11-30 — All 40 irons have a photo; drawings are only a fallback
+- What changed:
+  - Photos: numpy installed; tools/prepare_photos.py (updated earlier on 30 Nov with whiten_gradient() and re-download on URL change) made 40 photos, 0 drawings, from Leon's new links for Takomo 101 MKII, Takomo 201 MKII, Mizuno JPX925 Forged and Callaway TI Fusion 250. Checked on the contact sheet: pure white backgrounds, white corners, no grey halo. Two fixes added to the script as per-photo settings: ROTATE turns both Takomo photos 180° (they were the other way up, with upside-down engravings), SCALE makes the Mizuno JPX925 Forged 85% so its head matches the others (its shaft is cropped shorter). numpy's "divide by zero / overflow" warnings were checked: the fitted background is all real numbers (a known false alarm on Mac).
+  - data/irons.json rebuilt: all 40 irons point to their photo. Credits checked in the results detail panel: Takomo 201 MKII "Image: Takomo", Callaway TI Fusion 250 "Image: Callaway (via golfonline.co.uk)". Takomo 101 MKII (sold out) and Mizuno JPX925 Forged (never in a top 3) don't appear on result cards.
+  - script.js + index.html: Leon's drawings are now only a fallback: if a photo fails to load, the card (and the home page example card) switches to the drawing of its type and the credit changes to "Drawing: a typical … iron" (tested by making photos fail on purpose); SHOW_PHOTOS = false still shows drawings for all.
+  - CLAUDE.md section 5: photo rule updated (every iron has a photo; drawings only as a fallback). .gitignore: Python cache folders.
+- Checks: coverage test unchanged; normal use 0 console errors.
+- To check: the new TI Fusion 250 photo shows a black iron engraved "APEX" and "TI FUSION" (golfonline.co.uk file "apex-ti-fusion-250"); on 30 Nov the earlier photo was rejected as the "Apex Ti Fusion", a different iron. Leon to confirm it is the same model.
+- Why: Leon to add
+- Decided by: Leon (photo links, drawings as fallback); rotate/scale fixes by Claude after checking the contact sheet
+- Source: brand and shop photos as credited in data/irons-sheet.csv
+- Criterion: design, R1
+
+## 2026-11-30 — Sources group renamed
+- What changed: index.html, footer sources: the group "Prices and other" is now "Interview, prices and other" (same 5 entries: Decathlon, Galaxus, golfimport.ch, Leon's golf coach, PGA Tour / AP).
+- Why: Leon to add
+- Decided by: Leon
+- Source: none, wording
+- Criterion: R1
+
+## 2026-11-30 — Sources dropdown, "All sources" link, keeping your place
+- What changed:
+  - index.html + style.css + script.js, footer: the sources are a native dropdown (details/summary), closed at first. The summary reads "Sources (30)" (the number is counted from the list) with a chevron that turns when open, and the line "Magazine tests, studies, my coach and Swiss shop prices." Inside, the entries are grouped under small headings: Iron tests and reviews (11), Studies and how irons work (5), Fitting, lie and shaft (7), How the tool works (method) (2), Prices and other (5); wording unchanged, MLA hanging indent, alphabetical inside each group (the grouping of each entry was Claude's, for Leon to check). Opening and closing have a quick height + fade animation (none with reduced motion); Enter/Space and screen readers work ("expanded"/"collapsed"). Every link to #sources opens it and scrolls to it (the header has no Sources link; the footer and results links do).
+  - The photo line moved from How it works to the footer fine print, under the sources; it stays at the bottom of the results page, now with an "All sources" link (44 px tap area) that goes to the home page footer and opens the dropdown.
+  - Keeping your place: leaving the questions (header link, site name, or Back on question 1) used to lose the answers (Start wiped them; the site name reloaded the page). Now the site name no longer reloads, and the home page shows "Continue where you left off" + "Start over" + "You're on question X of 10"; the header and footer Start buttons say "Continue" and continue. Leaving the results (e.g. via "All sources") shows "Back to your results". Chosen instead of a "Leave the questions?" warning because it never interrupts and nothing can be lost by a wrong click.
+- Tested at 375 × 740 and 1440 × 900: dropdown by mouse, Enter, Space and screen reader state; footer and "All sources" links; leaving and continuing (answers, ball, trail and markers kept); Start over; Back to your results; reduced motion; no sideways scrolling; 0 console errors; 8 answer sets; coverage test unchanged.
+- Why: Leon to add
+- Decided by: Leon, the sources list was too long (keeping your place: Leon asked Claude to choose, Claude chose "Continue where you left off")
+- Source: none, design and usability
+- Criterion: R1, U1, U3, design
+
 ## 2026-11-30 — Fixes before going live: shop links, complete sources, question heading
 - What changed:
   - data/irons.json rebuilt from Leon's updated sheet: Mizuno JPX925 Forged and TaylorMade P7MB have no shop link any more (their golfimport.ch pages are gone); 30 irons have one. Cards without a link show no "Shop page" button (checked with the P7MB).

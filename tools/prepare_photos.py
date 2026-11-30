@@ -12,6 +12,11 @@ What it does:
 
 Run from the website folder:   python3 tools/prepare_photos.py
 Needs Pillow:                   python3 -m pip install Pillow
+Needs numpy for grey studio backgrounds (Takomo): python3 -m pip install numpy
+
+Update (Claude, AI, 30 Nov 2026): photos are downloaded again when their URL in the sheet
+changes (originals/sources.json remembers the URL of each file), and photos listed in
+GRADIENT_BG get a stronger cleaner for grey backgrounds that fade from light to dark.
 """
 import csv, json, os, re, sys, urllib.request
 from PIL import Image, ImageDraw, ImageChops
@@ -29,15 +34,36 @@ PAINT_WHITE = {
     "wilson-dynapwr-forged-2026": [(0.0, 0.55, 0.40, 1.0)],
 }
 
+# Photos shot on a grey background that fades from light to dark (Takomo's studio photos).
+# The normal corner flood-fill can't clean these, so they use whiten_gradient() instead.
+GRADIENT_BG = {"takomo-101-mkii", "takomo-201-mkii"}
+# How close to the background a pixel must be to turn white (default 16). The Takomo 201's bright
+# top line is almost the same grey as its background, so it needs 12: at 16 part of the head turned
+# white, at 9 or lower grey streaks of background stayed (Claude, 30 Nov 2026, compared side by side).
+GRADIENT_TOL = {"takomo-201-mkii": 12}
+
+# Photos where the shaft is cropped shorter, so the club would come out bigger than the others:
+# scaled down so the heads look the same size (Claude, 30 Nov 2026, measured against the other photos).
+SCALE = {"mizuno-jpx925-forged": 0.85}
+
 def slug(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
+SOURCES = os.path.join(ORIG, "sources.json")
+
 def download(url, path):
-    if os.path.exists(path) and os.path.getsize(path) > 0:
-        return
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=30) as r, open(path, "wb") as f:
-        f.write(r.read())
+    """Download the photo unless the file is already there AND was downloaded from exactly this URL.
+    A file with no remembered URL, or a different one, is downloaded again (fixed 30 Nov: before, a file
+    with no remembered URL was trusted, so new links in the sheet were never fetched)."""
+    seen = json.load(open(SOURCES)) if os.path.exists(SOURCES) else {}
+    name = os.path.basename(path)
+    up_to_date = os.path.exists(path) and os.path.getsize(path) > 0 and seen.get(name) == url
+    if not up_to_date:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=30) as r, open(path, "wb") as f:
+            f.write(r.read())
+    seen[name] = url
+    json.dump(seen, open(SOURCES, "w"), indent=2)
 
 def to_rgb_on_white(im):
     im = im.convert("RGBA")
@@ -61,14 +87,45 @@ def whiten_background(im, tol=22):
                 px[x, y] = BG
     return im
 
+def whiten_gradient(im, tol=16):
+    """For grey studio backgrounds that fade from light to darker grey: fit a smooth surface to
+    the border pixels (the background), then turn everything that touches the edge and is within
+    `tol` of that surface white. The edge is softened by about 1 px so the club doesn't look cut out.
+    Tested by Claude on Takomo's studio photos (30 Nov 2026)."""
+    import numpy as np
+    from PIL import ImageFilter
+    a = np.asarray(im, dtype=np.float32)
+    h, w, _ = a.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    xn, yn = xx / w, yy / h
+    b = max(4, int(min(w, h) * 0.04))                       # 4% border = background samples
+    m = np.zeros((h, w), bool); m[:b] = m[-b:] = True; m[:, :b] = m[:, -b:] = True
+    lum = a.mean(2)
+    m &= np.abs(lum - np.median(lum[m])) < 45                # skip the shaft where it touches the edge
+    def feats(x, y):
+        return np.stack([np.ones_like(x), x, y, x*x, x*y, y*y, x**3, y**3, x*x*y, x*y*y], -1)
+    F = feats(xn[m], yn[m])
+    coef = [np.linalg.lstsq(F, a[..., c][m], rcond=None)[0] for c in range(3)]
+    bg = np.stack([feats(xn, yn) @ k for k in coef], -1)
+    d = np.abs(a - bg).max(2)
+    cand = Image.fromarray(((d < tol) * 255).astype(np.uint8)).copy()
+    for xy in [(0, 0), (w-1, 0), (0, h-1), (w-1, h-1), (w//2, 0), (w//2, h-1), (0, h//2), (w-1, h//2)]:
+        if cand.getpixel(xy) == 255:
+            ImageDraw.floodfill(cand, xy, 128)
+    keep = (np.asarray(cand) != 128)
+    alpha = (Image.fromarray((keep * 255).astype(np.uint8))
+             .filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(1.2)))
+    return Image.composite(im, Image.new("RGB", im.size, BG), alpha)
+
 def trim(im):
     diff = ImageChops.difference(im, Image.new("RGB", im.size, BG)).convert("L")
     diff = diff.point(lambda v: 255 if v > 14 else 0)
     box = diff.getbbox()
     return im.crop(box) if box else im
 
-def square(im):
-    im.thumbnail((INNER, INNER), Image.LANCZOS)
+def square(im, scale=1.0):
+    inner = int(INNER * scale)
+    im.thumbnail((inner, inner), Image.LANCZOS)
     canvas = Image.new("RGB", (SIZE, SIZE), BG)
     canvas.paste(im, ((SIZE - im.width) // 2, (SIZE - im.height) // 2))
     return canvas
@@ -93,7 +150,8 @@ def main():
             im = to_rgb_on_white(Image.open(raw))
             for (x0, y0, x1, y1) in PAINT_WHITE.get(s, []):
                 ImageDraw.Draw(im).rectangle([x0 * im.width, y0 * im.height, x1 * im.width, y1 * im.height], fill=BG)
-            im = square(trim(whiten_background(im)))
+            im = whiten_gradient(im, GRADIENT_TOL.get(s, 16)) if s in GRADIENT_BG else whiten_background(im)
+            im = square(trim(im), SCALE.get(s, 1.0))
             im.save(os.path.join(OUT, s + ".webp"), "WEBP", quality=85)
             credits[s] = {"model": name, "credit": r.get("Photo credit to show", ""), "source": url}
             done.append(s)
