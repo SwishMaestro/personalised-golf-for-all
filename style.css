@@ -679,6 +679,9 @@ legend { padding: 0; margin-bottom: 10px; }
 .shop-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 500; color: var(--deep); text-underline-offset: 4px; }
 .shop-link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 
+/* What the 3 labels mean, under the cards */
+.label-line { max-width: 50rem; margin: 18px 0 0; font-size: 0.88rem; color: var(--muted); }
+
 /* Tips that apply */
 .tips { max-width: 50rem; margin-top: clamp(40px, 6vw, 64px); }
 .tips h2, .scorecard h2 { margin: 0; font-size: 0.75rem; color: var(--muted); }

@@ -1,7 +1,7 @@
 <!-- Written automatically by tests/coverage.js (Claude, AI, for Leon). Re-run: node tests/coverage.js -->
 # Coverage report
 
-Run on 2026-11-30 with 40 irons (data/irons.json) and scoring.js. Took 92 s.
+Run on 2026-11-30 with 40 irons (data/irons.json) and scoring.js. Took 104 s.
 
 Level-fit weight: 3 (level fit ratings: first type 5, second type 3, other 1).
 
@@ -44,7 +44,7 @@ Other numbers:
 - Cards with an "Also worth a look" line: 15,866,704 (86.6%)
 - Cards for left-handed golfers with "Check it comes left-handed before you buy." (iron's left-handed availability unknown): 0, shown on every one of them
 
-Iron type verdicts: game improvement 61.0%, players' cavity 19.6%, players' distance 16.7%, blade 2.7%
+Iron type verdicts: game improvement 50.9%, players' distance 23.1%, players' cavity 22.8%, blade 3.3%
 
 ## Problem examples (first 3 of each)
 ### Card with fewer than 2 reasons (1,946)
@@ -227,7 +227,7 @@ Tips: "A good set that's 2–4 years old loses extremely little, and …", "You 
 ### 5. Left-handed, under CHF 500, new only, 0–5, blades
 - Answers used: hand Left, budget Under CHF 500, used New only, level 0–5, priority 1 Feel, 2 Control and accuracy (Claude's stand-in for "wants blades"). Everything else: neutral answers (see below).
 - Expected (product-plan section 7): Honest "no match" that says what was relaxed
-- Result: **game improvement**. "No match" message: "Nothing matched every answer, so here are the 3 closest irons. They're up to CHF 802 over your budget, and a good used set could bring the price down."
+- Result: **blade**. "No match" message: "Nothing matched every answer, so here are the 3 closest irons. They're up to CHF 802 over your budget, and a good used set could bring the price down."
 
 | Card | Iron | Type | Price | Match (score) | Reasons | Limitation |
 |---|---|---|---|---|---|---|

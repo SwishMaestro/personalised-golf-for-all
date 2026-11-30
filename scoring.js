@@ -94,6 +94,8 @@
     matchWords: { great: "Great match", good: "Good match", worth: "Worth a look" },
     cardLabels: { bestMatch: "Best match", bestValue: "Best value", alsoGreat: "Also great" },
     noMatchLabels: { bestMatch: "Closest match", bestValue: "Closest value", alsoGreat: "Also close" },   // round 4
+    // What the 3 labels mean, shown with the cards (not in a "Nothing matched" result). Leon, 30 Nov.
+    labelLine: "Best match: the best fit for your answers. Best value: the cheapest iron that still suits you. Also great: a strong option from another brand.",
     // "Not sure" names (results-wording.md, Added 29 Nov), by question id
     notSureNames: { budget: "your budget", used: "used irons", level: "your level", miss: "your usual miss",
                     flight: "your ball flight", priority: "what matters most", goal: "your goal" }
@@ -320,8 +322,14 @@
     });
 
     const maxOver = Math.max.apply(null, cards.map(function (c) { return overBudget(c.iron, a); }));
+    // The iron type shown: the type of the Best match. In a "Nothing matched" result: the type of the
+    // best iron on the whole list in the golfer's hand, because the cards are only the closest by budget (30 Nov).
+    const nothingMatched = shortOfIrons && fitCount === 0;
+    const topOverall = scored.slice().sort(byScore)[0];
+    const verdictType = nothingMatched ? topOverall.iron.type : best.iron.type;
     return {
-      verdict: Object.assign({ type: best.iron.type }, WORDING.verdict[best.iron.type]),
+      verdict: Object.assign({ type: verdictType }, WORDING.verdict[verdictType]),
+      labelLine: nothingMatched ? null : WORDING.labelLine,     // what the 3 labels mean (30 Nov)
       startingPoint: WORDING.limitation.always,                 // shown once, above the cards
       noMatch: !shortOfIrons ? null : fitCount === 0 ?
         { kind: "noMatch", text: fill(WORDING.noMatch, { x: formatChf(maxOver) }), sources: "" } :

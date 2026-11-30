@@ -2,6 +2,17 @@
 
 Newest entries at the top. Format and rules: see CLAUDE.md, section 3.
 
+## 2026-11-30 — Results page: four small fixes
+- What changed:
+  - scoring.js: in a "Nothing matched" result the verdict shows the type of the best iron on the whole list in the golfer's hand (profile 5 now: blades); the cards stay the closest by budget. New label line (Leon's wording): "Best match: the best fit for your answers. Best value: the cheapest iron that still suits you. Also great: a strong option from another brand." Shown under the cards, not in a "Nothing matched" result.
+  - tools/build_irons.js + script.js: the set size shows next to the price, e.g. "CHF 1,560 · 6 irons", only when the sheet says "for N irons" (31 irons). Not shown for Takomo 101 MKII, Callaway TI Fusion 250, Wilson DYNAPWR Forged 2026, Callaway Apex Ai150 (US$ prices), Decathlon Inesis 900 Combo, Srixon ZXi4 (no set size in the sheet) and Decathlon Inesis 500 ("set make-up to check").
+  - script.js: ratings note now reads "Rating out of 5, based on the iron type and MyGolfSpy test scores (Leon's view, from my research)".
+- Tested at 375 × 740 and 1440 × 900: no sideways scrolling, 0 console errors; coverage test unchanged.
+- Why: Leon to add
+- Decided by: Leon
+- Source: data/irons-sheet.csv (set sizes)
+- Criterion: R1, R2, U2
+
 ## 2026-11-30 — Results Stop 2: the real results page ("D, refined")
 - What changed:
   - scoring.js (round 4 decisions): in a "Nothing matched" result the budget is relaxed until 3 irons that are at least a Good match fit; the cards are then labelled "Closest match", "Closest value", "Also close"; sources marked "my interpretation" show as "Leon's view, from my research".

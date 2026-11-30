@@ -440,6 +440,9 @@ function renderResults(result) {
   const list = document.getElementById("shortlist");
   list.innerHTML = "";
   result.cards.forEach(function (card, i) { list.append(buildCard(card, i)); });
+  const labelLine = document.getElementById("label-line");
+  labelLine.hidden = !result.labelLine;
+  labelLine.textContent = result.labelLine || "";
 
   // Tips that apply
   const tips = document.getElementById("tips-list");
@@ -499,7 +502,9 @@ function buildCard(card, i) {
   if (iron.priceUnknown) {
     price.append(make("p", "price-main", "Price to check"));
   } else {
-    price.append(make("p", "price-main", (iron.priceApprox ? "approx. " : "") + "CHF " + Scoring.formatChf(iron.priceCHF)));
+    // e.g. "CHF 1,560 · 6 irons" (the set size only when the sheet states it; Leon, 30 Nov)
+    price.append(make("p", "price-main", (iron.priceApprox ? "approx. " : "") + "CHF " + Scoring.formatChf(iron.priceCHF) +
+                                         (iron.setSize ? " · " + iron.setSize + " irons" : "")));
     if (iron.offerFromCHF) price.append(make("p", "price-offer", "on offer from CHF " + Scoring.formatChf(iron.offerFromCHF)));
     if (iron.priceChecked) price.append(make("p", "price-checked", /^approx/i.test(iron.priceChecked) ? iron.priceChecked : "checked " + iron.priceChecked));
   }
@@ -528,7 +533,7 @@ function buildCard(card, i) {
     ratings.append(row);
   });
   const ratingsBox = make("div", "ratings-box");
-  ratingsBox.append(ratings, make("p", "ratings-note", "Our rating out of 5, from the iron type and MyGolfSpy test scores (the tool's interpretation)."));
+  ratingsBox.append(ratings, make("p", "ratings-note", "Rating out of 5, based on the iron type and MyGolfSpy test scores (Leon's view, from my research)"));
 
   // Reasons, trade-off, limitation (+ left-handed check), with their sources
   const why = make("section", "card-block why");

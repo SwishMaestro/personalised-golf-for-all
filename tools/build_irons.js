@@ -111,13 +111,16 @@ function readType(text) {
 
 // "CHF 1,116 for 6 irons (on offer from CHF 893)" / "approx. CHF 486 (US$ × 0.84)" / "Price to check"
 function readPrice(text) {
-  if (/^price to check/i.test(text)) return { priceCHF: null, offerFromCHF: null, priceApprox: false, priceUnknown: true };
+  if (/^price to check/i.test(text)) return { priceCHF: null, setSize: null, offerFromCHF: null, priceApprox: false, priceUnknown: true };
   const normal = text.match(/CHF\s*([\d,']+(?:\.\d+)?)/);
   if (!normal) throw new Error("Can't read price: " + text);
   if (/CHF\s*[\d,']+(?:\.\d+)?\s*[–-]\s*\d/.test(text)) throw new Error("Price is a range (needs one number): " + text);
   const offer = text.match(/on offer from CHF\s*([\d,']+(?:\.\d+)?)/i);
+  // Set size, e.g. "for 6 irons": only when the sheet says it, never when it says "set make-up to check" (Leon, 30 Nov)
+  const set = text.match(/for (\d+) irons/i);
   return {
     priceCHF: chf(normal[1]),
+    setSize: (set && !/set make-up to check/i.test(text)) ? Number(set[1]) : null,
     offerFromCHF: offer ? chf(offer[1]) : null,
     priceApprox: /^approx/i.test(text),
     priceUnknown: false
@@ -180,6 +183,7 @@ function main() {
       type: t.type,
       subtype: t.subtype,
       priceCHF: price.priceCHF,
+      setSize: price.setSize,
       offerFromCHF: price.offerFromCHF,
       priceApprox: price.priceApprox,
       priceChecked: price.priceUnknown ? null : checked,         // the date or "approx." text to show next to the price
