@@ -1,63 +1,59 @@
 <!-- Written automatically by tests/coverage.js (Claude, AI, for Leon). Re-run: node tests/coverage.js -->
 # Coverage report
 
-Run on 2026-11-30 with 40 irons (data/irons.json) and scoring.js. Took 106 s.
+Run on 2026-12-01 with 40 irons (data/irons.json) and scoring.js. Took 110 s.
 
 Level-fit weight: 3 (level fit ratings: first type 5, second type 3, other 1).
 
-## Leon's targets (29 Nov, round 4)
+## Leon's targets (30 Nov)
 | Target | Result | Met? |
 |---|---|---|
-| Every active iron appears in a top 3 OR in an "Also worth a look" line | 6 never appear (see below) | ❌ **no** |
-| No iron is Best match in more than 25% of combinations ("Under CHF 500" results left out) | highest: Callaway Quantum Max OS 21.9% of 5,086,800 | ✅ yes |
+| Every active iron appears in a top 3 OR in an "Also worth a look" line | 4 never appear (see below) | ❌ **no** |
+| No iron is Best match in more than 25% of combinations ("Under CHF 500" results left out) | highest: Callaway Quantum Max OS 16.1% of 5,086,800 | ✅ yes |
 | Sold-out irons are never on a card | never | ✅ yes |
-| Best value is the verdict type or the second type from level fit | not in 145,244 results | ❌ **no** |
-| 0% of cards with fewer than 2 reasons | 0.0% (1,946 cards) | ❌ **no** |
+| Best value is the verdict type or the second type from level fit | always | ✅ yes |
+| Best value is at least CHF 100 cheaper than the Best match | always | ✅ yes |
+| 0% of cards with fewer than 2 reasons | 0.0% (1,208 cards) | ❌ **no** |
 | 0% of cards with no limitation | 0.0% (0 cards) | ✅ yes |
 | A "No match" or short-list message for profile 5 | noMatch: "Nothing matched every answer, so here are the 3 closest irons. They're up to CHF 802 over your budget, and a good used set could bring the price down." | ✅ yes |
 
-"Under CHF 500" results, reported separately (1,017,360 combinations): Best match Decathlon Inesis 500 100.0%.
-Highest Best match share over ALL results (for comparison): Decathlon Inesis 500 26.7%.
+"Under CHF 500" results, reported separately (1,017,360 combinations): Best match Takomo 201 MKII 56.2%, Decathlon Inesis 500 43.8%.
+Highest Best match share over ALL results (for comparison): Takomo 201 MKII 20.3%.
 
 
 ## Totals
 - Answer combinations tested: **6,104,160** (2 hands × 6 budgets × 3 used × 6 levels × 3 how often × 5 misses × 4 flights × 157 question 8 answers × 3 goals; question 10 skipped)
 - Cards checked: 18,312,480
-- Problems: Card with fewer than 2 reasons 1,946; Best value not a suitable type 145,244
+- Problems: Card with fewer than 2 reasons 1,208
 
 | Check | Result |
 |---|---|
 | Every combination gives 3 irons | yes |
 | Never the wrong hand | yes |
 | No NaN, no errors, no unfilled [x] | yes |
-| Every card has 2+ reasons | **no**: 1,946 of 18,312,480 cards (0.0%) |
+| Every card has 2+ reasons | **no**: 1,208 of 18,312,480 cards (0.0%) |
 | Every card has 1 trade-off | yes |
 | Every card has 1 limitation | yes |
 
 Other numbers:
-- Reasons per card: 0 = 72, 1 = 1,874, 2 = 1,060,304, 3 = 17,250,230
+- Reasons per card: 0 = 0, 1 = 1,208, 2 = 782,233, 3 = 17,529,039
 - "Nothing matched…" results (0 irons fit): 1,017,360 (16.7%)
 - "Only [n] new set(s) fit your budget…" results: 0 (0.0%)
-- Cards over budget ("CHF [x] over your budget."): 4,644,253
-- Best value fallbacks (no suitable-type "Good match" with a known price): suitable type, below Good match 4,104 (0.1%), other type 124,142 (2.0%), other type, below Good match 21,102 (0.3%)
-- Best value iron costs more than the Best match iron: 2,400,591 (39.3%)
-- Cards with an "Also worth a look" line: 15,866,704 (86.6%)
+- Cards over budget ("CHF [x] over your budget."): 4,349,913
+- Card 2 is a "Close second" (no suitable Good match at least CHF 100 cheaper than the Best match): 2,120,456 (34.7%); of those, not a suitable type: 631,313 (10.3% of all results)
+- A "Best value" iron costs more than the Best match iron: 0 (0.0%)
+- Cards with an "Also worth a look" line: 14,078,771 (76.9%)
 - Cards for left-handed golfers with "Check it comes left-handed before you buy." (iron's left-handed availability unknown): 0, shown on every one of them
 
-Iron type verdicts: game improvement 50.9%, players' distance 23.1%, players' cavity 22.8%, blade 3.3%
+Iron type verdicts: game improvement 44.1%, players' distance 31.3%, players' cavity 21.3%, blade 3.3%
 
 ## Problem examples (first 3 of each)
-### Card with fewer than 2 reasons (1,946)
-- hand right, budget under-500, used new-only, level not-sure, play regularly, miss not-sure, flight normal, priority ["not-sure"], goal score-now  →  Also close: Wilson Staff Model XB (1)
-- hand right, budget under-500, used new-only, level not-sure, play regularly, miss not-sure, flight normal, priority ["not-sure"], goal not-sure  →  Also close: Wilson Staff Model XB (1)
-- hand right, budget under-500, used new-only, level not-sure, play regularly, miss not-sure, flight not-sure, priority ["not-sure"], goal score-now  →  Also close: Wilson Staff Model XB (1)
+### Card with fewer than 2 reasons (1,208)
+- hand right, budget not-sure, used new-only, level 6-14, play few-times, miss fat, flight normal, priority ["not-sure"], goal score-now  →  Also great: Srixon ZXi7 (1)
+- hand right, budget not-sure, used new-only, level 6-14, play few-times, miss fat, flight normal, priority ["not-sure"], goal not-sure  →  Also great: Srixon ZXi7 (1)
+- hand right, budget not-sure, used new-only, level 6-14, play few-times, miss fat, flight not-sure, priority ["not-sure"], goal score-now  →  Also great: Srixon ZXi7 (1)
 
-### Best value not a suitable type (145,244)
-- hand right, budget 500-1000, used new-only, level 6-14, play few-times, miss fat, flight too-low, priority ["accuracy"], goal score-now  →  Decathlon Inesis 500 (game improvement)
-- hand right, budget 500-1000, used new-only, level 6-14, play few-times, miss fat, flight too-low, priority ["accuracy"], goal long-term  →  Decathlon Inesis 500 (game improvement)
-- hand right, budget 500-1000, used new-only, level 6-14, play few-times, miss fat, flight too-low, priority ["accuracy"], goal not-sure  →  Decathlon Inesis 500 (game improvement)
-
-Cards with fewer than 2 reasons, by card: Best match 72, Best value 540, Also great 1,334. By iron (top 10): Titleist T250 368, Srixon ZXi7 354, TaylorMade P7CB (2024) 284, PING i240 232, Wilson Staff Model XB 172, Titleist T150 124, PING i540 96, Callaway Quantum Max OS 84, Decathlon Inesis 500 72, PING Blueprint T 32
+Cards with fewer than 2 reasons, by card: Best match 72, Best value 204, Close second 76, Also great 856. By iron (top 10): PING i240 338, Srixon ZXi7 278, Wilson Staff Model XB 132, Takomo 201 MKII 80, Decathlon Inesis 500 72, Decathlon Inesis 900 Combo 72, Titleist T150 72, Titleist T250 64, TaylorMade P7MB 36, Cobra King / 3DP X 36
 
 
 
@@ -66,50 +62,50 @@ Share of all 6,104,160 results.
 
 "Named in Also worth a look" = share of results where the iron is named in that line on one of the 3 cards (not a top 3 place).
 
-| Iron | Type | Any card | Best match | Best value | Also great | Named in Also worth a look |
-|---|---|---|---|---|---|---|
-| Decathlon Inesis 500 | game improvement | 65.9% | 26.7% | 36.4% | 2.7% | 0.0% |
-| Callaway Quantum Max OS | game improvement | 35.7% | 18.3% | 0.3% | 17.1% | 9.8% |
-| Decathlon Inesis 900 Combo | game improvement | 33.6% | 0.0% | 25.3% | 8.3% | 32.3% |
-| Srixon ZXiR | game improvement | 28.7% | 7.2% | 0.5% | 21.0% | 17.0% |
-| Srixon ZXi7 | players' cavity | 18.4% | 8.2% | 0.0% | 10.1% | 6.7% |
-| Wilson DYNAPWR Forged 2026 | players' distance | 15.1% | 9.3% | 3.3% | 2.5% | 0.1% |
-| Mizuno JPX925 Hot Metal Pro | players' distance | 14.5% | 0.0% | 14.2% | 0.3% | 5.5% |
-| Wilson Staff Model XB | players' cavity | 14.0% | 3.2% | 5.9% | 4.9% | 0.0% |
-| TaylorMade P7CB (2024) | players' cavity | 11.5% | 0.0% | 11.4% | 0.1% | 10.3% |
-| TaylorMade Qi Max | game improvement | 11.3% | 0.0% | 0.0% | 11.3% | 59.1% |
-| Titleist T350 | game improvement | 8.9% | 6.9% | 0.0% | 2.0% | 1.5% |
-| PING i240 | players' cavity | 8.5% | 2.6% | 0.0% | 5.9% | 23.6% |
-| Titleist T150 | players' cavity | 8.0% | 5.6% | 0.0% | 2.4% | 14.3% |
-| Srixon ZXi5 | players' distance | 7.6% | 3.0% | 0.0% | 4.5% | 20.5% |
-| Mizuno Pro M-15 | players' distance | 4.6% | 2.7% | 0.0% | 2.0% | 0.0% |
-| Callaway Apex MB | blade | 3.3% | 2.3% | 0.4% | 0.7% | 0.0% |
-| Callaway TI Fusion 250 | game improvement | 2.4% | 1.9% | 0.0% | 0.5% | 2.8% |
-| PING Blueprint T | blade | 2.4% | 0.0% | 2.3% | 0.1% | 0.9% |
-| Titleist T250 | players' distance | 1.8% | 1.1% | 0.0% | 0.7% | 7.8% |
-| PING i540 | players' distance | 1.6% | 0.4% | 0.0% | 1.2% | 13.1% |
-| TaylorMade P7MB | blade | 1.3% | 0.4% | 0.0% | 0.9% | 0.0% |
-| Callaway Apex Ai200 | players' distance | 0.8% | 0.2% | 0.0% | 0.7% | 16.2% |
-| Takomo 201 MKII | players' distance | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Callaway Apex Ai150 | players' cavity | 0.0% | 0.0% | 0.0% | 0.0% | 2.9% |
-| Takomo 101 MKII | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 99.5% |
-| Callaway Quantum Max | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Ping G440 | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Cobra King / 3DP X | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| TaylorMade P790 (2025) | players' distance | 0.0% | 0.0% | 0.0% | 0.0% | 0.1% |
-| Mizuno JPX925 Forged | players' distance | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Mizuno Pro M-13 | players' cavity | 0.0% | 0.0% | 0.0% | 0.0% | 4.4% |
-| Titleist T100 | players' cavity | 0.0% | 0.0% | 0.0% | 0.0% | 16.5% |
-| Mizuno Pro 245 | players' cavity | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| PING G740 | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 8.9% |
-| Cobra KING MAX | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Mizuno JPX925 Hot Metal | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 27.7% |
-| Srixon ZXi4 | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.1% |
-| TaylorMade P770 | players' distance | 0.0% | 0.0% | 0.0% | 0.0% | 12.0% |
-| Mizuno JPX925 Hot Metal HL | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Srixon ZXiR HL | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 15.1% |
+| Iron | Type | Any card | Best match | Best value | Close second | Also great | Named in Also worth a look |
+|---|---|---|---|---|---|---|---|
+| Decathlon Inesis 500 | game improvement | 58.2% | 12.8% | 32.1% | 9.6% | 3.7% | 0.0% |
+| Takomo 201 MKII | players' distance | 54.5% | 20.3% | 24.1% | 0.2% | 9.9% | 0.0% |
+| Decathlon Inesis 900 Combo | game improvement | 30.4% | 0.0% | 0.0% | 12.7% | 17.7% | 33.2% |
+| Callaway Quantum Max OS | game improvement | 29.5% | 13.4% | 0.0% | 3.9% | 12.2% | 12.2% |
+| Srixon ZXiR | game improvement | 21.8% | 5.6% | 0.0% | 0.3% | 15.9% | 20.5% |
+| Srixon ZXi7 | players' cavity | 17.0% | 7.7% | 0.0% | 0.4% | 8.9% | 5.7% |
+| Wilson DYNAPWR Forged 2026 | players' distance | 14.3% | 8.4% | 0.1% | 1.3% | 4.5% | 0.3% |
+| Wilson Staff Model XB | players' cavity | 10.5% | 3.1% | 5.3% | 0.8% | 1.3% | 0.0% |
+| Cobra King / 3DP X | game improvement | 9.9% | 4.4% | 0.0% | 0.6% | 4.8% | 14.8% |
+| PING i240 | players' cavity | 8.2% | 2.4% | 0.0% | 0.5% | 5.3% | 18.3% |
+| Titleist T350 | game improvement | 8.0% | 6.8% | 0.0% | 0.0% | 1.1% | 0.9% |
+| Srixon ZXi5 | players' distance | 7.5% | 1.4% | 0.0% | 3.1% | 3.0% | 12.2% |
+| Titleist T150 | players' cavity | 6.8% | 5.0% | 0.0% | 0.0% | 1.7% | 9.7% |
+| Mizuno Pro M-15 | players' distance | 3.9% | 2.6% | 0.0% | 0.0% | 1.4% | 0.0% |
+| Cobra KING MAX | game improvement | 3.6% | 0.6% | 0.0% | 0.0% | 3.0% | 29.9% |
+| TaylorMade P7CB (2024) | players' cavity | 3.4% | 0.0% | 3.0% | 0.0% | 0.4% | 22.4% |
+| Callaway Apex MB | blade | 2.8% | 1.7% | 0.0% | 0.2% | 0.8% | 1.2% |
+| TaylorMade P7MB | blade | 2.4% | 0.9% | 0.6% | 0.0% | 0.8% | 0.0% |
+| Mizuno JPX925 Hot Metal Pro | players' distance | 1.9% | 0.0% | 0.0% | 0.5% | 1.4% | 14.9% |
+| Callaway TI Fusion 250 | game improvement | 1.5% | 1.3% | 0.0% | 0.0% | 0.2% | 2.7% |
+| Titleist T250 | players' distance | 1.3% | 1.1% | 0.0% | 0.0% | 0.2% | 6.0% |
+| PING i540 | players' distance | 1.1% | 0.3% | 0.0% | 0.1% | 0.7% | 9.0% |
+| PING Blueprint T | blade | 1.0% | 0.0% | 0.0% | 0.3% | 0.7% | 3.8% |
+| Callaway Apex Ai200 | players' distance | 0.6% | 0.2% | 0.0% | 0.0% | 0.4% | 5.6% |
+| TaylorMade Qi Max | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 33.2% |
+| Callaway Apex Ai150 | players' cavity | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 2.2% |
+| Takomo 101 MKII | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 88.6% |
+| Callaway Quantum Max | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Ping G440 | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| TaylorMade P790 (2025) | players' distance | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Mizuno JPX925 Forged | players' distance | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Mizuno Pro M-13 | players' cavity | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 2.5% |
+| Titleist T100 | players' cavity | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 4.8% |
+| Mizuno Pro 245 | players' cavity | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| PING G740 | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 8.0% |
+| Mizuno JPX925 Hot Metal | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 16.3% |
+| Srixon ZXi4 | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| TaylorMade P770 | players' distance | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 4.3% |
+| Mizuno JPX925 Hot Metal HL | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Srixon ZXiR HL | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 9.1% |
 
-**Never in a top 3 and never in an "Also worth a look" line:** Ping G440, Cobra King / 3DP X, Mizuno JPX925 Forged, Mizuno Pro 245, Cobra KING MAX, Mizuno JPX925 Hot Metal HL
+**Never in a top 3 and never in an "Also worth a look" line:** Ping G440, TaylorMade P790 (2025), Mizuno Pro 245, Mizuno JPX925 Hot Metal HL
 
 ### Why these never appear
 Ratings shown as forgiveness / distance / accuracy / launch / feel.
@@ -117,13 +113,11 @@ Ratings shown as forgiveness / distance / accuracy / launch / feel.
 | Iron | Type | Price | Ratings | Why |
 |---|---|---|---|---|
 | Ping G440 | game improvement | CHF 1,170 | 4.5 / 4.4 / 1.7 / 5 / 2 | Always beaten by Takomo 101 MKII, Srixon ZXiR, TaylorMade Qi Max: as good or better on every rating, same price or cheaper. |
-| Cobra King / 3DP X | game improvement | Price to check | 5 / 4.8 / 1.5 / 5 / 2 | Always beaten by Srixon ZXiR, Titleist T350: as good or better on every rating, same price or cheaper. |
-| Mizuno JPX925 Forged | players' distance | Price to check | 3.5 / 4.4 / 2 / 4 / 3 | Always beaten by Mizuno Pro M-15, Titleist T250: as good or better on every rating, same price or cheaper. |
+| TaylorMade P790 (2025) | players' distance | CHF 1,290 | 3.3 / 3.8 / 2.4 / 4 / 3 | Always beaten by Wilson DYNAPWR Forged 2026, Mizuno JPX925 Hot Metal Pro: as good or better on every rating, same price or cheaper. |
 | Mizuno Pro 245 | players' cavity | CHF 1,770 | 3.1 / 1.8 / 4 / 3 / 4 | Always beaten by TaylorMade P7CB (2024), Titleist T150: as good or better on every rating, same price or cheaper. |
-| Cobra KING MAX | game improvement | Price to check | 5 / 4.4 / 1.1 / 5 / 2 | Always beaten by Takomo 101 MKII, Srixon ZXiR, Titleist T350: as good or better on every rating, same price or cheaper. |
 | Mizuno JPX925 Hot Metal HL | game improvement | CHF 1,134 | 4.9 / 4 / 1.7 / 5 / 2 | Always beaten by Takomo 101 MKII, Srixon ZXiR, TaylorMade Qi Max: as good or better on every rating, same price or cheaper. |
 
-**In an "Also worth a look" line but never in a top 3:** Takomo 101 MKII, Callaway Quantum Max, TaylorMade P790 (2025), Mizuno Pro M-13, Titleist T100, PING G740, Mizuno JPX925 Hot Metal, Srixon ZXi4, TaylorMade P770, Srixon ZXiR HL
+**In an "Also worth a look" line but never in a top 3:** Takomo 101 MKII, Callaway Quantum Max, Mizuno JPX925 Forged, Mizuno Pro M-13, Titleist T100, PING G740, Mizuno JPX925 Hot Metal, Srixon ZXi4, TaylorMade P770, Srixon ZXiR HL
 
 ## Question 10 tips (base answers: right, no limit, 15–24, fat, distance)
 | Measurements | Flex tip | Lie check tip |
@@ -147,20 +141,20 @@ Neutral answers used where the profile says nothing (chosen by Claude): right-ha
 ### 1. Beginner on a budget
 - Answers used: level Beginner, budget Under CHF 500, plays a few times a year. Everything else: neutral answers (see below).
 - Expected (product-plan section 7): Budget GI (Takomo 101, Cobra Air-X) or used GI + coaching tip
-- Result: **game improvement**. "No match" message: "Nothing matched every answer, so here are the 3 closest irons. They're up to CHF 520 over your budget, and a good used set could bring the price down."
+- Result: **game improvement**. "No match" message: "Nothing matched every answer, so here are the 3 closest irons. They're up to CHF 219.90 over your budget, and a good used set could bring the price down."
 
 | Card | Iron | Type | Price | Match (score) | Reasons | Limitation |
 |---|---|---|---|---|---|---|
 | Closest match | Decathlon Inesis 500 | game improvement | CHF 560 (CHF 60 over your budget.) | Great match (4.37) | 3 | No MyGolfSpy test score for this one yet. |
-| Closest value | Decathlon Inesis 900 Combo | game improvement | CHF 719.90 (CHF 219.90 over your budget.) | Great match (4.37) | 2 | No MyGolfSpy test score for this one yet. |
-| Also close | TaylorMade Qi Max | game improvement | CHF 1,020 (CHF 520 over your budget.) | Great match (4.21) | 2 | Prices change; we checked this one on 29 Nov 2026. |
+| Also close | Decathlon Inesis 900 Combo | game improvement | CHF 719.90 (CHF 219.90 over your budget.) | Great match (4.37) | 2 | No MyGolfSpy test score for this one yet. |
+| Also close | Takomo 201 MKII | players' distance | approx. CHF 545 (CHF 45 over your budget.) | Good match (3.42) | 2 | You can't try this one in a shop, so we recommend checking your lie and length somewhere first. |
 
 Reasons shown:
 - Decathlon Inesis 500: "Golf Monthly suggests this type of iron for golfers at your level." / "You're early in your golf journey, so forgiveness and an easy launch will help you most." / "You told us value matters, and this is one of the best-value irons on our list."
 - Decathlon Inesis 900 Combo: "You're early in your golf journey, so forgiveness and an easy launch will help you most." / "You told us value matters, and this is one of the best-value irons on our list."
-- TaylorMade Qi Max: "You're early in your golf journey, so forgiveness and an easy launch will help you most." / "It comes in your hand and is one of the closest options to your budget."
+- Takomo 201 MKII: "You're early in your golf journey, so forgiveness and an easy launch will help you most." / "You told us value matters, and this is one of the best-value irons on our list."
 
-Also worth a look: Decathlon Inesis 500: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; Decathlon Inesis 900 Combo: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; TaylorMade Qi Max: –
+Also worth a look: Decathlon Inesis 500: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; Decathlon Inesis 900 Combo: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; Takomo 201 MKII: –
 
 Tips: "A good set that's 2–4 years old loses extremely little, and …", "You weren't sure about used irons, your usual miss, what mat…", "There are more options in the US, for example, Haywood.…"
 
@@ -172,15 +166,15 @@ Tips: "A good set that's 2–4 years old loses extremely little, and …", "You 
 | Card | Iron | Type | Price | Match (score) | Reasons | Limitation |
 |---|---|---|---|---|---|---|
 | Best match | Wilson DYNAPWR Forged 2026 | players' distance | approx. CHF 1,176 | Great match (4.29) | 3 | This price is approx. (converted from US$), so check the Swiss price before you buy. |
-| Best value | Mizuno JPX925 Hot Metal Pro | players' distance | CHF 1,254 | Great match (4.10) | 2 | No MyGolfSpy test score for this one yet. |
+| Best value | Takomo 201 MKII | players' distance | approx. CHF 545 | Great match (3.86) | 3 | You can't try this one in a shop, so we recommend checking your lie and length somewhere first. |
 | Also great | Callaway Apex Ai200 | players' distance | CHF 1,368 | Great match (4.24) | 2 | Prices change; we checked this one on 29 Nov 2026. |
 
 Reasons shown:
-- Wilson DYNAPWR Forged 2026: "Golf Monthly suggests this type of iron for golfers at your level." / "You picked distance, and this iron scored 8.8/10 for distance in MyGolfSpy's 2026 test." / "At your level, lots of golfers move to a more compact iron that's still forgiving."
-- Mizuno JPX925 Hot Metal Pro: "At your level, lots of golfers move to a more compact iron that's still forgiving." / "You put distance first, so it counted most in your result."
-- Callaway Apex Ai200: "You picked distance, and this iron scored 9.5/10 for distance in MyGolfSpy's 2025 test." / "You put distance first, so it counted most in your result."
+- Wilson DYNAPWR Forged 2026: "Golf Monthly suggests this type of iron for golfers at your level." / "You picked distance, and this iron scored 8.8/10 for distance in MyGolfSpy's 2026 players' distance test." / "At your level, lots of golfers move to a more compact iron that's still forgiving."
+- Takomo 201 MKII: "You picked distance, and this iron scored 8.0/10 for distance in MyGolfSpy's 2026 players' distance test." / "At your level, lots of golfers move to a more compact iron that's still forgiving." / "You put distance first, so it counted most in your result."
+- Callaway Apex Ai200: "You picked distance, and this iron scored 9.5/10 for distance in MyGolfSpy's 2025 players' distance test." / "You put distance first, so it counted most in your result."
 
-Also worth a look: Wilson DYNAPWR Forged 2026: "Also worth a look: PING i540 and Srixon ZXi5 (same type, similar price)."; Mizuno JPX925 Hot Metal Pro: "Also worth a look: PING i540 and Srixon ZXi5 (same type, similar price)."; Callaway Apex Ai200: "Also worth a look: PING i540 and Srixon ZXi5 (same type, similar price)."
+Also worth a look: Wilson DYNAPWR Forged 2026: "Also worth a look: PING i540 and Srixon ZXi5 (same type, similar price)."; Takomo 201 MKII: –; Callaway Apex Ai200: "Also worth a look: PING i540 and Srixon ZXi5 (same type, similar price)."
 
 Tips: "You weren't sure about used irons, your usual miss and your …", "There are more options in the US, for example, Haywood.…"
 
@@ -196,9 +190,9 @@ Tips: "You weren't sure about used irons, your usual miss and your …", "There 
 | Also great | Titleist T150 | players' cavity | CHF 1,560 | Great match (3.94) | 3 | Prices change; we checked this one on 29 Nov 2026. |
 
 Reasons shown:
-- Srixon ZXi7: "Golf Monthly suggests this type of iron for golfers at your level." / "You picked accuracy, and this iron scored 8.9/10 for accuracy in MyGolfSpy's 2026 test." / "You strike it consistently, so a more compact iron can give you extra control."
-- Wilson Staff Model XB: "You picked accuracy, and this iron scored 9.5/10 for accuracy in MyGolfSpy's 2026 test." / "You strike it consistently, so a more compact iron can give you extra control." / "You put control and accuracy first, so it counted most in your result."
-- Titleist T150: "You picked accuracy, and this iron scored 8.6/10 for accuracy in MyGolfSpy's 2026 test." / "You strike it consistently, so a more compact iron can give you extra control." / "You put control and accuracy first, so it counted most in your result."
+- Srixon ZXi7: "Golf Monthly suggests this type of iron for golfers at your level." / "You picked accuracy, and this iron scored 8.9/10 for accuracy in MyGolfSpy's 2026 players' iron test." / "You strike it consistently, so a more compact iron can give you extra control."
+- Wilson Staff Model XB: "You picked accuracy, and this iron scored 9.5/10 for accuracy in MyGolfSpy's 2026 players' iron test." / "You strike it consistently, so a more compact iron can give you extra control." / "You put control and accuracy first, so it counted most in your result."
+- Titleist T150: "You picked accuracy, and this iron scored 8.6/10 for accuracy in MyGolfSpy's 2026 players' iron test." / "You strike it consistently, so a more compact iron can give you extra control." / "You put control and accuracy first, so it counted most in your result."
 
 Also worth a look: Srixon ZXi7: "Also worth a look: PING i240 and TaylorMade P7CB (2024) (same type, similar price)."; Wilson Staff Model XB: –; Titleist T150: "Also worth a look: PING i240 and TaylorMade P7CB (2024) (same type, similar price)."
 
@@ -207,20 +201,20 @@ Tips: "You weren't sure about used irons, your usual miss and your …", "There 
 ### 4. Left-handed, under CHF 500
 - Answers used: hand Left, budget Under CHF 500, level Not sure. Everything else: neutral answers (see below).
 - Expected (product-plan section 7): Few options; used GI or relaxed budget, clearly explained
-- Result: **game improvement**. "No match" message: "Nothing matched every answer, so here are the 3 closest irons. They're up to CHF 520 over your budget, and a good used set could bring the price down."
+- Result: **game improvement**. "No match" message: "Nothing matched every answer, so here are the 3 closest irons. They're up to CHF 219.90 over your budget, and a good used set could bring the price down."
 
 | Card | Iron | Type | Price | Match (score) | Reasons | Limitation |
 |---|---|---|---|---|---|---|
 | Closest match | Decathlon Inesis 500 | game improvement | CHF 560 (CHF 60 over your budget.) | Great match (3.70) | 2 | No MyGolfSpy test score for this one yet. |
-| Closest value | Decathlon Inesis 900 Combo | game improvement | CHF 719.90 (CHF 219.90 over your budget.) | Great match (3.70) | 2 | No MyGolfSpy test score for this one yet. |
-| Also close | TaylorMade Qi Max | game improvement | CHF 1,020 (CHF 520 over your budget.) | Great match (3.72) | 2 | Prices change; we checked this one on 29 Nov 2026. |
+| Also close | Decathlon Inesis 900 Combo | game improvement | CHF 719.90 (CHF 219.90 over your budget.) | Great match (3.70) | 2 | No MyGolfSpy test score for this one yet. |
+| Also close | Takomo 201 MKII | players' distance | approx. CHF 545 (CHF 45 over your budget.) | Good match (3.54) | 2 | You can't try this one in a shop, so we recommend checking your lie and length somewhere first. |
 
 Reasons shown:
 - Decathlon Inesis 500: "It comes in your hand and is one of the closest options to your budget." / "It comes in your hand and is one of the most forgiving on our list."
 - Decathlon Inesis 900 Combo: "It comes in your hand and is one of the closest options to your budget." / "It comes in your hand and is one of the most forgiving on our list."
-- TaylorMade Qi Max: "It comes in your hand and is one of the closest options to your budget." / "It comes in your hand and is one of the most forgiving on our list."
+- Takomo 201 MKII: "It comes in your hand and is one of the closest options to your budget." / "It comes in your hand and is one of the most forgiving on our list."
 
-Also worth a look: Decathlon Inesis 500: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; Decathlon Inesis 900 Combo: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; TaylorMade Qi Max: –
+Also worth a look: Decathlon Inesis 500: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; Decathlon Inesis 900 Combo: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; Takomo 201 MKII: –
 
 Tips: "A good set that's 2–4 years old loses extremely little, and …", "You weren't sure about used irons, your level, your usual mi…", "There are more options in the US, for example, Haywood.…"
 
@@ -231,16 +225,16 @@ Tips: "A good set that's 2–4 years old loses extremely little, and …", "You 
 
 | Card | Iron | Type | Price | Match (score) | Reasons | Limitation |
 |---|---|---|---|---|---|---|
-| Closest match | Decathlon Inesis 500 | game improvement | CHF 560 (CHF 60 over your budget.) | Worth a look (2.32) | 2 | No MyGolfSpy test score for this one yet. |
-| Closest value | Decathlon Inesis 900 Combo | game improvement | CHF 719.90 (CHF 219.90 over your budget.) | Worth a look (2.32) | 2 | No MyGolfSpy test score for this one yet. |
+| Closest match | Takomo 201 MKII | players' distance | approx. CHF 545 (CHF 45 over your budget.) | Worth a look (3.16) | 2 | You can't try this one in a shop, so we recommend checking your lie and length somewhere first. |
+| Also close | Srixon ZXi5 | players' distance | CHF 1,302 (CHF 802 over your budget.) | Worth a look (3.19) | 2 | Prices change; we checked this one on 29 Nov 2026. |
 | Also close | Srixon ZXi7 | players' cavity | CHF 1,302 (CHF 802 over your budget.) | Great match (4.17) | 3 | Prices change; we checked this one on 29 Nov 2026. |
 
 Reasons shown:
-- Decathlon Inesis 500: "You put feel first, so it counted most in your result." / "It comes in your hand and is one of the closest options to your budget."
-- Decathlon Inesis 900 Combo: "You put feel first, so it counted most in your result." / "It comes in your hand and is one of the closest options to your budget."
-- Srixon ZXi7: "You picked feel, and many golfers prefer the solid feel of compact, forged-style heads like this one." / "You strike it consistently, so a more compact iron can give you extra control." / "You picked accuracy, and this iron scored 8.9/10 for accuracy in MyGolfSpy's 2026 test."
+- Takomo 201 MKII: "You picked accuracy, and this iron scored 8.8/10 for accuracy in MyGolfSpy's 2026 players' distance test." / "You put feel first, so it counted most in your result."
+- Srixon ZXi5: "You picked accuracy, and this iron scored 8.8/10 for accuracy in MyGolfSpy's 2025 players' distance test." / "You put feel first, so it counted most in your result."
+- Srixon ZXi7: "You picked feel, and many golfers prefer the solid feel of compact, forged-style heads like this one." / "You strike it consistently, so a more compact iron can give you extra control." / "You picked accuracy, and this iron scored 8.9/10 for accuracy in MyGolfSpy's 2026 players' iron test."
 
-Also worth a look: Decathlon Inesis 500: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; Decathlon Inesis 900 Combo: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; Srixon ZXi7: "Also worth a look: PING i240 and TaylorMade P7CB (2024) (same type, similar price)."
+Also worth a look: Takomo 201 MKII: –; Srixon ZXi5: "Also worth a look: Mizuno JPX925 Hot Metal Pro (same type, similar price)."; Srixon ZXi7: "Also worth a look: PING i240 and TaylorMade P7CB (2024) (same type, similar price)."
 
 Tips: "A good set that's 2–4 years old loses extremely little, and …", "You weren't sure about your usual miss and your goal, so the…", "There are more options in the US, for example, Haywood.…"
 

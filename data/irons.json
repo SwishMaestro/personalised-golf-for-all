@@ -7,9 +7,10 @@
     "type": "game improvement",
     "subtype": "budget",
     "priceCHF": 486,
-    "setSize": null,
+    "setSize": 7,
     "offerFromCHF": null,
     "priceApprox": true,
+    "priceCurrency": "US$",
     "priceChecked": "approx. (US$ × 0.84, MyGolfSpy)",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -22,6 +23,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "game-improvement",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 5,
@@ -31,7 +33,8 @@
       "feel": 2,
       "value": 5
     },
-    "productUrl": "https://takomogolf.com/products/iron-101-mkii",
+    "brandUrl": "https://takomogolf.com/products/iron-101-mkii",
+    "priceSourceUrl": "https://takomogolf.com/products/iron-101-mkii",
     "photo": "images/irons/takomo-101-mkii.webp",
     "photoCredit": "Image: Takomo"
   },
@@ -46,6 +49,7 @@
     "setSize": 6,
     "offerFromCHF": 840,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -58,6 +62,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "game-improvement",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 5,
@@ -67,7 +72,8 @@
       "feel": 2,
       "value": 3
     },
-    "productUrl": "https://www.dormy.com/en/brands/srixon/zxir-01026326",
+    "brandUrl": "https://eu.dunlopsports.com/srixon/clubs/irons/zxir-irons/zxir-irons/MZXIRIRN.html",
+    "priceSourceUrl": null,
     "photo": "images/irons/srixon-zxir.webp",
     "photoCredit": "Image: Srixon (via golfimport.ch)"
   },
@@ -82,6 +88,7 @@
     "setSize": 6,
     "offerFromCHF": 893,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -94,6 +101,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "game-improvement",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 4.1,
@@ -103,7 +111,8 @@
       "feel": 2,
       "value": 3
     },
-    "productUrl": "https://eu.callawaygolf.com/de/golf-clubs/iron-sets/irons-2026-quantum-max.html",
+    "brandUrl": "https://eu.callawaygolf.com/en-gb/golf-clubs/iron-sets/irons-2026-quantum-max.html",
+    "priceSourceUrl": null,
     "photo": "images/irons/callaway-quantum-max.webp",
     "photoCredit": "Image: Callaway (via golfimport.ch)"
   },
@@ -118,6 +127,7 @@
     "setSize": null,
     "offerFromCHF": null,
     "priceApprox": true,
+    "priceCurrency": "US$",
     "priceChecked": "approx. (US$ × 0.84, MyGolfSpy)",
     "priceUnknown": false,
     "leftHanded": "unknown",
@@ -130,6 +140,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "game-improvement",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 4.9,
@@ -139,7 +150,8 @@
       "feel": 2,
       "value": 1
     },
-    "productUrl": null,
+    "brandUrl": "https://eu.callawaygolf.com/en-gb/golf-clubs/iron-sets/irons-2025-apex-ti-fusion-250.html",
+    "priceSourceUrl": null,
     "photo": "images/irons/callaway-ti-fusion-250.webp",
     "photoCredit": "Image: Callaway (via golfonline.co.uk)"
   },
@@ -154,6 +166,7 @@
     "setSize": 6,
     "offerFromCHF": 816,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -166,6 +179,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "game-improvement",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 4.9,
@@ -175,7 +189,8 @@
       "feel": 2,
       "value": 3
     },
-    "productUrl": null,
+    "brandUrl": "https://www.taylormadegolf.eu/Qi-Max-Irons/DW-TC675.html?lang=en_GB",
+    "priceSourceUrl": null,
     "photo": "images/irons/taylormade-qi-max.webp",
     "photoCredit": "Image: TaylorMade (via golfimport.ch)"
   },
@@ -190,6 +205,7 @@
     "setSize": 6,
     "offerFromCHF": 1248,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -202,6 +218,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "game-improvement",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 5,
@@ -211,7 +228,8 @@
       "feel": 2,
       "value": 2
     },
-    "productUrl": "https://www.titleist.com/product/t350/563C.html",
+    "brandUrl": "https://www.titleist.com/product/t350/563C.html",
+    "priceSourceUrl": null,
     "photo": "images/irons/titleist-t350.webp",
     "photoCredit": "Image: Titleist (via golfimport.ch)"
   },
@@ -226,6 +244,7 @@
     "setSize": 6,
     "offerFromCHF": 936,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -238,6 +257,7 @@
       "year": 2025,
       "uncertain": false
     },
+    "mgsTest": "game-improvement",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 4.5,
@@ -247,7 +267,8 @@
       "feel": 2,
       "value": 3
     },
-    "productUrl": null,
+    "brandUrl": "https://eu.ping.com/en-gb/golf-clubs/irons/g440-iron",
+    "priceSourceUrl": null,
     "photo": "images/irons/ping-g440.webp",
     "photoCredit": "Image: PING (via golfimport.ch)"
   },
@@ -258,12 +279,13 @@
     "model": "King / 3DP X",
     "type": "game improvement",
     "subtype": null,
-    "priceCHF": null,
-    "setSize": null,
+    "priceCHF": 929,
+    "setSize": 6,
     "offerFromCHF": null,
-    "priceApprox": false,
-    "priceChecked": null,
-    "priceUnknown": true,
+    "priceApprox": true,
+    "priceCurrency": "€",
+    "priceChecked": "approx. (€ × 0.93, 30 Nov 2026)",
+    "priceUnknown": false,
     "leftHanded": "unknown",
     "onlineOnly": false,
     "soldOut": false,
@@ -274,6 +296,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "game-improvement",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 5,
@@ -281,9 +304,10 @@
       "accuracy": 1.5,
       "launch": 5,
       "feel": 2,
-      "value": 3
+      "value": 4
     },
-    "productUrl": null,
+    "brandUrl": "https://www.cobragolf.com/products/king-irons",
+    "priceSourceUrl": null,
     "photo": "images/irons/cobra-king-3dp-x.webp",
     "photoCredit": "Image: Cobra"
   },
@@ -298,12 +322,14 @@
     "setSize": null,
     "offerFromCHF": null,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "Nov 2026 (decathlon.ch, recheck)",
     "priceUnknown": false,
     "leftHanded": "yes",
     "onlineOnly": false,
     "soldOut": false,
     "mgs": null,
+    "mgsTest": null,
     "noTestScore": true,
     "ratings": {
       "forgiveness": 4.8,
@@ -313,7 +339,8 @@
       "feel": 2,
       "value": 4
     },
-    "productUrl": "https://decathlon.ch/en/p/serie-de-fers-golf-gaucher-graphite-taille-2-vitesse-rapide-inesis-900-combo/_/R-p-343745",
+    "brandUrl": "https://decathlon.ch/en/p/serie-de-fers-golf-gaucher-graphite-taille-2-vitesse-rapide-inesis-900-combo/_/R-p-343745",
+    "priceSourceUrl": "https://decathlon.ch/en/p/serie-de-fers-golf-gaucher-graphite-taille-2-vitesse-rapide-inesis-900-combo/_/R-p-343745",
     "photo": "images/irons/decathlon-inesis-900-combo.webp",
     "photoCredit": "Image: Decathlon"
   },
@@ -324,13 +351,14 @@
     "model": "201 MKII",
     "type": "players' distance",
     "subtype": "budget",
-    "priceCHF": null,
-    "setSize": null,
+    "priceCHF": 545,
+    "setSize": 7,
     "offerFromCHF": null,
-    "priceApprox": false,
-    "priceChecked": null,
-    "priceUnknown": true,
-    "leftHanded": "unknown",
+    "priceApprox": true,
+    "priceCurrency": "US$",
+    "priceChecked": "approx. (US$ × 0.84, takomogolf.com, 30 Nov 2026)",
+    "priceUnknown": false,
+    "leftHanded": "yes",
     "onlineOnly": true,
     "soldOut": false,
     "mgs": {
@@ -340,6 +368,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "players' distance",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 4.7,
@@ -347,9 +376,10 @@
       "accuracy": 3,
       "launch": 4,
       "feel": 3,
-      "value": 3
+      "value": 4
     },
-    "productUrl": null,
+    "brandUrl": "https://takomogolf.com/products/iron-201-mkii",
+    "priceSourceUrl": null,
     "photo": "images/irons/takomo-201-mkii.webp",
     "photoCredit": "Image: Takomo"
   },
@@ -364,6 +394,7 @@
     "setSize": null,
     "offerFromCHF": null,
     "priceApprox": true,
+    "priceCurrency": "US$",
     "priceChecked": "approx. (US$ × 0.84, MyGolfSpy)",
     "priceUnknown": false,
     "leftHanded": "unknown",
@@ -376,6 +407,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "players' distance",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 5,
@@ -385,7 +417,8 @@
       "feel": 3,
       "value": 3
     },
-    "productUrl": null,
+    "brandUrl": "https://www.wilson.com/en-us/products/dynapwr-forged-steel-irons-wg1p0383",
+    "priceSourceUrl": null,
     "photo": "images/irons/wilson-dynapwr-forged-2026.webp",
     "photoCredit": "Image: Wilson"
   },
@@ -400,6 +433,7 @@
     "setSize": 6,
     "offerFromCHF": 1080,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -412,6 +446,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "players' distance",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 3,
@@ -421,7 +456,8 @@
       "feel": 3,
       "value": 3
     },
-    "productUrl": "https://www.golfimport.ch/en/product/ping-i540-irons-steel-custom",
+    "brandUrl": "https://eu.ping.com/en-gb/golf-clubs/irons/i540-iron",
+    "priceSourceUrl": "https://www.golfimport.ch/en/product/ping-i540-irons-steel-custom",
     "photo": "images/irons/ping-i540.webp",
     "photoCredit": "Image: PING (via golfimport.ch)"
   },
@@ -436,6 +472,7 @@
     "setSize": 6,
     "offerFromCHF": 1368,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "unknown",
@@ -448,6 +485,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "players' distance",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 4.3,
@@ -457,7 +495,8 @@
       "feel": 3,
       "value": 2
     },
-    "productUrl": null,
+    "brandUrl": "https://mizunogolf.com/uk/golf-clubs/mp-series/mizuno-pro-m15/",
+    "priceSourceUrl": null,
     "photo": "images/irons/mizuno-pro-m-15.webp",
     "photoCredit": "Image: Mizuno (via golfimport.ch)"
   },
@@ -472,6 +511,7 @@
     "setSize": 6,
     "offerFromCHF": 1248,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -484,6 +524,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "players' distance",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 3.9,
@@ -493,7 +534,8 @@
       "feel": 3,
       "value": 2
     },
-    "productUrl": "https://www.golfimport.ch/de/produkt/titleist-t250-irons-steel",
+    "brandUrl": "https://www.titleist.com/product/t250/561C.html",
+    "priceSourceUrl": "https://www.golfimport.ch/de/produkt/titleist-t250-irons-steel",
     "photo": "images/irons/titleist-t250.webp",
     "photoCredit": "Image: Titleist (via golfimport.ch)"
   },
@@ -508,6 +550,7 @@
     "setSize": 6,
     "offerFromCHF": 968,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "unknown",
@@ -520,6 +563,7 @@
       "year": 2025,
       "uncertain": false
     },
+    "mgsTest": "players' distance",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 3.3,
@@ -529,7 +573,8 @@
       "feel": 3,
       "value": 3
     },
-    "productUrl": "https://golfimport.ch/pi/en/30/176/517/TaylorMade-P790-Irons-Steel2.html",
+    "brandUrl": "https://www.taylormadegolf.eu/P%E2%88%99790-Irons/DW-TC635.html?lang=en_GB",
+    "priceSourceUrl": "https://golfimport.ch/pi/en/30/176/517/TaylorMade-P790-Irons-Steel2.html",
     "photo": "images/irons/taylormade-p790-2025.webp",
     "photoCredit": "Image: TaylorMade (via golfimport.ch)"
   },
@@ -544,6 +589,7 @@
     "setSize": 6,
     "offerFromCHF": 1042,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -556,6 +602,7 @@
       "year": 2025,
       "uncertain": false
     },
+    "mgsTest": "players' distance",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 4.5,
@@ -565,7 +612,8 @@
       "feel": 3,
       "value": 3
     },
-    "productUrl": "https://www.golfimport.ch/de/produkt/srixon-zxi5-irons-steel2",
+    "brandUrl": "https://eu.dunlopsports.com/srixon/clubs/irons/zxi5-irons-%282025%29/MZXI5IRN.html",
+    "priceSourceUrl": "https://www.golfimport.ch/de/produkt/srixon-zxi5-irons-steel2",
     "photo": "images/irons/srixon-zxi5.webp",
     "photoCredit": "Image: Srixon (via golfimport.ch)"
   },
@@ -576,12 +624,13 @@
     "model": "JPX925 Forged",
     "type": "players' distance",
     "subtype": null,
-    "priceCHF": null,
-    "setSize": null,
+    "priceCHF": 1283,
+    "setSize": 6,
     "offerFromCHF": null,
-    "priceApprox": false,
-    "priceChecked": null,
-    "priceUnknown": true,
+    "priceApprox": true,
+    "priceCurrency": "£",
+    "priceChecked": "approx. (£ × 1.07, dormy.com, 30 Nov 2026)",
+    "priceUnknown": false,
     "leftHanded": "unknown",
     "onlineOnly": false,
     "soldOut": false,
@@ -592,6 +641,7 @@
       "year": 2025,
       "uncertain": false
     },
+    "mgsTest": "players' distance",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 3.5,
@@ -601,7 +651,8 @@
       "feel": 3,
       "value": 3
     },
-    "productUrl": null,
+    "brandUrl": "https://emea.mizuno.com/eu/en-gb/jpx-925-forged/38106SNMR.html",
+    "priceSourceUrl": null,
     "photo": "images/irons/mizuno-jpx925-forged.webp",
     "photoCredit": "Image: Mizuno (via golfonline.co.uk)"
   },
@@ -616,6 +667,7 @@
     "setSize": 6,
     "offerFromCHF": 1368,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -628,6 +680,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "players' distance",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 3.8,
@@ -637,7 +690,8 @@
       "feel": 4,
       "value": 2
     },
-    "productUrl": "https://www.golfimport.ch/en/product/mizuno-pro-m-13-irons-steel",
+    "brandUrl": "https://mizunogolf.com/uk/golf-clubs/mp-series/mizuno-pro-m13/",
+    "priceSourceUrl": "https://www.golfimport.ch/en/product/mizuno-pro-m-13-irons-steel",
     "photo": "images/irons/mizuno-pro-m-13.webp",
     "photoCredit": "Image: Mizuno (via golfimport.ch)"
   },
@@ -652,6 +706,7 @@
     "setSize": 6,
     "offerFromCHF": 1248,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -664,6 +719,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "players' iron",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 3.6,
@@ -673,7 +729,8 @@
       "feel": 4,
       "value": 2
     },
-    "productUrl": "https://www.golfimport.ch/en/product/titleist-t100-irons-steel-custom",
+    "brandUrl": "https://www.titleist.com/product/t100/559C.html",
+    "priceSourceUrl": "https://www.golfimport.ch/en/product/titleist-t100-irons-steel-custom",
     "photo": "images/irons/titleist-t100.webp",
     "photoCredit": "Image: Titleist (via golfimport.ch)"
   },
@@ -688,12 +745,14 @@
     "setSize": 6,
     "offerFromCHF": 1032,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
     "onlineOnly": false,
     "soldOut": false,
     "mgs": null,
+    "mgsTest": null,
     "noTestScore": true,
     "ratings": {
       "forgiveness": 3.1,
@@ -703,7 +762,8 @@
       "feel": 4,
       "value": 3
     },
-    "productUrl": "https://golfimport.ch/pi/Golfschlaeger/Herren/Eisen-Sets/TaylorMade-P7CB-Irons-Steel-custom.html",
+    "brandUrl": "https://www.taylormadegolf.eu/P%E2%88%997CB-Irons/DW-TC566.html?lang=en_GB",
+    "priceSourceUrl": "https://golfimport.ch/pi/Golfschlaeger/Herren/Eisen-Sets/TaylorMade-P7CB-Irons-Steel-custom.html",
     "photo": "images/irons/taylormade-p7cb-2024.webp",
     "photoCredit": "Image: TaylorMade (via golfimport.ch)"
   },
@@ -718,12 +778,14 @@
     "setSize": 6,
     "offerFromCHF": 1062,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "unknown",
     "onlineOnly": false,
     "soldOut": false,
     "mgs": null,
+    "mgsTest": null,
     "noTestScore": true,
     "ratings": {
       "forgiveness": 3.1,
@@ -733,7 +795,8 @@
       "feel": 4,
       "value": 2
     },
-    "productUrl": "https://golfimport.ch/pi/en/30/176/517/Mizuno-MP-245-Irons-Steel.html",
+    "brandUrl": null,
+    "priceSourceUrl": "https://golfimport.ch/pi/en/30/176/517/Mizuno-MP-245-Irons-Steel.html",
     "photo": "images/irons/mizuno-pro-245.webp",
     "photoCredit": "Image: Mizuno (via golfimport.ch)"
   },
@@ -744,16 +807,18 @@
     "model": "P7MB",
     "type": "blade",
     "subtype": null,
-    "priceCHF": null,
-    "setSize": null,
+    "priceCHF": 1283,
+    "setSize": 7,
     "offerFromCHF": null,
-    "priceApprox": false,
-    "priceChecked": null,
-    "priceUnknown": true,
+    "priceApprox": true,
+    "priceCurrency": "£",
+    "priceChecked": "approx. (£ × 1.07, dormy.com, 30 Nov 2026)",
+    "priceUnknown": false,
     "leftHanded": "unknown",
     "onlineOnly": false,
     "soldOut": false,
     "mgs": null,
+    "mgsTest": null,
     "noTestScore": true,
     "ratings": {
       "forgiveness": 1,
@@ -763,7 +828,8 @@
       "feel": 5,
       "value": 3
     },
-    "productUrl": null,
+    "brandUrl": "https://www.taylormadegolf.eu/P%E2%88%997MB-Irons/DW-TA238.html?lang=en_GB",
+    "priceSourceUrl": null,
     "photo": "images/irons/taylormade-p7mb.webp",
     "photoCredit": "Image: TaylorMade"
   },
@@ -778,12 +844,14 @@
     "setSize": 6,
     "offerFromCHF": 1166,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
     "onlineOnly": false,
     "soldOut": false,
     "mgs": null,
+    "mgsTest": null,
     "noTestScore": true,
     "ratings": {
       "forgiveness": 1,
@@ -793,7 +861,8 @@
       "feel": 5,
       "value": 2
     },
-    "productUrl": "https://www.golfimport.ch/en/product/callaway-apex-mb-irons-custom",
+    "brandUrl": "https://www.callawaygolf.com/golf-clubs/irons/irons-2024-apex-mb-chrome.html",
+    "priceSourceUrl": "https://www.golfimport.ch/en/product/callaway-apex-mb-irons-custom",
     "photo": "images/irons/callaway-apex-mb.webp",
     "photoCredit": "Image: Callaway (via golfimport.ch)"
   },
@@ -808,12 +877,14 @@
     "setSize": null,
     "offerFromCHF": 450,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
     "onlineOnly": false,
     "soldOut": false,
     "mgs": null,
+    "mgsTest": null,
     "noTestScore": true,
     "ratings": {
       "forgiveness": 4.8,
@@ -823,7 +894,8 @@
       "feel": 2,
       "value": 4
     },
-    "productUrl": "https://www.decathlon.ch/fr/p/serie-fers-golf-droitier-vitesse-moyenne-regular-graphite-500/_/R-p-348027",
+    "brandUrl": "https://www.decathlon.ch/fr/p/serie-fers-golf-droitier-vitesse-moyenne-regular-graphite-500/_/R-p-348027",
+    "priceSourceUrl": "https://www.decathlon.ch/fr/p/serie-fers-golf-droitier-vitesse-moyenne-regular-graphite-500/_/R-p-348027",
     "photo": "images/irons/decathlon-inesis-500.webp",
     "photoCredit": "Image: Decathlon"
   },
@@ -838,6 +910,7 @@
     "setSize": 6,
     "offerFromCHF": 1008,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -850,6 +923,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "super game-improvement",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 4.3,
@@ -859,7 +933,8 @@
       "feel": 2,
       "value": 3
     },
-    "productUrl": "https://www.golfimport.ch/de/produkt/205833",
+    "brandUrl": "https://eu.ping.com/en-gb/golf-clubs/irons/g740-iron",
+    "priceSourceUrl": "https://www.golfimport.ch/de/produkt/205833",
     "photo": "images/irons/ping-g740.webp",
     "photoCredit": "Image: PING (via golfimport.ch)"
   },
@@ -874,6 +949,7 @@
     "setSize": 6,
     "offerFromCHF": 893,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -886,6 +962,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "super game-improvement",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 4.9,
@@ -895,7 +972,8 @@
       "feel": 2,
       "value": 3
     },
-    "productUrl": "https://www.golfimport.ch/en/product/callaway-quantum-max-os-irons-graphite-custom",
+    "brandUrl": "https://eu.callawaygolf.com/en-gb/golf-clubs/iron-sets/irons-2026-quantum-max-os.html",
+    "priceSourceUrl": "https://www.golfimport.ch/en/product/callaway-quantum-max-os-irons-graphite-custom",
     "photo": "images/irons/callaway-quantum-max-os.webp",
     "photoCredit": "Image: Callaway (via golfimport.ch)"
   },
@@ -906,13 +984,14 @@
     "model": "KING MAX",
     "type": "game improvement",
     "subtype": "super game improvement",
-    "priceCHF": null,
-    "setSize": null,
+    "priceCHF": 929,
+    "setSize": 6,
     "offerFromCHF": null,
-    "priceApprox": false,
-    "priceChecked": null,
-    "priceUnknown": true,
-    "leftHanded": "unknown",
+    "priceApprox": true,
+    "priceCurrency": "€",
+    "priceChecked": "approx. (€ × 0.93, golfshop.de, 30 Nov 2026)",
+    "priceUnknown": false,
+    "leftHanded": "yes",
     "onlineOnly": false,
     "soldOut": false,
     "mgs": {
@@ -922,6 +1001,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "super game-improvement",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 5,
@@ -929,9 +1009,10 @@
       "accuracy": 1.1,
       "launch": 5,
       "feel": 2,
-      "value": 3
+      "value": 4
     },
-    "productUrl": "https://golfhome.ch/cobra-king-irons-3d-print-2026/",
+    "brandUrl": "https://www.cobragolf.com/products/king-max-irons",
+    "priceSourceUrl": "https://golfshop.de/en/products/cobra-king26-max-eisensatz-eisen-5-pw-graphit-kbs-pgi-75-linkshander-regular-flex-eisen-5-pw-graphit-new",
     "photo": "images/irons/cobra-king-max.webp",
     "photoCredit": "Image: Cobra"
   },
@@ -946,6 +1027,7 @@
     "setSize": 6,
     "offerFromCHF": 907,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -958,6 +1040,7 @@
       "year": 2025,
       "uncertain": false
     },
+    "mgsTest": "game-improvement",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 4.9,
@@ -967,7 +1050,8 @@
       "feel": 2,
       "value": 3
     },
-    "productUrl": "https://www.golfimport.ch/en/product/mizuno-jpx-925-hot-metal-irons-steel-custom",
+    "brandUrl": "https://mizunogolf.com/uk/golf-clubs/jpx925-series/jpx925-hot-metals/",
+    "priceSourceUrl": "https://www.golfimport.ch/en/product/mizuno-jpx-925-hot-metal-irons-steel-custom",
     "photo": "images/irons/mizuno-jpx925-hot-metal.webp",
     "photoCredit": "Image: Mizuno (via golfimport.ch)"
   },
@@ -982,6 +1066,7 @@
     "setSize": null,
     "offerFromCHF": 900,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "unknown",
@@ -994,6 +1079,7 @@
       "year": 2025,
       "uncertain": false
     },
+    "mgsTest": "game-improvement",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 4.7,
@@ -1003,7 +1089,8 @@
       "feel": 2,
       "value": 3
     },
-    "productUrl": "https://www.golfimport.ch/ds/sr25+zxi",
+    "brandUrl": "https://eu.dunlopsports.com/srixon/clubs/irons/zxi4-irons/zxi4-irons-(2025)/MZXI4IRN.html",
+    "priceSourceUrl": "https://www.golfimport.ch/ds/sr25+zxi",
     "photo": "images/irons/srixon-zxi4.webp",
     "photoCredit": "Image: Srixon (via golfimport.ch)"
   },
@@ -1018,6 +1105,7 @@
     "setSize": 6,
     "offerFromCHF": 968,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "unknown",
@@ -1030,6 +1118,7 @@
       "year": 2025,
       "uncertain": true
     },
+    "mgsTest": "players' distance",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 4.7,
@@ -1039,7 +1128,8 @@
       "feel": 3,
       "value": 3
     },
-    "productUrl": "https://www.golfimport.ch/en/product/taylormade-p770-irons-steel1",
+    "brandUrl": "https://www.taylormadegolf.eu/P%E2%88%99770-Irons/DW-TC567.html?lang=en_GB",
+    "priceSourceUrl": "https://www.golfimport.ch/en/product/taylormade-p770-irons-steel1",
     "photo": "images/irons/taylormade-p770.webp",
     "photoCredit": "Image: TaylorMade (via golfimport.ch)"
   },
@@ -1054,6 +1144,7 @@
     "setSize": 6,
     "offerFromCHF": 1026,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "unknown",
@@ -1066,6 +1157,7 @@
       "year": 2025,
       "uncertain": false
     },
+    "mgsTest": "players' distance",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 3,
@@ -1075,7 +1167,8 @@
       "feel": 3,
       "value": 3
     },
-    "productUrl": "https://www.golfimport.ch/en/product/callaway-apex-ai-200-irons-steel",
+    "brandUrl": "https://eu.callawaygolf.com/en-gb/golf-clubs/iron-sets/irons-2024-apex-ai200.html",
+    "priceSourceUrl": "https://www.golfimport.ch/en/product/callaway-apex-ai-200-irons-steel",
     "photo": "images/irons/callaway-apex-ai200.webp",
     "photoCredit": "Image: Callaway (via golfimport.ch)"
   },
@@ -1090,6 +1183,7 @@
     "setSize": 6,
     "offerFromCHF": 1248,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -1102,6 +1196,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "players' iron",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 3.6,
@@ -1111,7 +1206,8 @@
       "feel": 4,
       "value": 2
     },
-    "productUrl": "https://www.golfimport.ch/de/produkt/titleist-t150-irons-steel",
+    "brandUrl": "https://www.titleist.com/product/t150/560C.html",
+    "priceSourceUrl": "https://www.golfimport.ch/de/produkt/titleist-t150-irons-steel",
     "photo": "images/irons/titleist-t150.webp",
     "photoCredit": "Image: Titleist (via golfimport.ch)"
   },
@@ -1126,6 +1222,7 @@
     "setSize": 6,
     "offerFromCHF": 1042,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -1138,6 +1235,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "players' iron",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 3,
@@ -1147,7 +1245,8 @@
       "feel": 4,
       "value": 3
     },
-    "productUrl": "https://www.golfimport.ch/de/produkt/srixon-zxi7-irons-steel-custom1",
+    "brandUrl": "https://eu.dunlopsports.com/srixon/clubs/irons/zxi7-irons-%282025%29/MZXI7IRN.html",
+    "priceSourceUrl": "https://www.golfimport.ch/de/produkt/srixon-zxi7-irons-steel-custom1",
     "photo": "images/irons/srixon-zxi7.webp",
     "photoCredit": "Image: Srixon (via golfimport.ch)"
   },
@@ -1162,6 +1261,7 @@
     "setSize": 6,
     "offerFromCHF": 1056,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -1174,6 +1274,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "players' iron",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 3.4,
@@ -1183,7 +1284,8 @@
       "feel": 4,
       "value": 3
     },
-    "productUrl": "https://www.golfimport.ch/pi/en/30/176/517/PING-i240-Irons-Steel-custom.html",
+    "brandUrl": "https://eu.ping.com/en-gb/golf-clubs/irons/i240-iron",
+    "priceSourceUrl": "https://www.golfimport.ch/pi/en/30/176/517/PING-i240-Irons-Steel-custom.html",
     "photo": "images/irons/ping-i240.webp",
     "photoCredit": "Image: PING (via golfimport.ch)"
   },
@@ -1198,6 +1300,7 @@
     "setSize": null,
     "offerFromCHF": null,
     "priceApprox": true,
+    "priceCurrency": "US$",
     "priceChecked": "approx. (US$ × 0.84, MyGolfSpy)",
     "priceUnknown": false,
     "leftHanded": "unknown",
@@ -1210,6 +1313,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "players' iron",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 2,
@@ -1219,7 +1323,8 @@
       "feel": 4,
       "value": 3
     },
-    "productUrl": null,
+    "brandUrl": "https://eu.callawaygolf.com/en-gb/golf-clubs/iron-sets/irons-2025-apex-ai150.html",
+    "priceSourceUrl": null,
     "photo": "images/irons/callaway-apex-ai150.webp",
     "photoCredit": "Image: Callaway"
   },
@@ -1234,12 +1339,14 @@
     "setSize": 6,
     "offerFromCHF": 1176,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
     "onlineOnly": false,
     "soldOut": false,
     "mgs": null,
+    "mgsTest": null,
     "noTestScore": true,
     "ratings": {
       "forgiveness": 1,
@@ -1249,7 +1356,8 @@
       "feel": 5,
       "value": 2
     },
-    "productUrl": "https://www.golfimport.ch/de/produkt/ping-blueprint-t-irons-steel",
+    "brandUrl": "https://eu.ping.com/en-gb/golf-clubs/irons/blueprint-t-iron",
+    "priceSourceUrl": "https://www.golfimport.ch/de/produkt/ping-blueprint-t-irons-steel",
     "photo": "images/irons/ping-blueprint-t.webp",
     "photoCredit": "Image: PING (via golfimport.ch)"
   },
@@ -1264,6 +1372,7 @@
     "setSize": 6,
     "offerFromCHF": 907,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "unknown",
@@ -1276,6 +1385,7 @@
       "year": 2025,
       "uncertain": false
     },
+    "mgsTest": "super game-improvement",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 4.9,
@@ -1285,7 +1395,8 @@
       "feel": 2,
       "value": 3
     },
-    "productUrl": "https://www.golfimport.ch/de/produkt/mizuno-jpx-925-hot-metal-hl-irons-steel-custom",
+    "brandUrl": "https://mizunogolf.com/uk/golf-clubs/jpx925-series/jpx925-hot-metals/",
+    "priceSourceUrl": "https://www.golfimport.ch/de/produkt/mizuno-jpx-925-hot-metal-hl-irons-steel-custom",
     "photo": "images/irons/mizuno-jpx925-hot-metal-hl.webp",
     "photoCredit": "Image: Mizuno (via golfimport.ch)"
   },
@@ -1300,12 +1411,14 @@
     "setSize": 6,
     "offerFromCHF": 1003,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
     "onlineOnly": false,
     "soldOut": false,
     "mgs": null,
+    "mgsTest": null,
     "noTestScore": true,
     "ratings": {
       "forgiveness": 4,
@@ -1315,7 +1428,8 @@
       "feel": 3,
       "value": 3
     },
-    "productUrl": "https://www.golfimport.ch/de/produkt/mizuno-jpx-925-hot-metal-pro-irons-steel-custom",
+    "brandUrl": "https://mizunogolf.com/uk/golf-clubs/jpx925-series/jpx925-hot-metals/",
+    "priceSourceUrl": "https://www.golfimport.ch/de/produkt/mizuno-jpx-925-hot-metal-pro-irons-steel-custom",
     "photo": "images/irons/mizuno-jpx925-hot-metal-pro.webp",
     "photoCredit": "Image: Mizuno (via golfimport.ch)"
   },
@@ -1330,6 +1444,7 @@
     "setSize": 6,
     "offerFromCHF": 840,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "yes",
@@ -1342,6 +1457,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "super game-improvement",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 5,
@@ -1351,7 +1467,8 @@
       "feel": 2,
       "value": 3
     },
-    "productUrl": "https://www.golfimport.ch/de/produkt/srixon-zxir-hl-irons-steel",
+    "brandUrl": "https://eu.dunlopsports.com/srixon/clubs/irons/zxir-hl-irons/zxir-hl-irons/MZXIRHLIRN.html",
+    "priceSourceUrl": "https://www.golfimport.ch/de/produkt/srixon-zxir-hl-irons-steel",
     "photo": "images/irons/srixon-zxir-hl.webp",
     "photoCredit": "Image: Srixon (via golfimport.ch)"
   },
@@ -1366,6 +1483,7 @@
     "setSize": 6,
     "offerFromCHF": null,
     "priceApprox": false,
+    "priceCurrency": null,
     "priceChecked": "29 Nov 2026",
     "priceUnknown": false,
     "leftHanded": "unknown",
@@ -1378,6 +1496,7 @@
       "year": 2026,
       "uncertain": false
     },
+    "mgsTest": "players' iron",
     "noTestScore": false,
     "ratings": {
       "forgiveness": 2.2,
@@ -1387,7 +1506,8 @@
       "feel": 4,
       "value": 4
     },
-    "productUrl": "https://www.decathlon.ch/en/p/mp/wilson-staff-model-xb-iron-set-silver/54932d1a-1d34-4ccf-8aaf-a9510c1ee10d/c249",
+    "brandUrl": "https://www.wilson.com/en-us/products/staff-model-xb-irons-wg1p0387",
+    "priceSourceUrl": "https://www.decathlon.ch/en/p/mp/wilson-staff-model-xb-iron-set-silver/54932d1a-1d34-4ccf-8aaf-a9510c1ee10d/c249",
     "photo": "images/irons/wilson-staff-model-xb.webp",
     "photoCredit": "Image: Wilson (via decathlon.ch)"
   }

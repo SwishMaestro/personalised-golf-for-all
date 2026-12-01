@@ -2,6 +2,38 @@
 
 Newest entries at the top. Format and rules: see CLAUDE.md, section 3.
 
+## 2026-12-01 — Source line under the note about the 4 irons
+- What changed: index.html: a grey source line under the trust note, "Our own test of all 6.1 million answer combinations, 2026" (Leon changed it from the first wording, which had brackets and the file name tests/coverage.js, to match the other trust boxes), marked DRAFT in a comment. style.css: one rule (.trust-note-source) puts it on its own line, 10 px below; font and colour are the same as the other trust-box sources.
+- Why: Leon to add
+- Decided by: suggested by Claude, chosen by Leon (wording by Leon)
+- Source: tests/coverage.js and docs/coverage-report.md
+- Criterion: R1
+
+## 2026-12-01 — Cobra KING MAX price link; note about the 4 irons that never appear
+- What changed:
+  - Leon clicked the 8 brand links that blocked automatic checks: all 40 brand links work.
+  - data/irons-sheet.csv: Cobra KING MAX "Brand / product page" is now the golfshop.de page its price came from, so its "Price from golfshop.de" link shows (checked at 375 px). data/irons.json rebuilt: 27 irons with a price link.
+  - index.html + style.css: under the 4 "Why you can trust it" boxes on the home page, a small DRAFT line (Leon's text, Leon will edit) naming the 4 irons that never make a top 3 and why. It sits there because the How it works page isn't built yet; move it to "The limits" later.
+  - Coverage test re-run: no change (Close second 34.7%, 1,208 cards with fewer than 2 reasons, the same 4 irons never appear).
+- Why: Leon to add
+- Decided by: Leon (line placed under "Why you can trust it", chosen by Leon from Claude's options)
+- Source: golfshop.de (price, 30 Nov 2026); docs/coverage-report.md (the 4 irons)
+- Criterion: R1, R2
+
+## 2026-12-01 — Brand page links, Best value rule, Close second
+- What changed:
+  - data/irons-sheet.csv: Leon's 5 new prices and 2 new columns ("Official brand page", "MyGolfSpy test"). Claude checked every brand link with curl (browser user agent, following redirects, checking the page title names the model) and changed 21 links, mostly to the brand's European/UK English page (list in Claude's report, so the Google Sheet can be updated). Mizuno Pro 245: no official page found (its old address goes to the Pro M-15), so its link is empty.
+  - tools/build_irons.js: reads the new columns into brandUrl and mgsTest, and the price currency (US$, € or £) of approx. prices into priceCurrency. "Brand / product page" becomes priceSourceUrl, but only when it is a real link AND its website is named in "Price found" (Claude's addition for R1: 4 links pointed to a different shop than the one the price came from, so they are hidden). data/irons.json rebuilt: 39 irons with a brand link, 26 with a price link.
+  - script.js + style.css: the detail panel's shop button is now "[Brand] page ↗" (official page; screen readers hear "Official [Brand] page for [model], opens in a new tab"), with a small "Price from [shop]" link under it when there is one. 44 px tall, visible focus.
+  - scoring.js: (a) Best value = the cheapest iron of a suitable type (verdict type, then the second type from level fit) that is at least a Good match and at least CHF 100 cheaper than the Best match; if there is none, card 2 is the next-best fit, labelled "Close second" ("Also close" when nothing matched), with a new DRAFT label line. The other-type fallbacks were removed. (b) Budget "Not sure yet" adds +2 to the value weight. (c) The MyGolfSpy reason names the test ("in MyGolfSpy's [year] [test] test"). (d) The approx. price limitation says what it was converted from.
+  - tests/coverage.js: checks Best value is a suitable type and at least CHF 100 cheaper; counts Close second results. docs/coverage-report.md regenerated.
+  - docs/results-wording.md (new lines marked DRAFT) and docs/product-plan.md (scoring rules list, links) updated.
+- Results (6,104,160 answer combinations): Best value pricier than Best match 0%; Best value off-type 0%; Close second 34.7% of results (10.3% of all results have a Close second of another type); cards with fewer than 2 reasons 1,208 (was 1,946); never shown: Ping G440, TaylorMade P790 (2025), Mizuno Pro 245, Mizuno JPX925 Hot Metal HL. Tested at 375 px and 1440 px, keyboard focus visible, 0 console errors.
+- Why: Leon to add
+- Decided by: Leon (approved the scoring changes a–d and the link layout); link fixes and the price-link check by Claude
+- Source: brand websites (links checked 30 Nov–1 Dec); MyGolfSpy tests as named in the sheet
+- Criterion: R1, R2, R3
+
 ## 2026-11-30 — Correction: the new Takomo and TI Fusion photos are now really used
 - What was wrong: in the previous entry, the Takomo 101 MKII, Takomo 201 MKII and Callaway TI Fusion 250 photos were OLD cached files. download() in tools/prepare_photos.py trusted a file that was already there when it had no remembered URL, so the new links in the sheet were never fetched. So the "black APEX" TI Fusion photo and the upside-down Takomos (which were turned 180°) were the old photos.
 - What changed:

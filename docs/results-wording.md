@@ -104,3 +104,10 @@ The full MLA list from docs/research-notes.md.
 ## Added 29 Nov, round 4 (Leon's choices)
 - Sources marked "my interpretation" show on the site as: "(Leon's view, from my research)".
 - In a "Nothing matched" result the 3 card labels are: "Closest match", "Closest value", "Also close".
+
+## Added 30 Nov (Leon approved the rules; lines marked DRAFT were written by Claude for Leon to edit)
+- MyGolfSpy reason now names the test: "You picked [x], and this iron scored [score]/10 for [x] in MyGolfSpy's [year] [test] test." ([test] = game-improvement, super game-improvement, players' distance or players' iron, from the sheet column "MyGolfSpy test") (Bishop, MyGolfSpy 2026)
+- Limitation, approx. price, now with the right currency: "This price is approx. (converted from [US$ / € / £]), so check the Swiss price before you buy."
+- Card 2 label when no suitable iron is at least CHF 100 cheaper than the Best match: "Close second" ("Also close" in a "Nothing matched" result).
+- DRAFT label line when "Close second" shows: "Best match: the best fit for your answers, and already the best value. Close second: your next-best fit. Also great: a strong option from another brand."
+- DRAFT links under "Before you buy": a button "[Brand] page" (screen readers: "Official [Brand] page for [model], opens in a new tab"), and under it a small link "Price from [shop website]" when the sheet has a link to the shop the price came from.

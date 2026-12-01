@@ -397,6 +397,9 @@ html.is-app-screen body {
   .trust-item:nth-child(odd) { padding-right: 48px; border-right: 1px solid var(--line); }
   .trust-item:nth-child(even) { padding-left: 48px; }
 }
+/* Small honest note under the trust boxes (Leon's DRAFT line, 1 Dec) */
+.trust-note { margin: 28px 0 0; max-width: 40em; color: var(--muted); font-size: 0.95rem; }
+.trust-note-source { display: block; margin-top: 10px; }   /* font and colour come from ".home cite" */
 .promise { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 36px; margin: 56px 0 0; padding: 22px 24px; border-radius: 999px; background: var(--deep); color: var(--on-dark); text-align: center; }
 .promise span::before { content: "✓"; margin-right: 10px; color: var(--brass); }
 
@@ -711,6 +714,10 @@ legend { padding: 0; margin-bottom: 10px; }
 .r-side .r-own-catch { margin: 0; font-size: 0.92rem; color: var(--muted); }
 .button.small.r-shop { min-height: 44px; text-decoration: none; }   /* touch target at least 44px */
 .r-shop .arrow svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+/* "Price from golfimport.ch": a small link under the brand button, still a 44px tap target */
+.r-side .r-price-source { margin-top: 4px; }
+.r-price-source a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.85rem; color: var(--muted); text-underline-offset: 3px; }
+.r-price-source a:hover { color: var(--deep); }
 
 /* 6. Compare your 3: the selected iron's column is highlighted; the headings also choose an iron */
 .r-compare { margin-top: clamp(40px, 6vw, 64px); }

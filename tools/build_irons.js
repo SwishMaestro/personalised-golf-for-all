@@ -111,7 +111,7 @@ function readType(text) {
 
 // "CHF 1,116 for 6 irons (on offer from CHF 893)" / "approx. CHF 486 (US$ × 0.84)" / "Price to check"
 function readPrice(text) {
-  if (/^price to check/i.test(text)) return { priceCHF: null, setSize: null, offerFromCHF: null, priceApprox: false, priceUnknown: true };
+  if (/^price to check/i.test(text)) return { priceCHF: null, setSize: null, offerFromCHF: null, priceApprox: false, priceUnknown: true, priceCurrency: null };
   const normal = text.match(/CHF\s*([\d,']+(?:\.\d+)?)/);
   if (!normal) throw new Error("Can't read price: " + text);
   if (/CHF\s*[\d,']+(?:\.\d+)?\s*[–-]\s*\d/.test(text)) throw new Error("Price is a range (needs one number): " + text);
@@ -123,7 +123,9 @@ function readPrice(text) {
     setSize: (set && !/set make-up to check/i.test(text)) ? Number(set[1]) : null,
     offerFromCHF: offer ? chf(offer[1]) : null,
     priceApprox: /^approx/i.test(text),
-    priceUnknown: false
+    priceUnknown: false,
+    // "approx." prices say which currency they were converted from, e.g. "(US$ × 0.84)" or "(€ × 0.93)"
+    priceCurrency: /^approx/i.test(text) ? ((text.match(/\((US\$|€|£)\s*×/) || [])[1] || null) : null
   };
 }
 
@@ -150,6 +152,14 @@ function readBrand(name) {
   return first.toLowerCase() === "ping" ? "PING" : first;
 }
 
+// "Price from [shop]" link (30 Nov): only a real web link, and only when that website is the one named in
+// the "Price found" column, so the link never claims a price came from somewhere it didn't (R1)
+function priceSourceFor(url, priceFound) {
+  if (!/^https?:\/\//.test(url)) return null;
+  const site = new URL(url).hostname.replace(/^www\./, "").split(".").slice(-2)[0];   // e.g. "golfimport"
+  return priceFound.toLowerCase().includes(site.toLowerCase()) ? url : null;
+}
+
 function hasPhoto(photoUrl, id) {
   return /^https?:\/\//.test(photoUrl) && fs.existsSync(path.join(ROOT, "images", "irons", id + ".webp"));
 }
@@ -167,7 +177,9 @@ function main() {
     const mgs = readMgs(column(r, "MyGolfSpy"));
     const id = slug(name);
     const photoUrl = column(r, "Photo URL");
-    const productUrl = column(r, "Brand / product page");
+    const priceSource = column(r, "Brand / product page");        // the shop page the price comes from
+    const brandPage = column(r, "Official brand page");           // the brand's own page for this iron (30 Nov)
+    const mgsTest = column(r, "MyGolfSpy test").trim();           // e.g. "players' distance" (30 Nov)
     const brand = readBrand(name);
 
     // Ratings: the type table for now; the MyGolfSpy adjustment is added below, once every iron is read
@@ -186,15 +198,18 @@ function main() {
       setSize: price.setSize,
       offerFromCHF: price.offerFromCHF,
       priceApprox: price.priceApprox,
+      priceCurrency: price.priceCurrency,
       priceChecked: price.priceUnknown ? null : checked,         // the date or "approx." text to show next to the price
       priceUnknown: price.priceUnknown,
       leftHanded: readLeftHanded(column(r, "Left-handed")),
       onlineOnly: /online only/i.test(column(r, "Price found")),
       soldOut: /sold out/i.test(column(r, "Left-handed") + " " + column(r, "Price found")),   // e.g. "Yes, but sold out right now"
       mgs: mgs,
+      mgsTest: mgs && mgsTest ? mgsTest : null,
       noTestScore: mgs === null,
       ratings: ratings,
-      productUrl: /^https?:\/\//.test(productUrl) ? productUrl : null,
+      brandUrl: /^https?:\/\//.test(brandPage) ? brandPage : null,          // "[Brand] page" button
+      priceSourceUrl: priceSourceFor(priceSource, column(r, "Price found")),   // "Price from [shop]" link
       // Photo: only when tools/prepare_photos.py has made the file, so the site never asks for a
       // missing image (re-run this script after the photos are ready). Otherwise: the type drawing.
       photo: hasPhoto(photoUrl, id) ? "images/irons/" + id + ".webp" : null,

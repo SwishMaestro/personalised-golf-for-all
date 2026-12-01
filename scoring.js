@@ -45,7 +45,7 @@
       offCentre:  { text: "You said you often miss the centre, so a high-MOI head will keep those shots straighter.", sources: "Summitt 2026; Johnson 2026" },
       tooLow:     { text: "You said your shots stay low, so a low centre of gravity will help you launch it higher.", sources: "Covey 2025; Summitt 2026" },
       tooHigh:    { text: "You said your shots fly too high, so a more compact head should bring the flight down.", sources: "Covey 2025" },
-      mgsScore:   { text: "You picked [x], and this iron scored [score]/10 for [x] in MyGolfSpy's [year] test.", sources: "Bishop, MyGolfSpy 2026" },
+      mgsScore:   { text: "You picked [x], and this iron scored [score]/10 for [x] in MyGolfSpy's [year] [test] test.", sources: "Bishop, MyGolfSpy 2026" },   // [test] added 30 Nov
       feel:       { text: "You picked feel, and many golfers prefer the solid feel of compact, forged-style heads like this one.", sources: "Leon's view, from my research" },   // round 4: how "my interpretation" shows on the site
       looks:      { text: "You picked looks, and this iron has a sleek, players-style look.", sources: "Covey 2025" },
       value:      { text: "You told us value matters, and this is one of the best-value irons on our list.", sources: "coach; Ferguson 2026" },
@@ -73,7 +73,7 @@
       leftHanded:  { text: "Check it comes left-handed before you buy.", sources: "" },
       price:       { text: "Prices change; we checked this one on [date].", sources: "" },
       // Added 29 Nov, round 2
-      approxPrice:  { text: "This price is approx. (converted from US$), so check the Swiss price before you buy.", sources: "" },
+      approxPrice:  { text: "This price is approx. (converted from [currency]), so check the Swiss price before you buy.", sources: "" },   // [currency] = US$, € or £ (30 Nov)
       unknownPrice: { text: "We couldn't find a Swiss price for this one yet, so check it in a shop.", sources: "" },
       soldOut:      { text: "It was sold out when we checked (29 Nov 2026), so check it's back in stock.", sources: "" }
     },
@@ -94,10 +94,12 @@
     shortList: { text: "Only [n] new [sets] [fit] your budget, so we've added the closest [ones] above it. A good used set could also bring the price down.",
                  sources: "Johnson & Stachura 2019; coach" },
     matchWords: { great: "Great match", good: "Good match", worth: "Worth a look" },
-    cardLabels: { bestMatch: "Best match", bestValue: "Best value", alsoGreat: "Also great" },
-    noMatchLabels: { bestMatch: "Closest match", bestValue: "Closest value", alsoGreat: "Also close" },   // round 4
+    cardLabels: { bestMatch: "Best match", bestValue: "Best value", closeSecond: "Close second", alsoGreat: "Also great" },
+    noMatchLabels: { bestMatch: "Closest match", bestValue: "Closest value", closeSecond: "Also close", alsoGreat: "Also close" },   // round 4; Close second 30 Nov
     // What the 3 labels mean, shown with the cards (not in a "Nothing matched" result). Leon, 30 Nov.
     labelLine: "Best match: the best fit for your answers. Best value: the cheapest iron that still suits you. Also great: a strong option from another brand.",
+    // When card 2 is "Close second" (DRAFT by Claude, 30 Nov: Leon to edit)
+    labelLineClose: "Best match: the best fit for your answers, and already the best value. Close second: your next-best fit. Also great: a strong option from another brand.",
     // "Not sure" names (results-wording.md, Added 29 Nov), by question id
     notSureNames: { budget: "your budget", used: "used irons", level: "your level", miss: "your usual miss",
                     flight: "your ball flight", priority: "what matters most", goal: "your goal" }
@@ -126,6 +128,7 @@
   const SETTINGS = { levelFitWeight: 3 };
   const GREAT = 0.90, GOOD = 0.75;     // within 10% / 25% of the best score
   const SIMILAR_PRICE = 300;           // "Also worth a look": same type, within CHF 300
+  const VALUE_SAVING = 100;            // "Best value" must be at least CHF 100 cheaper than the Best match (30 Nov)
   const RANK_POINTS = [3, 2, 1];       // question 8: 1st +3, 2nd +2, 3rd +1
   // Question 8 answers -> the feature they boost ("How it looks" boosts feel, "Price" boosts value)
   const PRIORITY_FEATURE = { distance: "distance", forgiveness: "forgiveness", accuracy: "accuracy",
@@ -155,6 +158,8 @@
     if (a.play === "few-times") w.value += 3;
     // Open to used irons -> value +1 (product-plan section 3, question 3)
     if (a.used === "open-to-used") w.value += 1;
+    // Budget "Not sure yet" -> value +2 (Leon, 30 Nov)
+    if (a.budget === "not-sure") w.value += 2;
     // Long-term goal -> accuracy
     if (a.goal === "long-term") w.accuracy += 1;
     // Level fit: only when the level is known
@@ -274,23 +279,27 @@
       return ratio >= GREAT ? "great" : ratio >= GOOD ? "good" : "worth";
     };
 
-    // Best value: the cheapest iron (known price) that is at least a Good match AND still suits them
-    // (round 4; Leon's 25 Nov rule): the same type as the verdict first; the second type from level fit
-    // only if no Good match of the verdict type exists.
-    // If none qualifies, step by step: a suitable type at any match, then any type (counted in the coverage report).
+    // Best value (Leon, 30 Nov): the cheapest iron of a suitable type (the verdict type first, then the
+    // second type from level fit) that is at least a Good match AND at least CHF 100 cheaper than the
+    // Best match. If there is none, card 2 is the "Close second": the next-best score, suitable type first.
     const secondTypes = Object.keys(LEVEL_FIT[a.level] || {}).filter(function (t) { return LEVEL_FIT[a.level][t] === 3; });
     const suitableTypes = [best.iron.type].concat(secondTypes);
     const rest = pool.filter(function (c) { return c !== best; });
-    const knownPrice = rest.filter(function (c) { return !c.iron.priceUnknown; });
-    const ofType = function (types) { return knownPrice.filter(function (c) { return types.indexOf(c.iron.type) !== -1; }); };
-    const suitable = ofType(suitableTypes);
+    const isSuitable = function (c) { return suitableTypes.indexOf(c.iron.type) !== -1; };
     const byPrice = function (x, y) { return (x.iron.priceCHF - y.iron.priceCHF) || (y.score - x.score); };
     const good = function (c) { return matchLevel(c) !== "worth"; };
-    let value = ofType([best.iron.type]).filter(good).sort(byPrice)[0] || ofType(secondTypes).filter(good).sort(byPrice)[0];
-    let valueFallback = null;
-    if (!value) { value = suitable.slice().sort(byPrice)[0]; valueFallback = "suitable type, below Good match"; }
-    if (!value) { value = knownPrice.filter(good).sort(byPrice)[0]; valueFallback = "other type"; }
-    if (!value) { value = knownPrice.slice().sort(byPrice)[0] || rest[0]; valueFallback = "other type, below Good match"; }
+    const cheaperEnough = function (c) {
+      return !c.iron.priceUnknown && !best.iron.priceUnknown && c.iron.priceCHF <= best.iron.priceCHF - VALUE_SAVING;
+    };
+    const ofType = function (types) {
+      return rest.filter(function (c) { return types.indexOf(c.iron.type) !== -1 && good(c) && cheaperEnough(c); }).sort(byPrice);
+    };
+    let value = ofType([best.iron.type])[0] || ofType(secondTypes)[0];
+    let secondSlot = "bestValue";
+    if (!value) {
+      secondSlot = "closeSecond";
+      value = rest.find(isSuitable) || rest[0];   // rest is sorted best score first
+    }
 
     // Also great: the best-scoring iron left from a different brand than the best match
     const left = pool.filter(function (c) { return c !== best && c !== value; });
@@ -298,7 +307,7 @@
 
     const picks = [
       { slot: "bestMatch", c: best },
-      { slot: "bestValue", c: value },
+      { slot: secondSlot, c: value },
       { slot: "alsoGreat", c: other }
     ].filter(function (p) { return p.c; });
     const chosenIds = picks.map(function (p) { return p.c.iron.id; });
@@ -331,7 +340,7 @@
     const verdictType = nothingMatched ? topOverall.iron.type : best.iron.type;
     return {
       verdict: Object.assign({ type: verdictType }, WORDING.verdict[verdictType]),
-      labelLine: nothingMatched ? null : WORDING.labelLine,     // what the 3 labels mean (30 Nov)
+      labelLine: nothingMatched ? null : (secondSlot === "closeSecond" ? WORDING.labelLineClose : WORDING.labelLine),   // what the 3 labels mean
       startingPoint: WORDING.limitation.always,                 // shown once, above the cards
       noMatch: !shortOfIrons ? null : fitCount === 0 ?
         { kind: "noMatch", text: fill(WORDING.noMatch, { x: formatChf(maxOver) }), sources: "" } :
@@ -340,7 +349,7 @@
                                                ones: 3 - fitCount === 1 ? "one" : "ones" }) },
       cards: cards,
       tips: tipsFor(a),
-      bestValueFallback: valueFallback,                         // for the coverage report only
+      closeSecond: secondSlot === "closeSecond",                // for the coverage report only
       suitableTypes: suitableTypes,                             // for the coverage report only
       weights: w                                                // for the coverage report only
     };
@@ -389,8 +398,8 @@
     // One reason for a question 8 choice, if it is true for this iron
     function priorityReason(choice) {
       if (choice === "distance" || choice === "forgiveness" || choice === "accuracy") {
-        if (iron.mgs) add(Object.assign(reason("mgsScore"), { key: "mgs-" + choice }),
-          { x: choice, score: formatScore(iron.mgs[choice]), year: iron.mgs.year });
+        if (iron.mgs && iron.mgsTest) add(Object.assign(reason("mgsScore"), { key: "mgs-" + choice }),
+          { x: choice, score: formatScore(iron.mgs[choice]), year: iron.mgs.year, test: iron.mgsTest });
       }
       if (choice === "feel" && r.feel >= 4) add(reason("feel"));
       if (choice === "looks" && compact) add(reason("looks"));
@@ -436,7 +445,7 @@
     if (iron.onlineOnly) return L.onlineOnly;
     if (iron.noTestScore) return L.noTestScore;
     if (iron.priceUnknown) return L.unknownPrice;
-    if (iron.priceApprox) return L.approxPrice;
+    if (iron.priceApprox) return { text: fill(L.approxPrice.text, { currency: iron.priceCurrency || "US$" }), sources: L.approxPrice.sources };
     if (iron.priceChecked && /^\d{1,2} \w+ \d{4}$/.test(iron.priceChecked)) {
       return { text: fill(L.price.text, { date: iron.priceChecked }), sources: L.price.sources };
     }

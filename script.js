@@ -630,10 +630,26 @@ function detailHtml(card, k) {
     (card.alsoLook ? '<p class="r-also">' + esc(card.alsoLook) + "</p>" : "") + "</div>" +
     '<div class="r-side">' + before +
     (ownCatch ? '<p class="r-own-catch">' + esc(ownCatch.text) + citeHtml(ownCatch.sources) + "</p>" : "") +
-    (iron.productUrl ? '<a class="button small r-shop" href="' + esc(iron.productUrl) + '" target="_blank" rel="noopener">Shop page' +
-      '<span class="sr-only"> for ' + esc(iron.name) + ' (opens in a new tab)</span><span class="arrow" aria-hidden="true">' +
-      '<svg viewBox="0 0 16 16" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a>' : "") +
+    linksHtml(iron) +
     "</div></div>";
+}
+
+// The links under "Before you buy" (Leon, 30 Nov): the brand's own page as the main button, and under it
+// a small link to the shop the price comes from. Both open in a new tab.
+function linksHtml(iron) {
+  let html = "";
+  if (iron.brandUrl) {
+    html += '<a class="button small r-shop" href="' + esc(iron.brandUrl) + '" target="_blank" rel="noopener"' +
+      ' aria-label="Official ' + esc(iron.brand) + " page for " + esc(iron.model) + ', opens in a new tab">' +
+      esc(iron.brand) + ' page<span class="arrow" aria-hidden="true">' +
+      '<svg viewBox="0 0 16 16" focusable="false"><path d="M5 11 11 5M6 5h5v5"/></svg></span></a>';
+  }
+  if (iron.priceSourceUrl) {
+    const shop = new URL(iron.priceSourceUrl).hostname.replace(/^www\./, "");   // e.g. "golfimport.ch"
+    html += '<p class="r-price-source"><a href="' + esc(iron.priceSourceUrl) + '" target="_blank" rel="noopener">Price from ' +
+      esc(shop) + '<span class="sr-only"> (opens in a new tab)</span></a></p>';
+  }
+  return html;
 }
 
 // Shows the selected iron in the panel (with a quick cross-fade, none with reduced motion)

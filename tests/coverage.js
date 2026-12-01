@@ -41,10 +41,10 @@ FEATURES.forEach(function (a) {
 
 // ---------- counters ----------
 const stats = {
-  total: 0, valueFallbackKinds: {}, noMatch: 0, shortList: 0, totalNoU500: 0, bestNoU500: {}, bestU500: {}, valueFallback: 0, valuePricier: 0, overBudgetCards: 0, cards: 0,
-  verdict: {}, appear: {}, slot: { bestMatch: {}, bestValue: {}, alsoGreat: {} },
+  total: 0, closeSecond: 0, valueOffType: 0, noMatch: 0, shortList: 0, totalNoU500: 0, bestNoU500: {}, bestU500: {}, valueFallback: 0, valuePricier: 0, overBudgetCards: 0, cards: 0,
+  verdict: {}, appear: {}, slot: { bestMatch: {}, bestValue: {}, closeSecond: {}, alsoGreat: {} },
   reasonCount: { 0: 0, 1: 0, 2: 0, 3: 0 }, alsoLook: 0, mentioned: {}, noLimitationByIron: {}, leftChecks: 0,
-  fewReasonsByIron: {}, fewReasonsBySlot: { bestMatch: 0, bestValue: 0, alsoGreat: 0 }
+  fewReasonsByIron: {}, fewReasonsBySlot: { bestMatch: 0, bestValue: 0, closeSecond: 0, alsoGreat: 0 }
 };
 const problems = {};   // problem name -> { count, examples[] }
 function problem(name, answers, detail) {
@@ -56,7 +56,7 @@ function describe(a) {
   return ["hand " + a.hand, "budget " + a.budget, "used " + a.used, "level " + a.level, "play " + a.play,
           "miss " + a.miss, "flight " + a.flight, "priority " + JSON.stringify(a.priority), "goal " + a.goal].join(", ");
 }
-irons.forEach(function (i) { stats.appear[i.name] = 0; ["bestMatch", "bestValue", "alsoGreat"].forEach(function (s) { stats.slot[s][i.name] = 0; }); });
+irons.forEach(function (i) { stats.appear[i.name] = 0; ["bestMatch", "bestValue", "closeSecond", "alsoGreat"].forEach(function (s) { stats.slot[s][i.name] = 0; }); });
 
 // ---------- check one result ----------
 function check(a, result) {
@@ -69,11 +69,16 @@ function check(a, result) {
   if (a.budget === "under-500") stats.bestU500[bestName] = (stats.bestU500[bestName] || 0) + 1;
   else { stats.totalNoU500++; stats.bestNoU500[bestName] = (stats.bestNoU500[bestName] || 0) + 1; }
   result.cards.forEach(function (c) { if (c.iron.soldOut) problem("Sold-out iron on a card", a, c.label + ": " + c.iron.name); });
-  // Best value must still suit them: verdict type or the second type from level fit (round 4)
-  const bv0 = result.cards[1];
-  if (bv0 && result.suitableTypes.indexOf(bv0.iron.type) === -1) problem("Best value not a suitable type", a, bv0.iron.name + " (" + bv0.iron.type + ")");
-  if (result.bestValueFallback) stats.valueFallbackKinds[result.bestValueFallback] = (stats.valueFallbackKinds[result.bestValueFallback] || 0) + 1;
-  if (result.bestValueFallback) stats.valueFallback++;
+  // Card 2 (30 Nov): a Best value must be a suitable type AND at least CHF 100 cheaper than the Best match;
+  // otherwise card 2 is a "Close second" (counted). A Close second should be a suitable type when one is left.
+  const c2 = result.cards[1], c1 = result.cards[0];
+  if (result.closeSecond) {
+    stats.closeSecond++;
+    if (c2 && result.suitableTypes.indexOf(c2.iron.type) === -1) stats.valueOffType++;
+  } else if (c2) {
+    if (result.suitableTypes.indexOf(c2.iron.type) === -1) problem("Best value not a suitable type", a, c2.iron.name + " (" + c2.iron.type + ")");
+    if (c2.iron.priceUnknown || c1.iron.priceUnknown || c2.iron.priceCHF > c1.iron.priceCHF - 100) problem("Best value not CHF 100 cheaper than the Best match", a, c2.iron.name + " vs " + c1.iron.name);
+  }
   stats.verdict[result.verdict.type] = (stats.verdict[result.verdict.type] || 0) + 1;
 
   if (result.cards.length !== 3) problem("Fewer than 3 irons", a, result.cards.length + " irons");
@@ -81,7 +86,7 @@ function check(a, result) {
   if (ids.size !== result.cards.length) problem("Same iron twice", a);
 
   const bm = result.cards[0], bv = result.cards[1];
-  if (bm && bv && !bm.iron.priceUnknown && bv.iron.priceCHF > bm.iron.priceCHF) stats.valuePricier++;
+  if (bm && bv && bv.slot === "bestValue" && !bm.iron.priceUnknown && bv.iron.priceCHF > bm.iron.priceCHF) stats.valuePricier++;
 
   result.cards.forEach(function (card) {
     stats.cards++;
@@ -249,13 +254,14 @@ const report = [
   "",
   "Level-fit weight: " + Scoring.SETTINGS.levelFitWeight + " (level fit ratings: first type 5, second type 3, other 1).",
   "",
-  "## Leon's targets (29 Nov, round 4)",
+  "## Leon's targets (30 Nov)",
   "| Target | Result | Met? |",
   "|---|---|---|",
   "| Every active iron appears in a top 3 OR in an \"Also worth a look\" line | " + (never.length ? never.length + " never appear (see below)" : "all " + irons.length + " appear (" + neverTop3.length + " of them only in \"Also worth a look\")") + " | " + yesNo(!never.length) + " |",
   "| No iron is Best match in more than 25% of combinations (\"Under CHF 500\" results left out) | highest: " + topNoU500 + " " + pct(stats.bestNoU500[topNoU500], stats.totalNoU500) + " of " + num(stats.totalNoU500) + " | " + yesNo(topNoU500Share <= 0.25) + " |",
   "| Sold-out irons are never on a card | " + (problems["Sold-out iron on a card"] ? num(problems["Sold-out iron on a card"].count) + " times" : "never") + " | " + yesNo(!problems["Sold-out iron on a card"]) + " |",
   "| Best value is the verdict type or the second type from level fit | " + (problems["Best value not a suitable type"] ? "not in " + num(problems["Best value not a suitable type"].count) + " results" : "always") + " | " + yesNo(!problems["Best value not a suitable type"]) + " |",
+  "| Best value is at least CHF 100 cheaper than the Best match | " + (problems["Best value not CHF 100 cheaper than the Best match"] ? "not in " + num(problems["Best value not CHF 100 cheaper than the Best match"].count) + " results" : "always") + " | " + yesNo(!problems["Best value not CHF 100 cheaper than the Best match"]) + " |",
   "| 0% of cards with fewer than 2 reasons | " + pct(fewReasons, stats.cards) + " (" + num(fewReasons) + " cards) | " + yesNo(fewReasons === 0) + " |",
   "| 0% of cards with no limitation | " + pct(noLimitation, stats.cards) + " (" + num(noLimitation) + " cards) | " + yesNo(noLimitation === 0) + " |",
   "| A \"No match\" or short-list message for profile 5 | " + (profileResults[4].noMatch ? profileResults[4].noMatch.kind + ": \"" + profileResults[4].noMatch.text + "\"" : "no") + " | " + yesNo(Boolean(profileResults[4].noMatch)) + " |",
@@ -283,8 +289,8 @@ const report = [
   "- \"Nothing matched…\" results (0 irons fit): " + num(stats.noMatch) + " (" + pct(stats.noMatch, stats.total) + ")",
   "- \"Only [n] new set(s) fit your budget…\" results: " + num(stats.shortList) + " (" + pct(stats.shortList, stats.total) + ")",
   "- Cards over budget (\"CHF [x] over your budget.\"): " + num(stats.overBudgetCards),
-  "- Best value fallbacks (no suitable-type \"Good match\" with a known price): " + (Object.keys(stats.valueFallbackKinds).map(function (k) { return k + " " + num(stats.valueFallbackKinds[k]) + " (" + pct(stats.valueFallbackKinds[k], stats.total) + ")"; }).join(", ") || "none"),
-  "- Best value iron costs more than the Best match iron: " + num(stats.valuePricier) + " (" + pct(stats.valuePricier, stats.total) + ")",
+  "- Card 2 is a \"Close second\" (no suitable Good match at least CHF 100 cheaper than the Best match): " + num(stats.closeSecond) + " (" + pct(stats.closeSecond, stats.total) + "); of those, not a suitable type: " + num(stats.valueOffType) + " (" + pct(stats.valueOffType, stats.total) + " of all results)",
+  "- A \"Best value\" iron costs more than the Best match iron: " + num(stats.valuePricier) + " (" + pct(stats.valuePricier, stats.total) + ")",
   "- Cards with an \"Also worth a look\" line: " + num(stats.alsoLook) + " (" + pct(stats.alsoLook, stats.cards) + ")",
   "- Cards for left-handed golfers with \"Check it comes left-handed before you buy.\" (iron's left-handed availability unknown): " + num(stats.leftChecks) + (problems["Left-handed check missing"] ? " (**missing on " + num(problems["Left-handed check missing"].count) + "**)" : ", shown on every one of them"),
   "",
@@ -295,7 +301,7 @@ const report = [
     return "### " + n + " (" + num(problems[n].count) + ")\n" + problems[n].examples.map(function (e) { return "- " + e; }).join("\n");
   }).join("\n\n") : "None.",
   "",
-  Object.keys(stats.fewReasonsByIron).length ? "Cards with fewer than 2 reasons, by card: Best match " + num(stats.fewReasonsBySlot.bestMatch) + ", Best value " + num(stats.fewReasonsBySlot.bestValue) + ", Also great " + num(stats.fewReasonsBySlot.alsoGreat) + ". By iron (top 10): " +
+  Object.keys(stats.fewReasonsByIron).length ? "Cards with fewer than 2 reasons, by card: Best match " + num(stats.fewReasonsBySlot.bestMatch) + ", Best value " + num(stats.fewReasonsBySlot.bestValue) + ", Close second " + num(stats.fewReasonsBySlot.closeSecond) + ", Also great " + num(stats.fewReasonsBySlot.alsoGreat) + ". By iron (top 10): " +
     Object.keys(stats.fewReasonsByIron).sort(function (x, y) { return stats.fewReasonsByIron[y] - stats.fewReasonsByIron[x]; }).slice(0, 10).map(function (n) { return n + " " + num(stats.fewReasonsByIron[n]); }).join(", ") : "",
   "",
   Object.keys(stats.noLimitationByIron).length ? "Cards without a limitation, by iron: " + Object.keys(stats.noLimitationByIron).map(function (n) { return n + " " + num(stats.noLimitationByIron[n]); }).join(", ") : "",
@@ -305,11 +311,11 @@ const report = [
   "",
   "\"Named in Also worth a look\" = share of results where the iron is named in that line on one of the 3 cards (not a top 3 place).",
   "",
-  "| Iron | Type | Any card | Best match | Best value | Also great | Named in Also worth a look |",
-  "|---|---|---|---|---|---|---|",
+  "| Iron | Type | Any card | Best match | Best value | Close second | Also great | Named in Also worth a look |",
+  "|---|---|---|---|---|---|---|---|",
   sortedIrons.map(function (n) {
     const iron = irons.find(function (i) { return i.name === n; });
-    return "| " + n + " | " + iron.type + " | " + pct(stats.appear[n], stats.total) + " | " + pct(stats.slot.bestMatch[n], stats.total) + " | " + pct(stats.slot.bestValue[n], stats.total) + " | " + pct(stats.slot.alsoGreat[n], stats.total) + " | " + pct(stats.mentioned[n] || 0, stats.total) + " |";
+    return "| " + n + " | " + iron.type + " | " + pct(stats.appear[n], stats.total) + " | " + pct(stats.slot.bestMatch[n], stats.total) + " | " + pct(stats.slot.bestValue[n], stats.total) + " | " + pct(stats.slot.closeSecond[n], stats.total) + " | " + pct(stats.slot.alsoGreat[n], stats.total) + " | " + pct(stats.mentioned[n] || 0, stats.total) + " |";
   }).join("\n"),
   "",
   "**Never in a top 3 and never in an \"Also worth a look\" line:** " + (never.length ? never.join(", ") : "none."),
