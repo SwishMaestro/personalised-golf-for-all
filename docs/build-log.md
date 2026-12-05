@@ -2,6 +2,43 @@
 
 Newest entries at the top. Format and rules: see CLAUDE.md, section 3.
 
+## 2026-12-05 — Next steps round 3: beginner line, slice/hook said once
+- What changed:
+  - scoring.js: the Beginner/25+ step is now "A fitting is an option, not a must: a demo day where you can hit a few irons is a good first step." (Johnson 2026). Beginner/25+ still never get the 0–5 fitting line.
+  - scoring.js: when the slice/hook step shows, the slice/hook sentence is taken off the cards' reasons (reasonsFor() got a "skip" list). Claude's exception, Leon to check: a card keeps it if it would otherwise drop below 2 reasons.
+  - tests/coverage.js: checks the sentence is never both a step and a reason (except that exception) and that no card loses its 2nd reason. docs/coverage-report.md regenerated.
+  - docs/results-wording.md ("Added 5 Dec, round 3", DRAFT) and docs/product-plan.md updated.
+- Results (7,121,520 combinations): 4,272,912 cards in results with the slice/hook step; the sentence also as a reason: never, except 668 cards that keep it to stay at 2 reasons (without the exception they would drop to 1: all had budget "Not sure yet" and an iron with forgiveness under 4, so no fallback reason fits). Cards that had 2+ reasons and now have fewer: none. Cards with fewer than 2 reasons: 1,796 (unchanged). Every result still has 2–3 steps, none twice; Plus = 0–5. Tested at 375 px and 1440 px, 0 console errors.
+- Why: Leon to add
+- Decided by: Leon (wording, slice/hook only as a step, keeping the beginner rule); the 2-reason exception by Claude
+- Source: Johnson 2026; coach interview
+- Criterion: R1, R3
+
+## 2026-12-05 — Next steps round 2: sourced wording, no repeated tips
+- What changed:
+  - scoring.js, WORDING.nextStep: Leon replaced 4 step sentences after Claude found they weren't backed by his research notes. Beginner/25+: "A fitting or demo day is worth it even now…" (Johnson 2026). 0–5, Plus or improving: "Book a fitting and ask for a lie check…" (PING; Saternus). Slice or hook: the approved slice/hook reason, linked in the code so the two can never differ. Not sure: "You weren't sure about [x]: a lesson or fitting can tell you, then redo this quiz." with the same names as the tip.
+  - scoring.js: the "Hit the…" step now names the card 2 iron ("Hit the [Best match] next to the [card 2] before deciding."), so the old fallback is gone. The lie-check filler can never show with the fitting step. "Good to know" leaves out the used-set tip and the "Not sure" tip when the same step is shown. The not-sure names are now made by one shared function for the tip and the step.
+  - tests/coverage.js: new checks (lie check never with fitting; no tip repeats a step); the old fallback count removed. docs/coverage-report.md regenerated.
+  - docs/results-wording.md ("Added 5 Dec, round 2", all DRAFT) and docs/product-plan.md updated.
+- Results (7,121,520 combinations): every result has 2–3 steps (2 steps: 1,922,681; 3 steps: 5,198,839), none twice; lie check with fitting: never; tip repeating a step: never; Plus = 0–5 in all 1,017,360. Step shares: tryBoth 66.3%, fitting 40.6%, usedSet 37.3%, beginnerFit 28.6%, notSure 23.0%, onlineOnly 21.2%, sliceHook 20.0%, hitNext 17.0%, noMatch 16.7%, lieCheck 2.3%. Tested at 375 px and 1440 px, 0 console errors.
+- Why: Leon to add
+- Decided by: Leon (new wording, Hit the… with card 2, removing repeated tips); suggested by Claude
+- Source: Johnson 2026; PING; Saternus; coach interview; Johnson & Stachura 2019
+- Criterion: R1, R3, U2
+
+## 2026-12-05 — Plus (+) handicap option; "Your next steps" box
+- What changed:
+  - script.js: question 4 has a new option "Plus (+) handicap" after 0–5. scoring.js: a small function (sameRules) treats it exactly like 0–5, so level fit, weights and reasons are the same. No scoring weights were changed.
+  - scoring.js: new nextStepsFor() picks 2–3 numbered steps from the answers (Leon's DRAFT wording, in WORDING.nextStep). Step 1 depends on the match (Great / Good or Close second / Nothing matched), then the most specific of: online only, slice or hook, fitting (0–5, Plus or "Seriously trying to improve"), lessons first (Beginner, 25+), used set (under CHF 500, open to used, a few times a year), 2+ "Not sure" answers. Claude added rules so nothing is said twice or contradicts itself (one lesson step only; Beginner/25+ never get "Book a full fitting"; no used-set step after "Nothing matched"), a fallback for step 1 when there is no "Also worth a look" line, and a SUGGESTION lie-check step (Leon's existing tip) for the 2.3% of results where only 1 step applied.
+  - index.html + style.css: a deep green "Your next steps" box under the detail panel (steps one under the other on phones, side by side on laptops), with the small line "This is a starting point, not a fitting." under it. The old line at the bottom of the results page was removed.
+  - tests/coverage.js: "plus" added to the levels (now 7,121,520 combinations); checks every result has 2–3 next steps with none twice, and that every Plus result is identical to 0–5; counts how often each step shows. docs/coverage-report.md regenerated.
+  - docs/results-wording.md ("Added 5 Dec", all DRAFT) and docs/product-plan.md (question 4, scoring rules) updated.
+- Results: every result has 2–3 steps (2 steps: 2,527,673; 3 steps: 4,593,847); Plus = 0–5 in all 1,017,360 Plus results. Cards with fewer than 2 reasons: 1,796 (was 1,208; the extra 588 are the Plus copies of 0–5 results). Tested at 375 px and 1440 px: no clipped text, no sideways scroll, 0 console errors.
+- Why: tester feedback, 1 and 4 Dec (Tester 1: next step clarity 3/5, "clearer next steps and + handicap")
+- Decided by: Leon (option, steps and wording); order of steps, no-duplicate rules and the lie-check fallback suggested by Claude, Leon to check
+- Source: research-notes.md ("golfers under 5"); Johnson 2026; Johnson & Stachura 2019; PING; Ferguson 2026; coach interview
+- Criterion: R2, R3, U2
+
 ## 2026-12-01 — Source line under the note about the 4 irons
 - What changed: index.html: a grey source line under the trust note, "Our own test of all 6.1 million answer combinations, 2026" (Leon changed it from the first wording, which had brackets and the file name tests/coverage.js, to match the other trust boxes), marked DRAFT in a comment. style.css: one rule (.trust-note-source) puts it on its own line, 10 px below; font and colour are the same as the other trust-box sources.
 - Why: Leon to add

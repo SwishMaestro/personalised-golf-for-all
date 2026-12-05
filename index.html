@@ -777,6 +777,14 @@
         <!-- 3. The detail panel for the selected iron -->
         <section class="r-detail" id="detail" role="tabpanel" tabindex="0"></section>
 
+        <!-- Your next steps (Leon, 5 Dec, from tester feedback): 2–3 steps chosen from the answers by scoring.js -->
+        <section class="r-next" aria-labelledby="next-title">
+          <h2 id="next-title" class="caps">Your next steps</h2>
+          <ol class="r-next-list" id="next-steps"></ol>
+        </section>
+        <!-- One small line under the box (it used to sit at the bottom of the page) -->
+        <p class="r-start-note" id="starting-point"></p>
+
         <!-- 4. Compare your 3 -->
         <section class="r-compare" aria-labelledby="compare-title">
           <h2 id="compare-title" class="caps">Compare your 3</h2>
@@ -809,7 +817,6 @@
         <!-- 7. The end: said once for all 3 irons -->
         <footer class="r-end">
           <p id="prices-line" hidden></p>
-          <p id="starting-point"></p>
           <p class="photo-note">Photos belong to their brands and are used with credit for a non-commercial school project. <a href="#sources" class="r-all-sources">All sources</a></p>
           <button class="button" id="restart-button" type="button">
             Start again

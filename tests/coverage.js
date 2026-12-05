@@ -21,7 +21,7 @@ const OPTIONS = {
   hand: ["right", "left"],
   budget: ["under-500", "500-1000", "1000-1400", "over-1400", "no-limit", "not-sure"],
   used: ["new-only", "open-to-used", "not-sure"],
-  level: ["beginner", "25-plus", "15-24", "6-14", "0-5", "not-sure"],
+  level: ["beginner", "25-plus", "15-24", "6-14", "0-5", "plus", "not-sure"],   // "plus" added 5 Dec
   play: ["few-times", "regularly", "improving"],
   miss: ["fat", "thin", "toe-heel", "slice-hook", "not-sure"],
   flight: ["too-low", "normal", "too-high", "not-sure"],
@@ -44,7 +44,8 @@ const stats = {
   total: 0, closeSecond: 0, valueOffType: 0, noMatch: 0, shortList: 0, totalNoU500: 0, bestNoU500: {}, bestU500: {}, valueFallback: 0, valuePricier: 0, overBudgetCards: 0, cards: 0,
   verdict: {}, appear: {}, slot: { bestMatch: {}, bestValue: {}, closeSecond: {}, alsoGreat: {} },
   reasonCount: { 0: 0, 1: 0, 2: 0, 3: 0 }, alsoLook: 0, mentioned: {}, noLimitationByIron: {}, leftChecks: 0,
-  fewReasonsByIron: {}, fewReasonsBySlot: { bestMatch: 0, bestValue: 0, closeSecond: 0, alsoGreat: 0 }
+  fewReasonsByIron: {}, fewReasonsBySlot: { bestMatch: 0, bestValue: 0, closeSecond: 0, alsoGreat: 0 },
+  stepCount: { 2: 0, 3: 0 }, stepUse: {}, plusChecked: 0   // "Your next steps" (5 Dec)
 };
 const problems = {};   // problem name -> { count, examples[] }
 function problem(name, answers, detail) {
@@ -80,6 +81,38 @@ function check(a, result) {
     if (c2.iron.priceUnknown || c1.iron.priceUnknown || c2.iron.priceCHF > c1.iron.priceCHF - 100) problem("Best value not CHF 100 cheaper than the Best match", a, c2.iron.name + " vs " + c1.iron.name);
   }
   stats.verdict[result.verdict.type] = (stats.verdict[result.verdict.type] || 0) + 1;
+
+  // Your next steps (Leon, 5 Dec): every result has 2–3 steps, no step twice, no unfilled [x]
+  const steps = result.nextSteps || [];
+  if (steps.length < 2 || steps.length > 3) problem("Not 2–3 next steps", a, steps.length + " steps");
+  else stats.stepCount[steps.length]++;
+  const stepKeys = steps.map(function (s) { return s.key; });
+  // Slice/hook (Leon, 5 Dec, round 3): when the step shows, its sentence is not a reason on any card,
+  // and no card drops below 2 reasons because of it (compared with the same card WITH the slice/hook reason)
+  if (stepKeys.indexOf("sliceHook") !== -1) {
+    const same = a.level === "plus" ? Object.assign({}, a, { level: "0-5" }) : a;
+    result.cards.forEach(function (card) {
+      const before = Scoring.reasonsFor(card.iron, same, card.slot, []).length;
+      const without = Scoring.reasonsFor(card.iron, same, card.slot, ["sliceHook"]).length;
+      if (card.reasons.some(function (r) { return r.text === Scoring.WORDING.reason.sliceHook.text; })) {
+        if (without >= Math.min(2, before)) problem("Slice/hook said as a step AND a reason", a, card.iron.name);
+        else stats.sliceKept = (stats.sliceKept || 0) + 1;   // kept so the card still has 2 reasons
+      }
+      if (before >= 2 && card.reasons.length < 2) problem("Card lost its 2nd reason (slice/hook)", a, card.iron.name);
+      stats.sliceCards = (stats.sliceCards || 0) + 1;
+    });
+  }
+  // The lie-check filler never shows with the fitting step (Leon, 5 Dec, round 2)
+  if (stepKeys.indexOf("lieCheck") !== -1 && stepKeys.indexOf("fitting") !== -1) problem("Lie check together with the fitting step", a);
+  // "Good to know" never repeats a step: the used-set tip with the used-set step, the not-sure tip with the not-sure step
+  const W = Scoring.WORDING, tipTexts = result.tips.map(function (t) { return t.text; });
+  if (stepKeys.indexOf("usedSet") !== -1 && tipTexts.indexOf(W.tip.usedLessons.text) !== -1) problem("Tip repeats a next step", a, "used set");
+  if (stepKeys.indexOf("notSure") !== -1 && tipTexts.some(function (t) { return t.indexOf("You weren't sure about") === 0; })) problem("Tip repeats a next step", a, "not sure");
+  if (new Set(stepKeys).size !== stepKeys.length) problem("Same next step twice", a, stepKeys.join(", "));
+  steps.forEach(function (s) {
+    stats.stepUse[s.key] = (stats.stepUse[s.key] || 0) + 1;
+    if (/\[\w+\]|NaN|undefined/.test(s.text)) problem("Unfilled [x], NaN or undefined in a sentence", a, s.text);
+  });
 
   if (result.cards.length !== 3) problem("Fewer than 3 irons", a, result.cards.length + " irons");
   const ids = new Set(result.cards.map(function (c) { return c.iron.id; }));
@@ -140,6 +173,12 @@ OPTIONS.hand.forEach(function (hand) {
                   try { result = Scoring.recommend(a, irons); }
                   catch (e) { problem("Error (crash)", a, e.message); return; }
                   check(a, result);
+                  // Plus (+) handicap must give exactly the same result as 0–5 (Leon, 5 Dec)
+                  if (level === "plus") {
+                    const same = Scoring.recommend(Object.assign({}, a, { level: "0-5" }), irons);
+                    if (JSON.stringify(same) !== JSON.stringify(result)) problem("Plus result differs from 0–5", a);
+                    stats.plusChecked++;
+                  }
                 });
               });
             });
@@ -264,6 +303,8 @@ const report = [
   "| Best value is at least CHF 100 cheaper than the Best match | " + (problems["Best value not CHF 100 cheaper than the Best match"] ? "not in " + num(problems["Best value not CHF 100 cheaper than the Best match"].count) + " results" : "always") + " | " + yesNo(!problems["Best value not CHF 100 cheaper than the Best match"]) + " |",
   "| 0% of cards with fewer than 2 reasons | " + pct(fewReasons, stats.cards) + " (" + num(fewReasons) + " cards) | " + yesNo(fewReasons === 0) + " |",
   "| 0% of cards with no limitation | " + pct(noLimitation, stats.cards) + " (" + num(noLimitation) + " cards) | " + yesNo(noLimitation === 0) + " |",
+  "| Every result has 2–3 next steps, none twice (5 Dec) | " + (problems["Not 2–3 next steps"] ? "not in " + num(problems["Not 2–3 next steps"].count) + " results" : "always (2 steps: " + num(stats.stepCount[2]) + ", 3 steps: " + num(stats.stepCount[3]) + ")") + " | " + yesNo(!problems["Not 2–3 next steps"] && !problems["Same next step twice"]) + " |",
+  "| Plus (+) handicap gives exactly the same result as 0–5 (5 Dec) | " + (problems["Plus result differs from 0–5"] ? "differs in " + num(problems["Plus result differs from 0–5"].count) + " results" : "same in all " + num(stats.plusChecked)) + " | " + yesNo(!problems["Plus result differs from 0–5"]) + " |",
   "| A \"No match\" or short-list message for profile 5 | " + (profileResults[4].noMatch ? profileResults[4].noMatch.kind + ": \"" + profileResults[4].noMatch.text + "\"" : "no") + " | " + yesNo(Boolean(profileResults[4].noMatch)) + " |",
   "",
   "\"Under CHF 500\" results, reported separately (" + num(totalU500) + " combinations): Best match " + Object.keys(stats.bestU500).sort(function (x, y) { return stats.bestU500[y] - stats.bestU500[x]; }).map(function (n) { return n + " " + pct(stats.bestU500[n], totalU500); }).join(", ") + ".",
@@ -271,7 +312,7 @@ const report = [
   "",
   "",
   "## Totals",
-  "- Answer combinations tested: **" + num(stats.total) + "** (2 hands × 6 budgets × 3 used × 6 levels × 3 how often × 5 misses × 4 flights × 157 question 8 answers × 3 goals; question 10 skipped)",
+  "- Answer combinations tested: **" + num(stats.total) + "** (2 hands × 6 budgets × 3 used × 7 levels × 3 how often × 5 misses × 4 flights × 157 question 8 answers × 3 goals; question 10 skipped)",
   "- Cards checked: " + num(stats.cards),
   "- Problems: " + (problemNames.length ? problemNames.map(function (n) { return n + " " + num(problems[n].count); }).join("; ") : "**none**"),
   "",
@@ -293,6 +334,15 @@ const report = [
   "- A \"Best value\" iron costs more than the Best match iron: " + num(stats.valuePricier) + " (" + pct(stats.valuePricier, stats.total) + ")",
   "- Cards with an \"Also worth a look\" line: " + num(stats.alsoLook) + " (" + pct(stats.alsoLook, stats.cards) + ")",
   "- Cards for left-handed golfers with \"Check it comes left-handed before you buy.\" (iron's left-handed availability unknown): " + num(stats.leftChecks) + (problems["Left-handed check missing"] ? " (**missing on " + num(problems["Left-handed check missing"].count) + "**)" : ", shown on every one of them"),
+  "",
+  "Your next steps, how often each step shows (5 Dec): " + Object.keys(stats.stepUse).sort(function (x, y) { return stats.stepUse[y] - stats.stepUse[x]; })
+    .map(function (k) { return k + " " + pct(stats.stepUse[k], stats.total); }).join(", ") +
+    ". (lieCheck = the SUGGESTION step, only added when no other step applies.) Lie check with the fitting step: " +
+    (problems["Lie check together with the fitting step"] ? "**" + num(problems["Lie check together with the fitting step"].count) + " times**" : "never") +
+    ". A \"Good to know\" tip repeating a step: " + (problems["Tip repeats a next step"] ? "**" + num(problems["Tip repeats a next step"].count) + " times**" : "never") + ".",
+  "Slice/hook (round 3): " + num(stats.sliceCards || 0) + " cards checked in results with the slice/hook step; the sentence also shown as a card reason: " +
+    (problems["Slice/hook said as a step AND a reason"] ? "**" + num(problems["Slice/hook said as a step AND a reason"].count) + " times**" : "never") +
+    "; kept as a reason only because the card would otherwise drop below 2 reasons: " + num(stats.sliceKept || 0) + " cards; cards that had 2+ reasons and now have fewer: " + (problems["Card lost its 2nd reason (slice/hook)"] ? "**" + num(problems["Card lost its 2nd reason (slice/hook)"].count) + "**" : "none") + ".",
   "",
   "Iron type verdicts: " + Object.keys(stats.verdict).map(function (t) { return t + " " + pct(stats.verdict[t], stats.total); }).join(", "),
   "",

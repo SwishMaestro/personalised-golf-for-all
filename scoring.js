@@ -102,8 +102,33 @@
     labelLineClose: "Best match: the best fit for your answers, and already the best value. Close second: your next-best fit. Also great: a strong option from another brand.",
     // "Not sure" names (results-wording.md, Added 29 Nov), by question id
     notSureNames: { budget: "your budget", used: "used irons", level: "your level", miss: "your usual miss",
-                    flight: "your ball flight", priority: "what matters most", goal: "your goal" }
+                    flight: "your ball flight", priority: "what matters most", goal: "your goal" },
+    // "Your next steps" box (DRAFT by Leon, 5 Dec, from tester feedback; Leon will edit).
+    // [best] = the Best match, [other] = the Also great iron, [type] = the verdict type (see TYPE_NAMES).
+    nextStep: {
+      tryBoth:      { text: "Try the [best] and the [other] side by side at a shop or demo day before you buy.", sources: "Johnson 2026" },
+      // [second] = the iron on card 2 (Leon, 5 Dec, round 2)
+      hitNext:      { text: "Hit the [best] next to the [second] before deciding.", sources: "Johnson 2026" },
+      noMatch:      { text: "Look at a used set of [type], or a slightly bigger budget.", sources: "Johnson & Stachura 2019" },
+      // Round 2 (Leon, 5 Dec, after the source check): fitting, beginner, slice/hook and not-sure lines replaced
+      fitting:      { text: "Book a fitting and ask for a lie check: in one test, the right lie put shots about 5 yards closer together.", sources: "PING; Saternus" },
+      beginnerFit:  { text: "A fitting is an option, not a must: a demo day where you can hit a few irons is a good first step.", sources: "Johnson 2026" },   // round 3 (Leon, 5 Dec)
+      usedSet:      { text: "Look for a 2–4 year old used [best] or similar, and spend the savings on lessons.", sources: "Johnson & Stachura 2019; coach" },
+      onlineOnly:   { text: "Check your lie and length in a shop before ordering online.", sources: "Ferguson 2026" },
+      // sliceHook: the approved reason, exactly (set just below this list, so the two can never differ)
+      notSure:      { text: "You weren't sure about [x]: a lesson or fitting can tell you, then redo this quiz.", sources: "" },   // [x] = the same names as the "Not sure" tip
+      // SUGGESTION (Claude, 5 Dec, Leon to approve): only when no other step applies, so every result has
+      // at least 2 steps. The wording is Leon's existing lie tip (tip.lie above).
+      lieCheck:     { text: "Ask the shop for a lie check: in one test, the right lie puts shots about 5 yards closer together.", sources: "PING; Saternus" }
+    },
+    // The small line under the "Your next steps" box (Leon, 5 Dec)
+    startingPoint: { text: "This is a starting point, not a fitting.", sources: "Johnson 2026" }
   };
+  // The slice/hook step uses the approved slice/hook reason exactly (Leon, 5 Dec, round 2)
+  WORDING.nextStep.sliceHook = WORDING.reason.sliceHook;
+  // The verdict type as written in "a used set of [type]" (Claude's wording, from the verdict sentences above)
+  const TYPE_NAMES = { "game improvement": "game-improvement irons", "players' distance": "players' distance irons",
+                       "players' cavity": "players' cavity-back irons", "blade": "blades" };
 
   /* =========================================================
      2. SETTINGS (Leon's decisions, product-plan section 4 and results-wording.md 29 Nov)
@@ -223,8 +248,14 @@
   /* =========================================================
      5. RECOMMEND: the whole result for one set of answers
      ========================================================= */
+  // "Plus (+) handicap" (Leon, 5 Dec) uses exactly the same rules as 0–5: level fit, weights and reasons
+  // (research-notes.md, "golfers under 5"). So the scoring sees "0-5"; the scorecard still shows "Plus (+) handicap".
+  function sameRules(answers) {
+    return answers.level === "plus" ? Object.assign({}, answers, { level: "0-5" }) : answers;
+  }
+
   function recommend(answers, irons) {
-    const a = answers;
+    const a = sameRules(answers);
     const w = weightsFor(a);
 
     // Score every iron in the golfer's hand. Sold-out irons never go on a card (round 4);
@@ -322,7 +353,7 @@
         score: p.c.score,
         match: { level: matchLevel(p.c), words: WORDING.matchWords[matchLevel(p.c)] },
         overBudget: p.c.over > 0 ? fill(WORDING.overBudget, { x: formatChf(p.c.over) }) : null,
-        reasons: reasonsFor(iron, a, p.slot),
+        reasons: reasonsFor(iron, a, p.slot, []),
         tradeOff: WORDING.tradeOff[iron.type],
         limitation: limitationFor(iron),
         // Always shown to left-handed golfers when it isn't confirmed (Leon, 29 Nov, round 2)
@@ -338,17 +369,30 @@
     const nothingMatched = shortOfIrons && fitCount === 0;
     const topOverall = scored.slice().sort(byScore)[0];
     const verdictType = nothingMatched ? topOverall.iron.type : best.iron.type;
+    const nextSteps = nextStepsFor(a, cards, nothingMatched, secondSlot === "closeSecond", verdictType);
+    // When the slice/hook step shows, the same sentence is not repeated as a reason on the cards (Leon, 5 Dec, round 3).
+    // Exception (Claude, Leon to check): a card keeps it if leaving it out would drop the card below 2 reasons.
+    if (nextSteps.some(function (s) { return s.key === "sliceHook"; })) {
+      cards.forEach(function (card) {
+        const without = reasonsFor(card.iron, a, card.slot, ["sliceHook"]);
+        if (without.length >= Math.min(2, card.reasons.length)) card.reasons = without;
+      });
+    }
     return {
       verdict: Object.assign({ type: verdictType }, WORDING.verdict[verdictType]),
       labelLine: nothingMatched ? null : (secondSlot === "closeSecond" ? WORDING.labelLineClose : WORDING.labelLine),   // what the 3 labels mean
-      startingPoint: WORDING.limitation.always,                 // shown once, above the cards
+      nextSteps: nextSteps,
+      startingPoint: WORDING.startingPoint,                     // one small line under "Your next steps"
       noMatch: !shortOfIrons ? null : fitCount === 0 ?
         { kind: "noMatch", text: fill(WORDING.noMatch, { x: formatChf(maxOver) }), sources: "" } :
         { kind: "shortList", sources: WORDING.shortList.sources,
           text: fill(WORDING.shortList.text, { n: fitCount, sets: fitCount === 1 ? "set" : "sets", fit: fitCount === 1 ? "fits" : "fit",
                                                ones: 3 - fitCount === 1 ? "one" : "ones" }) },
       cards: cards,
-      tips: tipsFor(a),
+      // "Good to know" leaves out a tip when a next step already says it (used set, not sure: Leon, 5 Dec)
+      tips: tipsFor(a).filter(function (tip) {
+        return !tip.key || !nextSteps.some(function (s) { return s.key === tip.key; });
+      }).map(function (tip) { return { text: tip.text, sources: tip.sources }; }),
       closeSecond: secondSlot === "closeSecond",                // for the coverage report only
       suitableTypes: suitableTypes,                             // for the coverage report only
       weights: w                                                // for the coverage report only
@@ -365,8 +409,9 @@
      Order: level fit (Best match only), what the golfer ranked first, then level, miss, flight,
      other ranked choices, the rest. At most 3; if fewer than 2, the fallback reason (round 2).
      ========================================================= */
-  function reasonsFor(iron, a, slot) {
-    const out = reasonList(iron, a, slot).slice(0, 3);
+  // skip: reason keys to leave out (e.g. ["sliceHook"] when the same sentence is already a next step)
+  function reasonsFor(iron, a, slot, skip) {
+    const out = reasonList(iron, a, slot, skip || []).slice(0, 3);
     // Fewer than 2 reasons: add fallback sentences that are true, up to 2 reasons in total (round 4)
     fallbackReasons(iron, a).forEach(function (f) { if (out.length < 2) out.push(f); });
     return out;
@@ -384,10 +429,11 @@
     return list;
   }
 
-  function reasonList(iron, a, slot) {
+  function reasonList(iron, a, slot, skip) {
     const r = iron.ratings;
     const out = [];
     const add = function (item, values) {
+      if (skip.indexOf(item.key) !== -1) return;                           // already said as a next step
       if (out.some(function (o) { return o.key === item.key; })) return;   // never the same sentence twice
       out.push({ key: item.key, text: fill(item.text, values || {}), sources: item.sources });
     };
@@ -475,22 +521,77 @@
   function tipsFor(a) {
     const T = WORDING.tip;
     const tips = [];
-    if (a.budget === "under-500" || a.play === "few-times" || a.used === "open-to-used") tips.push(T.usedLessons);
+    if (a.budget === "under-500" || a.play === "few-times" || a.used === "open-to-used") tips.push(Object.assign({ key: "usedSet" }, T.usedLessons));
     const m = (a.measurements && a.measurements !== "skipped") ? a.measurements : {};
     if (m.driverSpeedMph) tips.push({ text: fill(T.flex.text, { flex: flexFor(m.driverSpeedMph) }), sources: T.flex.sources });
     if (m.heightCm || m.wristToFloorCm) tips.push(T.lie);
     // "Not sure" answers: one sentence for all of them, e.g. "used irons, your usual miss and your goal"
-    const unsureNames = Object.keys(WORDING.notSureNames).filter(function (id) {
+    const unsure = unsureNames(a);
+    if (unsure.length === 1) tips.push({ key: "notSure", text: fill(T.notSure.text, { x: unsure[0] }), sources: T.notSure.sources });
+    if (unsure.length > 1) tips.push({ key: "notSure", text: fill(T.notSureMany.text, { x: listText(unsure) }), sources: T.notSureMany.sources });
+    tips.push(T.outsideEurope);
+    return tips;
+  }
+
+  /* =========================================================
+     8b. YOUR NEXT STEPS (Leon, 5 Dec, from tester feedback; round 2 after the source check): 2–3 numbered steps.
+     Step 1 is always about the match:
+       Nothing matched -> noMatch; Best match not a Great match, or card 2 is a Close second -> hitNext
+       (the Best match next to the card 2 iron); otherwise -> tryBoth (the Best match and the Also great).
+     Then, in this order (most specific first: the order is Claude's suggestion, Leon to check), max 3 in total:
+       online only (Best match) -> onlineOnly; slice or hook -> sliceHook; 0–5, Plus or "Seriously trying
+       to improve" -> fitting; Beginner or 25+ -> beginnerFit; under CHF 500, open to used or a few times
+       a year -> usedSet; 2+ "Not sure" answers -> notSure.
+     No duplicates (Claude's rules, Leon to check):
+       - only ONE "lesson or fitting" step (sliceHook or notSure: both end in "a lesson or fitting");
+       - only ONE "get fitted" step: Beginner or 25+ get beginnerFit, never fitting as well
+         (a beginner who is "Seriously trying to improve" would otherwise be told twice);
+       - after noMatch ("a used set of…"), usedSet is not added.
+     If only 1 step applies, lieCheck is added (SUGGESTION, see WORDING.nextStep). It can never show with
+     fitting (Leon, round 2): fitting already says "ask for a lie check", and it is checked again below.
+     ========================================================= */
+  function nextStepsFor(a, cards, nothingMatched, closeSecond, verdictType) {
+    const S = WORDING.nextStep;
+    const best = cards[0], second = cards[1] || cards[0], other = cards[cards.length - 1];
+    const step = function (key, values) { return { key: key, text: fill(S[key].text, values || {}), sources: S[key].sources }; };
+    const steps = [];
+    const has = function (key) { return steps.some(function (s) { return s.key === key; }); };
+
+    // Step 1: by match
+    if (nothingMatched) steps.push(step("noMatch", { type: TYPE_NAMES[verdictType] }));
+    else if (best.match.level !== "great" || closeSecond) steps.push(step("hitNext", { best: best.iron.name, second: second.iron.name }));
+    else steps.push(step("tryBoth", { best: best.iron.name, other: other.iron.name }));
+
+    // The other steps, most specific first
+    const beginner = a.level === "beginner" || a.level === "25-plus";
+    const unsure = unsureNames(a);
+    const candidates = [
+      best.iron.onlineOnly && "onlineOnly",
+      a.miss === "slice-hook" && "sliceHook",
+      !beginner && (a.level === "0-5" || a.play === "improving") && "fitting",
+      beginner && "beginnerFit",
+      !nothingMatched && (a.budget === "under-500" || a.used === "open-to-used" || a.play === "few-times") && "usedSet",
+      unsure.length >= 2 && "notSure"
+    ].filter(Boolean);
+    candidates.forEach(function (key) {
+      if (steps.length >= 3) return;
+      if (key === "notSure" && has("sliceHook")) return;   // one "lesson or fitting" step only
+      steps.push(step(key, { best: best.iron.name, x: listText(unsure) }));
+    });
+    if (steps.length < 2 && !has("fitting")) steps.push(step("lieCheck"));
+    return steps.map(function (s) { return { key: s.key, text: s.text, sources: s.sources }; });
+  }
+
+  // The "Not sure" answers, as names: e.g. ["your budget", "your goal"] (used by the tip and the next step)
+  function unsureNames(a) {
+    return Object.keys(WORDING.notSureNames).filter(function (id) {
       const v = a[id];
       return id === "priority" ? (Array.isArray(v) && v[0] === "not-sure") : v === "not-sure";
     }).map(function (id) { return WORDING.notSureNames[id]; });
-    if (unsureNames.length === 1) tips.push({ text: fill(T.notSure.text, { x: unsureNames[0] }), sources: T.notSure.sources });
-    if (unsureNames.length > 1) {
-      const list = unsureNames.slice(0, -1).join(", ") + " and " + unsureNames[unsureNames.length - 1];
-      tips.push({ text: fill(T.notSureMany.text, { x: list }), sources: T.notSureMany.sources });
-    }
-    tips.push(T.outsideEurope);
-    return tips;
+  }
+  // ["a", "b", "c"] -> "a, b and c"
+  function listText(names) {
+    return names.length < 2 ? (names[0] || "") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
   }
 
   // Flex chart (results-wording.md): Ladies under 72 mph, Senior 72–83, Regular 84–96, Stiff 97–104, X-Stiff 105+
@@ -518,7 +619,8 @@
   function formatScore(n) { return n === 10 ? "10" : Number.isInteger(n) ? n.toFixed(1) : String(n); }
 
   // SETTINGS is shared so tests/coverage.js can try other level-fit weights
-  const Scoring = { recommend: recommend, weightsFor: weightsFor, scoreIron: scoreIron, formatChf: formatChf,
+  // reasonsFor is shared so tests/coverage.js can compare the cards with and without the slice/hook reason
+  const Scoring = { recommend: recommend, weightsFor: weightsFor, scoreIron: scoreIron, formatChf: formatChf, reasonsFor: reasonsFor,
                     WORDING: WORDING, SETTINGS: SETTINGS, LEVEL_FIT: LEVEL_FIT };
   if (typeof module !== "undefined" && module.exports) module.exports = Scoring;   // Node
   else root.Scoring = Scoring;                                                       // browser

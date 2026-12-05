@@ -76,6 +76,7 @@ const QUESTIONS = [
       { value: "15-24", label: "15–24" },
       { value: "6-14", label: "6–14" },
       { value: "0-5", label: "0–5" },
+      { value: "plus", label: "Plus (+) handicap" },   // Leon, 5 Dec (tester feedback): same rules as 0–5
       { value: "not-sure", label: "Not sure" }
     ],
     note: { approved: true,
@@ -596,6 +597,10 @@ function renderResults(result) {
   const prices = document.getElementById("prices-line");
   prices.hidden = dates.length === 0;
   prices.textContent = dates.length ? "Prices change; we checked them on " + dates.join(" and ") + "." : "";   // Leon's line, said once for all 3
+  // Your next steps (Leon, 5 Dec): 2–3 numbered steps from scoring.js, then the "starting point" line under the box
+  document.getElementById("next-steps").innerHTML = result.nextSteps.map(function (s) {
+    return "<li><p>" + esc(s.text) + citeHtml(s.sources) + "</p></li>";
+  }).join("");
   document.getElementById("starting-point").innerHTML = esc(result.startingPoint.text) + citeHtml(result.startingPoint.sources);
 
   updateSelection();

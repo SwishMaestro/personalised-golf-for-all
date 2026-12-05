@@ -1,7 +1,7 @@
 <!-- Written automatically by tests/coverage.js (Claude, AI, for Leon). Re-run: node tests/coverage.js -->
 # Coverage report
 
-Run on 2026-12-01 with 40 irons (data/irons.json) and scoring.js. Took 110 s.
+Run on 2026-12-05 with 40 irons (data/irons.json) and scoring.js. Took 220 s.
 
 Level-fit weight: 3 (level fit ratings: first type 5, second type 3, other 1).
 
@@ -9,101 +9,106 @@ Level-fit weight: 3 (level fit ratings: first type 5, second type 3, other 1).
 | Target | Result | Met? |
 |---|---|---|
 | Every active iron appears in a top 3 OR in an "Also worth a look" line | 4 never appear (see below) | ❌ **no** |
-| No iron is Best match in more than 25% of combinations ("Under CHF 500" results left out) | highest: Callaway Quantum Max OS 16.1% of 5,086,800 | ✅ yes |
+| No iron is Best match in more than 25% of combinations ("Under CHF 500" results left out) | highest: Callaway Quantum Max OS 13.8% of 5,934,600 | ✅ yes |
 | Sold-out irons are never on a card | never | ✅ yes |
 | Best value is the verdict type or the second type from level fit | always | ✅ yes |
 | Best value is at least CHF 100 cheaper than the Best match | always | ✅ yes |
-| 0% of cards with fewer than 2 reasons | 0.0% (1,208 cards) | ❌ **no** |
+| 0% of cards with fewer than 2 reasons | 0.0% (1,796 cards) | ❌ **no** |
 | 0% of cards with no limitation | 0.0% (0 cards) | ✅ yes |
+| Every result has 2–3 next steps, none twice (5 Dec) | always (2 steps: 1,922,681, 3 steps: 5,198,839) | ✅ yes |
+| Plus (+) handicap gives exactly the same result as 0–5 (5 Dec) | same in all 1,017,360 | ✅ yes |
 | A "No match" or short-list message for profile 5 | noMatch: "Nothing matched every answer, so here are the 3 closest irons. They're up to CHF 802 over your budget, and a good used set could bring the price down." | ✅ yes |
 
-"Under CHF 500" results, reported separately (1,017,360 combinations): Best match Takomo 201 MKII 56.2%, Decathlon Inesis 500 43.8%.
-Highest Best match share over ALL results (for comparison): Takomo 201 MKII 20.3%.
+"Under CHF 500" results, reported separately (1,186,920 combinations): Best match Takomo 201 MKII 62.4%, Decathlon Inesis 500 37.6%.
+Highest Best match share over ALL results (for comparison): Takomo 201 MKII 21.2%.
 
 
 ## Totals
-- Answer combinations tested: **6,104,160** (2 hands × 6 budgets × 3 used × 6 levels × 3 how often × 5 misses × 4 flights × 157 question 8 answers × 3 goals; question 10 skipped)
-- Cards checked: 18,312,480
-- Problems: Card with fewer than 2 reasons 1,208
+- Answer combinations tested: **7,121,520** (2 hands × 6 budgets × 3 used × 7 levels × 3 how often × 5 misses × 4 flights × 157 question 8 answers × 3 goals; question 10 skipped)
+- Cards checked: 21,364,560
+- Problems: Card with fewer than 2 reasons 1,796
 
 | Check | Result |
 |---|---|
 | Every combination gives 3 irons | yes |
 | Never the wrong hand | yes |
 | No NaN, no errors, no unfilled [x] | yes |
-| Every card has 2+ reasons | **no**: 1,208 of 18,312,480 cards (0.0%) |
+| Every card has 2+ reasons | **no**: 1,796 of 21,364,560 cards (0.0%) |
 | Every card has 1 trade-off | yes |
 | Every card has 1 limitation | yes |
 
 Other numbers:
-- Reasons per card: 0 = 0, 1 = 1,208, 2 = 782,233, 3 = 17,529,039
-- "Nothing matched…" results (0 irons fit): 1,017,360 (16.7%)
+- Reasons per card: 0 = 0, 1 = 1,796, 2 = 1,299,238, 3 = 20,063,526
+- "Nothing matched…" results (0 irons fit): 1,186,920 (16.7%)
 - "Only [n] new set(s) fit your budget…" results: 0 (0.0%)
-- Cards over budget ("CHF [x] over your budget."): 4,349,913
-- Card 2 is a "Close second" (no suitable Good match at least CHF 100 cheaper than the Best match): 2,120,456 (34.7%); of those, not a suitable type: 631,313 (10.3% of all results)
+- Cards over budget ("CHF [x] over your budget."): 5,100,035
+- Card 2 is a "Close second" (no suitable Good match at least CHF 100 cheaper than the Best match): 2,400,644 (33.7%); of those, not a suitable type: 840,063 (11.8% of all results)
 - A "Best value" iron costs more than the Best match iron: 0 (0.0%)
-- Cards with an "Also worth a look" line: 14,078,771 (76.9%)
+- Cards with an "Also worth a look" line: 15,860,020 (74.2%)
 - Cards for left-handed golfers with "Check it comes left-handed before you buy." (iron's left-handed availability unknown): 0, shown on every one of them
 
-Iron type verdicts: game improvement 44.1%, players' distance 31.3%, players' cavity 21.3%, blade 3.3%
+Your next steps, how often each step shows (5 Dec): tryBoth 66.3%, fitting 40.6%, usedSet 37.3%, beginnerFit 28.6%, notSure 23.0%, onlineOnly 21.2%, sliceHook 20.0%, hitNext 17.0%, noMatch 16.7%, lieCheck 2.3%. (lieCheck = the SUGGESTION step, only added when no other step applies.) Lie check with the fitting step: never. A "Good to know" tip repeating a step: never.
+Slice/hook (round 3): 4,272,912 cards checked in results with the slice/hook step; the sentence also shown as a card reason: never; kept as a reason only because the card would otherwise drop below 2 reasons: 668 cards; cards that had 2+ reasons and now have fewer: none.
+
+Iron type verdicts: game improvement 37.9%, players' distance 29.2%, players' cavity 27.9%, blade 5.0%
 
 ## Problem examples (first 3 of each)
-### Card with fewer than 2 reasons (1,208)
+### Card with fewer than 2 reasons (1,796)
 - hand right, budget not-sure, used new-only, level 6-14, play few-times, miss fat, flight normal, priority ["not-sure"], goal score-now  →  Also great: Srixon ZXi7 (1)
 - hand right, budget not-sure, used new-only, level 6-14, play few-times, miss fat, flight normal, priority ["not-sure"], goal not-sure  →  Also great: Srixon ZXi7 (1)
 - hand right, budget not-sure, used new-only, level 6-14, play few-times, miss fat, flight not-sure, priority ["not-sure"], goal score-now  →  Also great: Srixon ZXi7 (1)
 
-Cards with fewer than 2 reasons, by card: Best match 72, Best value 204, Close second 76, Also great 856. By iron (top 10): PING i240 338, Srixon ZXi7 278, Wilson Staff Model XB 132, Takomo 201 MKII 80, Decathlon Inesis 500 72, Decathlon Inesis 900 Combo 72, Titleist T150 72, Titleist T250 64, TaylorMade P7MB 36, Cobra King / 3DP X 36
+Cards with fewer than 2 reasons, by card: Best match 72, Best value 360, Close second 76, Also great 1,288. By iron (top 10): PING i240 656, Srixon ZXi7 356, Wilson Staff Model XB 240, Takomo 201 MKII 128, TaylorMade P7MB 72, Decathlon Inesis 500 72, Decathlon Inesis 900 Combo 72, Titleist T150 72, Titleist T250 64, Cobra King / 3DP X 36
 
 
 
 ## How often each iron appears in a top 3
-Share of all 6,104,160 results.
+Share of all 7,121,520 results.
 
 "Named in Also worth a look" = share of results where the iron is named in that line on one of the 3 cards (not a top 3 place).
 
 | Iron | Type | Any card | Best match | Best value | Close second | Also great | Named in Also worth a look |
 |---|---|---|---|---|---|---|---|
-| Decathlon Inesis 500 | game improvement | 58.2% | 12.8% | 32.1% | 9.6% | 3.7% | 0.0% |
-| Takomo 201 MKII | players' distance | 54.5% | 20.3% | 24.1% | 0.2% | 9.9% | 0.0% |
-| Decathlon Inesis 900 Combo | game improvement | 30.4% | 0.0% | 0.0% | 12.7% | 17.7% | 33.2% |
-| Callaway Quantum Max OS | game improvement | 29.5% | 13.4% | 0.0% | 3.9% | 12.2% | 12.2% |
-| Srixon ZXiR | game improvement | 21.8% | 5.6% | 0.0% | 0.3% | 15.9% | 20.5% |
-| Srixon ZXi7 | players' cavity | 17.0% | 7.7% | 0.0% | 0.4% | 8.9% | 5.7% |
-| Wilson DYNAPWR Forged 2026 | players' distance | 14.3% | 8.4% | 0.1% | 1.3% | 4.5% | 0.3% |
-| Wilson Staff Model XB | players' cavity | 10.5% | 3.1% | 5.3% | 0.8% | 1.3% | 0.0% |
-| Cobra King / 3DP X | game improvement | 9.9% | 4.4% | 0.0% | 0.6% | 4.8% | 14.8% |
-| PING i240 | players' cavity | 8.2% | 2.4% | 0.0% | 0.5% | 5.3% | 18.3% |
-| Titleist T350 | game improvement | 8.0% | 6.8% | 0.0% | 0.0% | 1.1% | 0.9% |
-| Srixon ZXi5 | players' distance | 7.5% | 1.4% | 0.0% | 3.1% | 3.0% | 12.2% |
-| Titleist T150 | players' cavity | 6.8% | 5.0% | 0.0% | 0.0% | 1.7% | 9.7% |
-| Mizuno Pro M-15 | players' distance | 3.9% | 2.6% | 0.0% | 0.0% | 1.4% | 0.0% |
-| Cobra KING MAX | game improvement | 3.6% | 0.6% | 0.0% | 0.0% | 3.0% | 29.9% |
-| TaylorMade P7CB (2024) | players' cavity | 3.4% | 0.0% | 3.0% | 0.0% | 0.4% | 22.4% |
-| Callaway Apex MB | blade | 2.8% | 1.7% | 0.0% | 0.2% | 0.8% | 1.2% |
-| TaylorMade P7MB | blade | 2.4% | 0.9% | 0.6% | 0.0% | 0.8% | 0.0% |
-| Mizuno JPX925 Hot Metal Pro | players' distance | 1.9% | 0.0% | 0.0% | 0.5% | 1.4% | 14.9% |
-| Callaway TI Fusion 250 | game improvement | 1.5% | 1.3% | 0.0% | 0.0% | 0.2% | 2.7% |
-| Titleist T250 | players' distance | 1.3% | 1.1% | 0.0% | 0.0% | 0.2% | 6.0% |
-| PING i540 | players' distance | 1.1% | 0.3% | 0.0% | 0.1% | 0.7% | 9.0% |
-| PING Blueprint T | blade | 1.0% | 0.0% | 0.0% | 0.3% | 0.7% | 3.8% |
-| Callaway Apex Ai200 | players' distance | 0.6% | 0.2% | 0.0% | 0.0% | 0.4% | 5.6% |
-| TaylorMade Qi Max | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 33.2% |
-| Callaway Apex Ai150 | players' cavity | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 2.2% |
-| Takomo 101 MKII | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 88.6% |
-| Callaway Quantum Max | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
+| Takomo 201 MKII | players' distance | 57.1% | 21.2% | 27.1% | 0.2% | 8.6% | 0.0% |
+| Decathlon Inesis 500 | game improvement | 51.8% | 10.9% | 27.6% | 9.7% | 3.5% | 0.0% |
+| Decathlon Inesis 900 Combo | game improvement | 27.6% | 0.0% | 0.0% | 10.9% | 16.7% | 28.9% |
+| Callaway Quantum Max OS | game improvement | 27.5% | 11.5% | 0.0% | 4.5% | 11.5% | 10.5% |
+| Srixon ZXi7 | players' cavity | 21.0% | 9.4% | 0.0% | 0.3% | 11.3% | 7.6% |
+| Srixon ZXiR | game improvement | 19.7% | 4.8% | 0.0% | 0.3% | 14.6% | 18.9% |
+| Wilson Staff Model XB | players' cavity | 14.2% | 4.3% | 7.0% | 1.0% | 1.8% | 0.0% |
+| Wilson DYNAPWR Forged 2026 | players' distance | 13.9% | 7.7% | 0.1% | 1.5% | 4.5% | 0.3% |
+| PING i240 | players' cavity | 11.5% | 4.0% | 0.0% | 0.4% | 7.1% | 21.1% |
+| Cobra King / 3DP X | game improvement | 8.5% | 3.8% | 0.0% | 0.5% | 4.1% | 13.4% |
+| Titleist T150 | players' cavity | 8.1% | 6.0% | 0.0% | 0.0% | 2.0% | 12.9% |
+| Titleist T350 | game improvement | 6.8% | 5.9% | 0.0% | 0.0% | 1.0% | 0.8% |
+| Srixon ZXi5 | players' distance | 6.6% | 1.2% | 0.0% | 2.9% | 2.6% | 11.6% |
+| Callaway Apex MB | blade | 4.1% | 2.6% | 0.0% | 0.2% | 1.3% | 2.0% |
+| TaylorMade P7CB (2024) | players' cavity | 4.1% | 0.0% | 3.4% | 0.0% | 0.6% | 28.9% |
+| TaylorMade P7MB | blade | 3.7% | 1.4% | 0.9% | 0.0% | 1.3% | 0.0% |
+| Mizuno Pro M-15 | players' distance | 3.4% | 2.2% | 0.0% | 0.0% | 1.2% | 0.0% |
+| Cobra KING MAX | game improvement | 3.1% | 0.5% | 0.0% | 0.0% | 2.6% | 26.1% |
+| Mizuno JPX925 Hot Metal Pro | players' distance | 2.0% | 0.0% | 0.0% | 0.8% | 1.2% | 13.5% |
+| PING Blueprint T | blade | 1.5% | 0.0% | 0.0% | 0.4% | 1.1% | 5.9% |
+| Callaway TI Fusion 250 | game improvement | 1.3% | 1.1% | 0.0% | 0.0% | 0.2% | 2.3% |
+| Titleist T250 | players' distance | 1.1% | 0.9% | 0.0% | 0.0% | 0.2% | 5.2% |
+| PING i540 | players' distance | 1.0% | 0.3% | 0.0% | 0.1% | 0.6% | 8.1% |
+| Callaway Apex Ai200 | players' distance | 0.5% | 0.2% | 0.0% | 0.0% | 0.4% | 5.5% |
+| TaylorMade Qi Max | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 30.7% |
+| Callaway Apex Ai150 | players' cavity | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 3.0% |
+| Takomo 101 MKII | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 79.4% |
+| Callaway Quantum Max | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.1% |
 | Ping G440 | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
 | TaylorMade P790 (2025) | players' distance | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Mizuno JPX925 Forged | players' distance | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Mizuno Pro M-13 | players' cavity | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 2.5% |
-| Titleist T100 | players' cavity | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 4.8% |
+| Mizuno JPX925 Forged | players' distance | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.1% |
+| Mizuno Pro M-13 | players' cavity | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 3.1% |
+| Titleist T100 | players' cavity | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 5.8% |
 | Mizuno Pro 245 | players' cavity | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| PING G740 | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 8.0% |
-| Mizuno JPX925 Hot Metal | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 16.3% |
+| PING G740 | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 6.8% |
+| Mizuno JPX925 Hot Metal | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 14.9% |
 | Srixon ZXi4 | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| TaylorMade P770 | players' distance | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 4.3% |
+| TaylorMade P770 | players' distance | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 3.8% |
 | Mizuno JPX925 Hot Metal HL | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% |
-| Srixon ZXiR HL | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 9.1% |
+| Srixon ZXiR HL | game improvement | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 9.0% |
 
 **Never in a top 3 and never in an "Also worth a look" line:** Ping G440, TaylorMade P790 (2025), Mizuno Pro 245, Mizuno JPX925 Hot Metal HL
 
@@ -156,7 +161,7 @@ Reasons shown:
 
 Also worth a look: Decathlon Inesis 500: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; Decathlon Inesis 900 Combo: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; Takomo 201 MKII: –
 
-Tips: "A good set that's 2–4 years old loses extremely little, and …", "You weren't sure about used irons, your usual miss, what mat…", "There are more options in the US, for example, Haywood.…"
+Tips: "A good set that's 2–4 years old loses extremely little, and …", "There are more options in the US, for example, Haywood.…"
 
 ### 2. 15–24, CHF 1,000–1,400, wants distance
 - Answers used: level 15–24, budget CHF 1,000–1,400, priority 1 Distance. Everything else: neutral answers (see below).
@@ -176,7 +181,7 @@ Reasons shown:
 
 Also worth a look: Wilson DYNAPWR Forged 2026: "Also worth a look: PING i540 and Srixon ZXi5 (same type, similar price)."; Takomo 201 MKII: –; Callaway Apex Ai200: "Also worth a look: PING i540 and Srixon ZXi5 (same type, similar price)."
 
-Tips: "You weren't sure about used irons, your usual miss and your …", "There are more options in the US, for example, Haywood.…"
+Tips: "There are more options in the US, for example, Haywood.…"
 
 ### 3. 6–14, no limit, wants control
 - Answers used: level 6–14, budget No limit, priority 1 Control and accuracy. Everything else: neutral answers (see below).
@@ -196,7 +201,7 @@ Reasons shown:
 
 Also worth a look: Srixon ZXi7: "Also worth a look: PING i240 and TaylorMade P7CB (2024) (same type, similar price)."; Wilson Staff Model XB: –; Titleist T150: "Also worth a look: PING i240 and TaylorMade P7CB (2024) (same type, similar price)."
 
-Tips: "You weren't sure about used irons, your usual miss and your …", "There are more options in the US, for example, Haywood.…"
+Tips: "There are more options in the US, for example, Haywood.…"
 
 ### 4. Left-handed, under CHF 500
 - Answers used: hand Left, budget Under CHF 500, level Not sure. Everything else: neutral answers (see below).
@@ -216,7 +221,7 @@ Reasons shown:
 
 Also worth a look: Decathlon Inesis 500: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; Decathlon Inesis 900 Combo: "Also worth a look: Takomo 101 MKII (sold out when we checked) (same type, similar price)."; Takomo 201 MKII: –
 
-Tips: "A good set that's 2–4 years old loses extremely little, and …", "You weren't sure about used irons, your level, your usual mi…", "There are more options in the US, for example, Haywood.…"
+Tips: "A good set that's 2–4 years old loses extremely little, and …", "There are more options in the US, for example, Haywood.…"
 
 ### 5. Left-handed, under CHF 500, new only, 0–5, blades
 - Answers used: hand Left, budget Under CHF 500, used New only, level 0–5, priority 1 Feel, 2 Control and accuracy (Claude's stand-in for "wants blades"). Everything else: neutral answers (see below).

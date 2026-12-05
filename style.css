@@ -719,6 +719,20 @@ legend { padding: 0; margin-bottom: 10px; }
 .r-price-source a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.85rem; color: var(--muted); text-underline-offset: 3px; }
 .r-price-source a:hover { color: var(--deep); }
 
+/* 5b. Your next steps (Leon, 5 Dec): a deep green box, like "Before you buy", with numbered steps.
+   Phone: one step under the other. Laptop: side by side, so the 2–3 steps read as one plan. */
+.r-next { margin-top: clamp(28px, 4vw, 44px); padding: clamp(22px, 3vw, 36px); border-radius: 22px; background: var(--deep); color: var(--on-dark); }
+.r-next h2 { margin: 0 0 18px; font-size: 0.75rem; color: var(--brass); }
+.r-next-list { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 18px; }
+.r-next-list li { counter-increment: step; display: grid; grid-template-columns: 2.4rem 1fr; padding-top: 16px; border-top: 1px solid rgba(244, 239, 227, 0.22); }
+.r-next-list li::before { content: "0" counter(step); padding-top: 4px; font: 500 0.8rem var(--mono); color: var(--brass); }
+.r-next-list p { margin: 0; font-size: 1.02rem; line-height: 1.5; }
+.r-next cite { display: block; margin-top: 6px; font-style: normal; font: 0.72rem var(--mono); color: rgba(244, 239, 227, 0.8); }
+@media (min-width: 860px) {
+  .r-next-list { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 28px; }
+}
+.r-start-note { margin: 12px 0 0; font-size: 0.85rem; color: var(--muted); }
+
 /* 6. Compare your 3: the selected iron's column is highlighted; the headings also choose an iron */
 .r-compare { margin-top: clamp(40px, 6vw, 64px); }
 .r-compare h2, .r-tips h2 { margin: 0 0 12px; font-size: 0.75rem; color: var(--muted); }

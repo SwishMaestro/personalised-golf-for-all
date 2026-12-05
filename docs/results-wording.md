@@ -111,3 +111,35 @@ The full MLA list from docs/research-notes.md.
 - Card 2 label when no suitable iron is at least CHF 100 cheaper than the Best match: "Close second" ("Also close" in a "Nothing matched" result).
 - DRAFT label line when "Close second" shows: "Best match: the best fit for your answers, and already the best value. Close second: your next-best fit. Also great: a strong option from another brand."
 - DRAFT links under "Before you buy": a button "[Brand] page" (screen readers: "Official [Brand] page for [model], opens in a new tab"), and under it a small link "Price from [shop website]" when the sheet has a link to the shop the price came from.
+
+## Added 5 Dec (Leon, from tester feedback; every line here is DRAFT, Leon will edit)
+- Question 4 option: "Plus (+) handicap", after 0–5. It uses exactly the same rules and wording as 0–5.
+- Box under the 3 cards, heading "Your next steps": 2–3 numbered steps.
+  - Step 1, by match:
+    - Great match: "Try the [Best match] and the [Also great] side by side at a shop or demo day before you buy." (Johnson 2026)
+    - Good match or Close second: "Hit the [Best match] next to one iron from 'Also worth a look' before deciding." (Johnson 2026). If the Best match has no "Also worth a look" line, the Great match line is used instead (Claude's rule, Leon to check).
+    - Nothing matched: "Look at a used set of [verdict type], or a slightly bigger budget." (Johnson & Stachura 2019). [verdict type] = game-improvement irons / players' distance irons / players' cavity-back irons / blades (Claude's wording).
+  - Then, in this order (Claude's order, most specific first; Leon to check):
+    - Best match online only: "Check your lie and length in a shop before ordering online." (Ferguson 2026)
+    - Slice or hook: "Book a lesson first: a new iron won't fix a slice or hook." (coach)
+    - 0–5, Plus or "Seriously trying to improve": "Book a full fitting: at your level, lie, length and shaft make the biggest difference." (Johnson 2026; PING)
+    - Beginner or 25+: "Lessons first: a fitting can wait until your swing settles." (coach; Johnson 2026)
+    - Under CHF 500, open to used, or a few times a year: "Look for a 2–4 year old used [Best match] or similar, and spend the savings on lessons." (Johnson & Stachura 2019; coach)
+    - 2 or more "Not sure" answers: "A lesson can show your usual miss and flight; then redo this quiz." (coach)
+  - Max 3 steps, no duplicates. Claude's rules, Leon to check: only one lesson step; Beginner/25+ never get "Book a full fitting"; no used-set step after the "Nothing matched" step.
+  - SUGGESTION (Claude), only when no other step applies: "Ask the shop for a lie check: in one test, the right lie puts shots about 5 yards closer together." (PING; Saternus; Leon's existing lie tip)
+- One small line under the box: "This is a starting point, not a fitting." (Johnson 2026). It replaces the old line at the bottom of the results page.
+
+## Added 5 Dec, round 2 (Leon, after Claude checked the sources; every line here is DRAFT, Leon will edit)
+These replace the round 1 lines above.
+- Good match or Close second (step 1): "Hit the [Best match] next to the [card 2 iron] before deciding." (Johnson 2026). The fallback to the Great match line is no longer needed.
+- Beginner or 25+: "A fitting or demo day is worth it even now: golfers shooting in the 90s are good enough to be fitted." (Johnson 2026)
+- 0–5, Plus or "Seriously trying to improve": "Book a fitting and ask for a lie check: in one test, the right lie put shots about 5 yards closer together." (PING; Saternus). The lie-check filler step never shows with it.
+- Slice or hook: the approved reason, exactly: "A slice or hook usually comes from the swing, so a lesson or fitting will help more than a new iron." (Leon's view, from my research; coach)
+- 2 or more "Not sure" answers: "You weren't sure about [x]: a lesson or fitting can tell you, then redo this quiz." ([x] = the same names as the "Not sure" tip, e.g. "used irons, your usual miss and your goal")
+- No duplicates (Claude's rules, Leon to check): only one of the slice/hook and not-sure steps (both end in "a lesson or fitting"); Beginner or 25+ get the beginner fitting line, never the 0–5 fitting line as well.
+- "Good to know" leaves out a tip when a step already says it: the used-set tip when the used-set step shows, and the "Not sure" tip when the not-sure step shows. When the step doesn't make the top 3, the tip stays.
+
+## Added 5 Dec, round 3 (Leon; DRAFT, Leon will edit)
+- Beginner or 25+ (replaces round 2): "A fitting is an option, not a must: a demo day where you can hit a few irons is a good first step." (Johnson 2026). Beginner or 25+ still never get the 0–5 fitting line.
+- Slice or hook: when the slice/hook step shows, the same sentence is no longer a reason on the cards. Exception (Claude, Leon to check): a card keeps it if leaving it out would drop the card below 2 reasons (668 cards in the coverage test, out of 4,272,912 cards in slice/hook results).
