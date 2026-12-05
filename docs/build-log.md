@@ -9,7 +9,7 @@ Newest entries at the top. Format and rules: see CLAUDE.md, section 3.
   - tests/coverage.js: checks the sentence is never both a step and a reason (except that exception) and that no card loses its 2nd reason. docs/coverage-report.md regenerated.
   - docs/results-wording.md ("Added 5 Dec, round 3", DRAFT) and docs/product-plan.md updated.
 - Results (7,121,520 combinations): 4,272,912 cards in results with the slice/hook step; the sentence also as a reason: never, except 668 cards that keep it to stay at 2 reasons (without the exception they would drop to 1: all had budget "Not sure yet" and an iron with forgiveness under 4, so no fallback reason fits). Cards that had 2+ reasons and now have fewer: none. Cards with fewer than 2 reasons: 1,796 (unchanged). Every result still has 2–3 steps, none twice; Plus = 0–5. Tested at 375 px and 1440 px, 0 console errors.
-- Why: Leon to add
+- Why: same change as the Plus / next steps entry below: testers found it "tough to get an accurate kinda next steps" and wanted them "more specific to their answers" (Leon, 5 Dec). Both checks found by Claude Code and agreed by Leon: the beginner line has to match what Johnson 2026 really says (R1), and the slice/hook advice should be read once, as a step (R3).
 - Decided by: Leon (wording, slice/hook only as a step, keeping the beginner rule); the 2-reason exception by Claude
 - Source: Johnson 2026; coach interview
 - Criterion: R1, R3
@@ -21,7 +21,7 @@ Newest entries at the top. Format and rules: see CLAUDE.md, section 3.
   - tests/coverage.js: new checks (lie check never with fitting; no tip repeats a step); the old fallback count removed. docs/coverage-report.md regenerated.
   - docs/results-wording.md ("Added 5 Dec, round 2", all DRAFT) and docs/product-plan.md updated.
 - Results (7,121,520 combinations): every result has 2–3 steps (2 steps: 1,922,681; 3 steps: 5,198,839), none twice; lie check with fitting: never; tip repeating a step: never; Plus = 0–5 in all 1,017,360. Step shares: tryBoth 66.3%, fitting 40.6%, usedSet 37.3%, beginnerFit 28.6%, notSure 23.0%, onlineOnly 21.2%, sliceHook 20.0%, hitNext 17.0%, noMatch 16.7%, lieCheck 2.3%. Tested at 375 px and 1440 px, 0 console errors.
-- Why: Leon to add
+- Why: same change as the entry below: testers found it "tough to get an accurate kinda next steps" and wanted them "more specific to their answers" (Leon, 5 Dec). Claude Code found 4 step sentences that research-notes.md didn't back up, so Leon swapped them for sourced or already-approved wording before testers 3-5 (R1).
 - Decided by: Leon (new wording, Hit the… with card 2, removing repeated tips); suggested by Claude
 - Source: Johnson 2026; PING; Saternus; coach interview; Johnson & Stachura 2019
 - Criterion: R1, R3, U2
