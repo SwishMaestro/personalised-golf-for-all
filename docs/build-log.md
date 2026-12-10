@@ -2,6 +2,19 @@
 
 Newest entries at the top. Format and rules: see CLAUDE.md, section 3.
 
+## 2026-12-10 — Fixes from the pre-exhibition quality check
+- What changed:
+  - style.css: on phones and iPad, the source line under a "How it works" step (e.g. "Felfernig et al., 2015 · ASQ") now sits under the step text instead of being squeezed into the 48px number column.
+  - style.css: 44px tap areas for the header links (site name, How it works, the laptop section links), the footer links and the numbered markers on the hole. The look is the same, except that on phones the two rows of footer links sit 16px further apart so the tap areas don't overlap. The markers keep their 22px pin with an invisible 44px tap area around it.
+  - scoring.js: the backup reasons "It comes in your hand and fits your budget." and "…one of the closest options to your budget." now show the source "our iron list, prices checked Nov 2026".
+  - scoring.js: two new last backup reasons (Leon's wording), only on a card that would otherwise have 1 reason, and only where they are true. Best value card: "It's a suitable type for your game and at least CHF 100 cheaper than your Best match." (Leon's Best value rule; not in a "Nothing matched" result, where card 1 is "Closest match"). Other cards: "It scored in the top 3 of the irons that fit your answers." (Leon's scoring, from MyGolfSpy ratings and my research notes), only when the iron really is top 3 after the filter. Leon's first version ("…top 3 of the 40 irons…") was false on 328 cards, so he split it into these two.
+  - tests/coverage.js: checks both new sentences are true on every card where they show. docs/coverage-report.md regenerated.
+- Results (7,121,520 combinations): "top 3" sentence on 1,380 cards, "suitable type and CHF 100 cheaper" on 360 cards, both true on every one. Cards with fewer than 2 reasons: 56 (was 1,796); 48 of them are the Titleist T250 as Also great for left-handed golfers with no budget limit, where it ranks below 3rd, so the sentence would be false. Every result still has 2–3 next steps; Plus = 0–5.
+- Why: Leon to add
+- Decided by: Leon (the 4 fixes and both sentences); the "only where true" checks and the footer spacing by Claude
+- Source: quality check, 10 Dec (Playwright, 9 screen sizes); Leon's scoring and Best value rule
+- Criterion: R1, R3, U3, design
+
 ## 2026-12-05 — Next steps round 3: beginner line, slice/hook said once
 - What changed:
   - scoring.js: the Beginner/25+ step is now "A fitting is an option, not a must: a demo day where you can hit a few irons is a good first step." (Johnson 2026). Beginner/25+ still never get the 0–5 fitting line.

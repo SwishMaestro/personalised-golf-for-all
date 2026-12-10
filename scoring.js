@@ -54,11 +54,14 @@
       sliceHook:  { text: "A slice or hook usually comes from the swing, so a lesson or fitting will help more than a new iron.", sources: "Leon's view, from my research; coach" },
       // Added 29 Nov, round 2
       levelFit:   { text: "Golf Monthly suggests this type of iron for golfers at your level.", sources: "Weston 2025; Covey 2025" },
-      fallbackBudget:    { text: "It comes in your hand and fits your budget.", sources: "" },
+      fallbackBudget:    { text: "It comes in your hand and fits your budget.", sources: "our iron list, prices checked Nov 2026" },   // source added 10 Dec (Leon)
       fallbackForgiving: { text: "It comes in your hand and is one of the most forgiving on our list.", sources: "MyGolfSpy Labs" },
       // Added 29 Nov, round 3
-      fallbackClosest:   { text: "It comes in your hand and is one of the closest options to your budget.", sources: "" },
-      levelFitTop:       { text: "At your level, compact players' irons or blades can give you the most control.", sources: "Today's Golfer 2026" }
+      fallbackClosest:   { text: "It comes in your hand and is one of the closest options to your budget.", sources: "our iron list, prices checked Nov 2026" },   // source added 10 Dec (Leon)
+      levelFitTop:       { text: "At your level, compact players' irons or blades can give you the most control.", sources: "Today's Golfer 2026" },
+      // Added 10 Dec (Leon): last backups, ONLY on a card that would otherwise have 1 reason, and only when true (see recommend)
+      topThree:          { text: "It scored in the top 3 of the irons that fit your answers.", sources: "Leon's scoring, from MyGolfSpy ratings and my research notes" },
+      valueRule:         { text: "It's a suitable type for your game and at least CHF 100 cheaper than your Best match.", sources: "Leon's Best value rule" }
     },
     tradeOff: {
       "game improvement":  { text: "The catch: less control and feel, and the widest shots left to right in Today's Golfer's test.", sources: "Today's Golfer 2026" },
@@ -378,6 +381,22 @@
         if (without.length >= Math.min(2, card.reasons.length)) card.reasons = without;
       });
     }
+    // LAST BACKUP REASON (Leon, 10 Dec): only on a card that still has 1 reason, and only when the sentence is true.
+    //  - Best value card: "suitable type … at least CHF 100 cheaper than your Best match" is always true by the
+    //    Best value rule; left out in a "Nothing matched" result, where card 1 is called "Closest match", not "Best match".
+    //  - Any other card: "top 3 of the irons that fit your answers" only if it really is in the top 3 of the
+    //    pool (the irons left after the filter, sorted best score first); left out in a "Nothing matched" or
+    //    short-list result, because there the pool also holds irons over the budget.
+    cards.forEach(function (card) {
+      if (card.reasons.length !== 1) return;
+      const R = WORDING.reason;
+      if (card.slot === "bestValue") {
+        if (!nothingMatched) card.reasons.push({ text: R.valueRule.text, sources: R.valueRule.sources });
+      } else if (!shortOfIrons) {
+        const rank = pool.findIndex(function (c) { return c.iron.id === card.iron.id; }) + 1;
+        if (rank >= 1 && rank <= 3) card.reasons.push({ text: R.topThree.text, sources: R.topThree.sources });
+      }
+    });
     return {
       verdict: Object.assign({ type: verdictType }, WORDING.verdict[verdictType]),
       labelLine: nothingMatched ? null : (secondSlot === "closeSecond" ? WORDING.labelLineClose : WORDING.labelLine),   // what the 3 labels mean
@@ -395,6 +414,7 @@
       }).map(function (tip) { return { text: tip.text, sources: tip.sources }; }),
       closeSecond: secondSlot === "closeSecond",                // for the coverage report only
       suitableTypes: suitableTypes,                             // for the coverage report only
+      poolIds: pool.map(function (c) { return c.iron.id; }),    // for the coverage report only (checks the "top 3" backup reason)
       weights: w                                                // for the coverage report only
     };
   }

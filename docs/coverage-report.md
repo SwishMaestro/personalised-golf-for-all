@@ -1,7 +1,7 @@
 <!-- Written automatically by tests/coverage.js (Claude, AI, for Leon). Re-run: node tests/coverage.js -->
 # Coverage report
 
-Run on 2026-12-05 with 40 irons (data/irons.json) and scoring.js. Took 220 s.
+Run on 2026-12-10 with 40 irons (data/irons.json) and scoring.js. Took 209 s.
 
 Level-fit weight: 3 (level fit ratings: first type 5, second type 3, other 1).
 
@@ -13,7 +13,7 @@ Level-fit weight: 3 (level fit ratings: first type 5, second type 3, other 1).
 | Sold-out irons are never on a card | never | ✅ yes |
 | Best value is the verdict type or the second type from level fit | always | ✅ yes |
 | Best value is at least CHF 100 cheaper than the Best match | always | ✅ yes |
-| 0% of cards with fewer than 2 reasons | 0.0% (1,796 cards) | ❌ **no** |
+| 0% of cards with fewer than 2 reasons | 0.0% (56 cards) | ❌ **no** |
 | 0% of cards with no limitation | 0.0% (0 cards) | ✅ yes |
 | Every result has 2–3 next steps, none twice (5 Dec) | always (2 steps: 1,922,681, 3 steps: 5,198,839) | ✅ yes |
 | Plus (+) handicap gives exactly the same result as 0–5 (5 Dec) | same in all 1,017,360 | ✅ yes |
@@ -26,19 +26,19 @@ Highest Best match share over ALL results (for comparison): Takomo 201 MKII 21.2
 ## Totals
 - Answer combinations tested: **7,121,520** (2 hands × 6 budgets × 3 used × 7 levels × 3 how often × 5 misses × 4 flights × 157 question 8 answers × 3 goals; question 10 skipped)
 - Cards checked: 21,364,560
-- Problems: Card with fewer than 2 reasons 1,796
+- Problems: Card with fewer than 2 reasons 56
 
 | Check | Result |
 |---|---|
 | Every combination gives 3 irons | yes |
 | Never the wrong hand | yes |
 | No NaN, no errors, no unfilled [x] | yes |
-| Every card has 2+ reasons | **no**: 1,796 of 21,364,560 cards (0.0%) |
+| Every card has 2+ reasons | **no**: 56 of 21,364,560 cards (0.0%) |
 | Every card has 1 trade-off | yes |
 | Every card has 1 limitation | yes |
 
 Other numbers:
-- Reasons per card: 0 = 0, 1 = 1,796, 2 = 1,299,238, 3 = 20,063,526
+- Reasons per card: 0 = 0, 1 = 56, 2 = 1,300,978, 3 = 20,063,526
 - "Nothing matched…" results (0 irons fit): 1,186,920 (16.7%)
 - "Only [n] new set(s) fit your budget…" results: 0 (0.0%)
 - Cards over budget ("CHF [x] over your budget."): 5,100,035
@@ -48,17 +48,18 @@ Other numbers:
 - Cards for left-handed golfers with "Check it comes left-handed before you buy." (iron's left-handed availability unknown): 0, shown on every one of them
 
 Your next steps, how often each step shows (5 Dec): tryBoth 66.3%, fitting 40.6%, usedSet 37.3%, beginnerFit 28.6%, notSure 23.0%, onlineOnly 21.2%, sliceHook 20.0%, hitNext 17.0%, noMatch 16.7%, lieCheck 2.3%. (lieCheck = the SUGGESTION step, only added when no other step applies.) Lie check with the fitting step: never. A "Good to know" tip repeating a step: never.
+Backup reasons (10 Dec): "top 3" on 1,380 cards, not true on none; "suitable type and CHF 100 cheaper" on 360 cards, not true on none.
 Slice/hook (round 3): 4,272,912 cards checked in results with the slice/hook step; the sentence also shown as a card reason: never; kept as a reason only because the card would otherwise drop below 2 reasons: 668 cards; cards that had 2+ reasons and now have fewer: none.
 
 Iron type verdicts: game improvement 37.9%, players' distance 29.2%, players' cavity 27.9%, blade 5.0%
 
 ## Problem examples (first 3 of each)
-### Card with fewer than 2 reasons (1,796)
-- hand right, budget not-sure, used new-only, level 6-14, play few-times, miss fat, flight normal, priority ["not-sure"], goal score-now  →  Also great: Srixon ZXi7 (1)
-- hand right, budget not-sure, used new-only, level 6-14, play few-times, miss fat, flight normal, priority ["not-sure"], goal not-sure  →  Also great: Srixon ZXi7 (1)
-- hand right, budget not-sure, used new-only, level 6-14, play few-times, miss fat, flight not-sure, priority ["not-sure"], goal score-now  →  Also great: Srixon ZXi7 (1)
+### Card with fewer than 2 reasons (56)
+- hand left, budget no-limit, used new-only, level 15-24, play regularly, miss fat, flight normal, priority ["not-sure"], goal score-now  →  Also great: Titleist T250 (1)
+- hand left, budget no-limit, used new-only, level 15-24, play regularly, miss fat, flight normal, priority ["not-sure"], goal not-sure  →  Also great: Titleist T250 (1)
+- hand left, budget no-limit, used new-only, level 15-24, play regularly, miss fat, flight not-sure, priority ["not-sure"], goal score-now  →  Also great: Titleist T250 (1)
 
-Cards with fewer than 2 reasons, by card: Best match 72, Best value 360, Close second 76, Also great 1,288. By iron (top 10): PING i240 656, Srixon ZXi7 356, Wilson Staff Model XB 240, Takomo 201 MKII 128, TaylorMade P7MB 72, Decathlon Inesis 500 72, Decathlon Inesis 900 Combo 72, Titleist T150 72, Titleist T250 64, Cobra King / 3DP X 36
+Cards with fewer than 2 reasons, by card: Best match 0, Best value 0, Close second 4, Also great 52. By iron (top 10): Titleist T250 48, Srixon ZXi5 4, PING i240 4
 
 
 

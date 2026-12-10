@@ -102,6 +102,22 @@ function check(a, result) {
       stats.sliceCards = (stats.sliceCards || 0) + 1;
     });
   }
+  // Last backup reasons (Leon, 10 Dec): each must be TRUE on every card where it shows
+  const R = Scoring.WORDING.reason;
+  result.cards.forEach(function (card) {
+    const texts = card.reasons.map(function (x) { return x.text; });
+    if (texts.indexOf(R.topThree.text) !== -1) {
+      stats.topThree = (stats.topThree || 0) + 1;
+      const rank = result.poolIds.indexOf(card.iron.id) + 1;
+      if (rank < 1 || rank > 3 || result.noMatch || card.slot === "bestValue") problem("Top 3 backup reason not true", a, card.iron.name + " rank " + rank);
+    }
+    if (texts.indexOf(R.valueRule.text) !== -1) {
+      stats.valueRule = (stats.valueRule || 0) + 1;
+      const best = result.cards[0];
+      if (card.slot !== "bestValue" || result.suitableTypes.indexOf(card.iron.type) === -1 || card.iron.priceUnknown || card.iron.priceCHF > best.iron.priceCHF - 100 || (result.noMatch && result.noMatch.kind === "noMatch"))
+        problem("Best value backup reason not true", a, card.iron.name + " vs " + best.iron.name);
+    }
+  });
   // The lie-check filler never shows with the fitting step (Leon, 5 Dec, round 2)
   if (stepKeys.indexOf("lieCheck") !== -1 && stepKeys.indexOf("fitting") !== -1) problem("Lie check together with the fitting step", a);
   // "Good to know" never repeats a step: the used-set tip with the used-set step, the not-sure tip with the not-sure step
@@ -340,6 +356,8 @@ const report = [
     ". (lieCheck = the SUGGESTION step, only added when no other step applies.) Lie check with the fitting step: " +
     (problems["Lie check together with the fitting step"] ? "**" + num(problems["Lie check together with the fitting step"].count) + " times**" : "never") +
     ". A \"Good to know\" tip repeating a step: " + (problems["Tip repeats a next step"] ? "**" + num(problems["Tip repeats a next step"].count) + " times**" : "never") + ".",
+  "Backup reasons (10 Dec): \"top 3\" on " + num(stats.topThree || 0) + " cards, not true on " + (problems["Top 3 backup reason not true"] ? "**" + num(problems["Top 3 backup reason not true"].count) + "**" : "none") +
+    "; \"suitable type and CHF 100 cheaper\" on " + num(stats.valueRule || 0) + " cards, not true on " + (problems["Best value backup reason not true"] ? "**" + num(problems["Best value backup reason not true"].count) + "**" : "none") + ".",
   "Slice/hook (round 3): " + num(stats.sliceCards || 0) + " cards checked in results with the slice/hook step; the sentence also shown as a card reason: " +
     (problems["Slice/hook said as a step AND a reason"] ? "**" + num(problems["Slice/hook said as a step AND a reason"].count) + " times**" : "never") +
     "; kept as a reason only because the card would otherwise drop below 2 reasons: " + num(stats.sliceKept || 0) + " cards; cards that had 2+ reasons and now have fewer: " + (problems["Card lost its 2nd reason (slice/hook)"] ? "**" + num(problems["Card lost its 2nd reason (slice/hook)"].count) + "**" : "none") + ".",
